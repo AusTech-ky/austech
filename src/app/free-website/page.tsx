@@ -14,7 +14,9 @@ import {
   Phone,
   Plus,
   Search,
+  ShieldCheck,
   Smartphone,
+  Sparkles,
 } from "lucide-react";
 import { site } from "@/content/site";
 import {
@@ -150,16 +152,31 @@ export default async function FreeWebsitePage() {
               <SampleSite className="-rotate-[3deg]" />
               </div>
             </div>
-            <div className="absolute -right-3 top-0 rounded-2xl bg-white px-4 py-3 shadow-lift xl:-right-6">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Hosting from</p>
-              <p className="text-[1.3rem] font-bold leading-tight tracking-[-0.02em] text-[#0f766e]">
-                {fromPrice}
-                <span className="text-[0.8rem] font-medium text-muted">/mo</span>
-              </p>
+            <div
+              className="absolute left-[22%] top-0 transition-transform duration-500 ease-out"
+              style={{ transform: "translate(calc(var(--tx, 0) * 18px), calc(var(--ty, 0) * 12px))" }}
+            >
+            <p className="chip-pop flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-[0.9rem] text-ink shadow-lift" style={{ animationDelay: "600ms, -2s" }}>
+              <span className="grid size-8 place-items-center rounded-full bg-[#f2613f] text-white">
+                <Sparkles className="size-4" />
+              </span>
+              <span>
+                Designed and built <b className="font-semibold text-[#f2613f]">free</b>
+              </span>
+            </p>
             </div>
-            <div className="absolute bottom-0 right-[6%] rounded-2xl bg-white px-4 py-3 shadow-lift">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Design and build</p>
-              <p className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-[#ff7a59]">FREE</p>
+            <div
+              className="absolute bottom-[2%] right-[4%] transition-transform duration-500 ease-out"
+              style={{ transform: "translate(calc(var(--tx, 0) * 26px), calc(var(--ty, 0) * 16px))" }}
+            >
+            <p className="chip-pop flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-[0.9rem] text-ink shadow-lift" style={{ animationDelay: "850ms, -4s" }}>
+              <span className="grid size-8 place-items-center rounded-full bg-[#0f766e] text-white">
+                <ShieldCheck className="size-4" />
+              </span>
+              <span>
+                Hosting from <b className="font-semibold text-[#0f766e]">{fromPrice}</b>/mo
+              </span>
+            </p>
             </div>
           </div>
         </Container>
