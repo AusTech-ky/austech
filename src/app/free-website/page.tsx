@@ -58,11 +58,6 @@ function Heading({ children, className }: { children: React.ReactNode; className
   );
 }
 
-/** Kinds of local business, for the moving band under the hero. */
-const businesses = [
-  "Restaurants", "Salons", "Boat tours", "Contractors", "Fitness studios", "Landscapers",
-  "Cafés", "Dive shops", "Cleaning services", "Auto repair", "Photographers", "Real estate",
-];
 
 export default async function FreeWebsitePage() {
   // Rendered per request so the Turnstile key is read from the runtime environment, as on /contact.
@@ -162,22 +157,6 @@ export default async function FreeWebsitePage() {
             <BadgeCheck className="size-4 text-[#e0961f]" /> Here to help
           </span>
         </Container>
-      </div>
-
-      {/* ── Ticker ───────────────────────────────────────────── */}
-      <div className="overflow-hidden bg-[linear-gradient(90deg,#0f766e,#1e3a8a_50%,#c2410c)] py-3.5 text-white" aria-label={`For ${businesses.join(", ")} and more`}>
-        <div className="marquee flex w-max" aria-hidden>
-          {[0, 1].map((copy) => (
-            <span key={copy} className="flex shrink-0 items-center">
-              {businesses.map((b) => (
-                <span key={b} className="flex items-center gap-5 px-2.5 text-[0.95rem] font-medium sm:text-[1.05rem]">
-                  {b}
-                  <span className="size-1.5 rounded-full bg-[#ffb547]" />
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
       </div>
 
       {/* ── What you get ─────────────────────────────────────── */}

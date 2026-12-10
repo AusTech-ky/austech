@@ -276,13 +276,8 @@
 .reveal.slide-left:not([data-visible="true"]) { transform: translateX(-36px); }
 .reveal.slide-right:not([data-visible="true"]) { transform: translateX(36px); }
 .reveal.zoom:not([data-visible="true"]) { transform: scale(0.92); }
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-.marquee { animation: marquee 32s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
   .reveal.slide-left, .reveal.slide-right, .reveal.zoom { transform: none; }
 }
 @keyframes word-in {
