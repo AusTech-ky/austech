@@ -44,13 +44,8 @@ const d = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as React.CSSPropertie
 
 const icons = { layout: LayoutTemplate, mail: Mail, phone: Smartphone, search: Search };
 
-function Heading({ eyebrow, children, className }: { eyebrow: string; children: React.ReactNode; className?: string }) {
-  return (
-    <div className={cn("max-w-2xl", className)}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-4 text-h2 font-semibold text-ink">{children}</h2>
-    </div>
-  );
+function Heading({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <h2 className={cn("max-w-2xl text-h2 font-semibold text-ink", className)}>{children}</h2>;
 }
 
 export default async function FreeWebsitePage() {
@@ -149,7 +144,7 @@ export default async function FreeWebsitePage() {
       {/* ── What you get ─────────────────────────────────────── */}
       <Section className="py-14! sm:py-28! lg:py-32!">
         <Container>
-          <Heading eyebrow="What you get">
+          <Heading>
             Everything you need <span className="accent-serif">to get found.</span>
           </Heading>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
@@ -172,7 +167,7 @@ export default async function FreeWebsitePage() {
       {/* ── Pricing ──────────────────────────────────────────── */}
       <Section tone="canvas" className="py-14! sm:py-28! lg:py-32!">
         <Container>
-          <Heading eyebrow="Pricing">
+          <Heading>
             Simple pricing. <span className="accent-serif">No surprises.</span>
           </Heading>
 
@@ -226,7 +221,7 @@ export default async function FreeWebsitePage() {
       {/* ── How it works ─────────────────────────────────────── */}
       <Section className="py-14! sm:py-28! lg:py-32!">
         <Container>
-          <Heading eyebrow="How it works">
+          <Heading>
             Live in <span className="accent-serif">four steps.</span>
           </Heading>
           <ol className="relative mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
@@ -250,7 +245,7 @@ export default async function FreeWebsitePage() {
       {/* ── The fine print ───────────────────────────────────── */}
       <Section tone="canvas" className="py-14! sm:py-20!">
         <Container>
-          <Heading eyebrow="The fine print">
+          <Heading>
             Three things <span className="accent-serif">to know.</span>
           </Heading>
           <div className="mt-8 grid gap-3 sm:mt-10 sm:gap-4 md:grid-cols-3">
@@ -324,7 +319,7 @@ export default async function FreeWebsitePage() {
       {/* ── FAQ ──────────────────────────────────────────────── */}
       <Section className="py-14! sm:py-28! lg:py-32!">
         <Container className="max-w-[860px]">
-          <Heading eyebrow="Questions">Good questions.</Heading>
+          <Heading>Good questions.</Heading>
           <div className="mt-8 space-y-2.5 sm:mt-10 sm:space-y-3">
             {faqs.map((f) => (
               <details key={f.q} className="group rounded-2xl bg-white px-5 ring-1 ring-line open:shadow-soft sm:px-6">
