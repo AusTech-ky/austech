@@ -224,7 +224,7 @@ export default async function FreeWebsitePage() {
       </Section>
 
       {/* ── What you get ─────────────────────────────────────── */}
-      <Section id="what" className="scroll-mt-16 py-14! sm:py-28! lg:py-32!">
+      <Section id="what" className="scroll-mt-16 py-12! sm:py-16! lg:py-20!">
         <Container>
           <Heading>
             Everything you need <span className="accent-serif text-[#0d9488]!">to get found.</span>
