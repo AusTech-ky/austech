@@ -213,6 +213,21 @@
   to { opacity: 1; transform: none; }
 }
 
+/* Mobile menu: the panel opens as a circle from the menu button, then the links slide in one by one. */
+@keyframes menu-reveal {
+  from { clip-path: circle(0% at calc(100% - 2rem) 0); }
+  to { clip-path: circle(150% at calc(100% - 2rem) 0); }
+}
+.menu-reveal:not([hidden]) { animation: menu-reveal 0.55s var(--ease-out-soft) both; }
+@keyframes menu-item {
+  from { opacity: 0; transform: translateX(28px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.menu-item { animation: menu-item 0.5s var(--ease-out-soft) both; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-reveal:not([hidden]), .menu-item { animation: none; }
+}
+
 /* Hero entrance — staged, runs once on load */
 .enter {
   animation: fade-up 0.9s var(--ease-out-soft) both;

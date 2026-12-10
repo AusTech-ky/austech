@@ -1,18 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/layout";
 import { cn } from "@/lib/cn";
 import { Logo } from "./logo";
 
+/** Caribbean accents for the numbered mobile menu: sea, coral, sun, navy. */
+const MENU_TONES = ["#0f766e", "#f2613f", "#e0961f", "#1e3a8a"];
+
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // A pill that glides under the hovered desktop link.
+  const navRef = useRef<HTMLElement>(null);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -65,11 +72,21 @@ export function Header() {
           }}
         />
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav ref={navRef} aria-label="Main" className="relative hidden items-center gap-1 md:flex" onMouseLeave={() => setPill(null)}>
+          <span
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute top-1/2 h-9 -translate-y-1/2 rounded-full transition-[left,width,opacity] duration-300 ease-[var(--ease-out-soft)]",
+              onDark ? "bg-white/12" : "bg-[#0f766e]/10",
+              pill ? "opacity-100" : "opacity-0",
+            )}
+            style={pill ?? undefined}
+          />
           {site.nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              onMouseEnter={(e) => setPill({ left: e.currentTarget.offsetLeft, width: e.currentTarget.offsetWidth })}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
                 "relative rounded-full px-3.5 py-2 text-[0.9rem] transition-colors",
@@ -127,7 +144,7 @@ export function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-paper md:hidden"
+        className="menu-reveal h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-paper md:hidden"
       >
         <Container className="flex h-full flex-col pb-10 pt-6">
           <nav aria-label="Mobile" className="flex flex-col">
@@ -135,12 +152,21 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex items-center justify-between border-b border-line py-4 text-[1.6rem] font-medium tracking-[-0.03em] text-ink"
-                style={{ animation: `fade-up 0.5s ${i * 40}ms both var(--ease-out-soft)` }}
+                className="menu-item group flex items-center gap-4 border-b border-line py-4 text-[1.6rem] font-medium tracking-[-0.03em] text-ink"
+                style={{ animationDelay: `${120 + i * 55}ms` }}
               >
-                {item.label}
-                {(item.href === "/" ? pathname === "/" : isActive(item.href)) && (
-                  <span className="size-2 rounded-full bg-accent" aria-hidden />
+                <span
+                  aria-hidden
+                  className="grid size-9 shrink-0 place-items-center rounded-xl text-[0.8rem] font-semibold text-white"
+                  style={{ background: MENU_TONES[i % MENU_TONES.length] }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="flex-1">{item.label}</span>
+                {(item.href === "/" ? pathname === "/" : isActive(item.href)) ? (
+                  <span className="size-2 rounded-full bg-[#f2613f]" aria-hidden />
+                ) : (
+                  <ArrowUpRight className="size-5 text-faint transition-transform group-active:translate-x-1" aria-hidden />
                 )}
               </Link>
             ))}

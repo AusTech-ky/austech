@@ -1,23 +1,23 @@
-import { CalendarDays, Check, Menu, Phone, PhoneOff, Star } from "lucide-react";
+import { Check, Menu, Phone, PhoneOff, Search, ShoppingBag } from "lucide-react";
 import { BrowserFrame, PhoneFrame } from "@/components/mockups/frames";
 import { StatusBar } from "@/components/mockups/primitives";
 import { cn } from "@/lib/cn";
 
-const INK = "#1f2b28";
-const PINE = "#1f3d36";
-const CORAL = "#d9784a";
-const SAND = "#f6f0e7";
+const INK = "#1d2a2e";
+const TEAL = "#1f4e5a";
+const CLAY = "#c4704f";
+const SAND = "#f4ede3";
 const SERIF = "Georgia, 'Times New Roman', serif";
 
-/** Stock photos for the made-up villa stay, each over a soft fallback colour. */
+/** Stock photos for the made-up home store, each over a soft fallback colour. */
 const PHOTO = {
   hero: "/free-website/example/hero.jpg",
-  room: "/free-website/example/room.jpg",
-  pool: "/free-website/example/pool.jpg",
-  beach: "/free-website/example/beach.jpg",
+  arrivals: "/free-website/example/arrivals.jpg",
+  outdoor: "/free-website/example/outdoor.jpg",
+  bedroom: "/free-website/example/bedroom.jpg",
   dining: "/free-website/example/dining.jpg",
 };
-const FALLBACK = "linear-gradient(160deg,#7cc7c4,#2f8f8a 55%,#e9dcc6)";
+const FALLBACK = "linear-gradient(160deg,#efe3d3,#dcc1a2)";
 
 function Photo({ src, className, children }: { src: string; className?: string; children?: React.ReactNode }) {
   return (
@@ -32,21 +32,12 @@ function Photo({ src, className, children }: { src: string; className?: string; 
 
 function Logo({ size = 1 }: { size?: number }) {
   return (
-    <span className="inline-flex items-center gap-2 leading-none" style={{ color: PINE }}>
-      <svg width={22 * size} height={22 * size} viewBox="0 0 24 24" fill="none" stroke={CORAL} strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-        <path d="M12 21V11" />
-        <path d="M12 11c-1.5-3-4.5-4-7.5-3 2 .5 3.5 1.6 4.3 3.4" />
-        <path d="M12 11c1.5-3 4.5-4 7.5-3-2 .5-3.5 1.6-4.3 3.4" />
-        <path d="M12 11c-.5-3.2.8-5.8 3.5-7-1.2 1.6-1.8 3.4-1.7 5.6" />
-        <path d="M4 21h16" />
-      </svg>
-      <span>
-        <span className="block font-semibold tracking-[0.22em]" style={{ fontSize: 15 * size, fontFamily: SERIF }}>
-          PALM COVE
-        </span>
-        <span className="mt-0.5 block font-medium tracking-[0.42em]" style={{ fontSize: 7.5 * size, color: CORAL }}>
-          VILLAS · EAST END
-        </span>
+    <span className="text-center leading-none" style={{ color: INK }}>
+      <span className="block font-semibold tracking-[0.32em]" style={{ fontSize: 19 * size }}>
+        SEAGROVE
+      </span>
+      <span className="mt-0.5 block font-medium tracking-[0.5em]" style={{ fontSize: 8.5 * size, color: CLAY }}>
+        HOME &amp; LIVING
       </span>
     </span>
   );
@@ -65,141 +56,130 @@ function Credit({ className }: { className?: string }) {
   );
 }
 
-function Field({ label, value, className }: { label: string; value: string; className?: string }) {
+function Bag() {
   return (
-    <div className={cn("min-w-0", className)}>
-      <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em]" style={{ color: "#8a8278" }}>
-        {label}
-      </p>
-      <p className="mt-1 truncate text-[13px] font-medium" style={{ color: INK }}>
-        {value}
-      </p>
-    </div>
+    <span className="relative">
+      <ShoppingBag className="size-[18px]" />
+      <span className="absolute -right-1.5 -top-1.5 grid size-[13px] place-items-center rounded-full text-[8px] font-bold text-white" style={{ background: CLAY }}>
+        2
+      </span>
+    </span>
+  );
+}
+
+function Tile({ src, label, className }: { src: string; label: string; className?: string }) {
+  return (
+    <Photo src={src} className={cn("rounded-[6px]", className)}>
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(20_30_34/0.55))]" />
+      <span className="absolute inset-x-0 bottom-3 text-center text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white">{label}</span>
+    </Photo>
   );
 }
 
 /**
- * The finished example site on a phone: a booking site for a made-up villa
- * stay, with a photo hero, a date and guest picker and a featured villa.
+ * The finished example site on a phone: a home-store layout (announcement
+ * bar, centred logo, photo banner, showroom band, collection tiles) for a
+ * made-up shop.
  */
 export function SiteScreen() {
   return (
-    <div className="flex h-full flex-col font-sans" style={{ background: SAND, color: INK }}>
+    <div className="flex h-full flex-col font-sans" style={{ background: "#fff", color: INK }}>
       <StatusBar />
-      <div className="flex h-[56px] shrink-0 items-center justify-between bg-white px-4">
-        <Logo />
-        <Menu className="size-5" style={{ color: PINE }} />
+      <div className="shrink-0 py-[7px] text-center text-[10.5px] font-medium uppercase tracking-[0.14em] text-white" style={{ background: TEAL }}>
+        Free island-wide delivery over CI$200
       </div>
-      <Photo src={PHOTO.hero} className="h-[300px] shrink-0">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.05)_30%,rgb(16_32_28/0.65))]" />
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-12 text-white">
-          <p className="text-[30px] leading-[1.08]" style={{ fontFamily: SERIF }}>
-            Your quiet corner of the Caribbean
+      <div className="flex h-[54px] shrink-0 items-center justify-between border-b px-4" style={{ borderColor: "#eee7dc" }}>
+        <Menu className="size-5" />
+        <Logo />
+        <span className="flex items-center gap-3">
+          <Search className="size-[18px]" />
+          <Bag />
+        </span>
+      </div>
+      <Photo src={PHOTO.hero} className="h-[290px] shrink-0">
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgb(20_30_34/0.6))]" />
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-8 text-center text-white">
+          <p className="text-[10.5px] font-medium uppercase tracking-[0.3em] text-white/85">New season</p>
+          <p className="mt-1.5 text-[27px] italic leading-[1.1]" style={{ fontFamily: SERIF }}>
+            The Island Living Collection
           </p>
-          <p className="mt-2 text-[12.5px] text-white/85">Six beachfront villas on Cayman&apos;s East End</p>
+          <span className="mt-4 inline-block border border-white px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.22em]">Shop now</span>
+        </div>
+        <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
+          <span className="h-[3px] w-5 rounded-full bg-white" />
+          <span className="h-[3px] w-2 rounded-full bg-white/50" />
+          <span className="h-[3px] w-2 rounded-full bg-white/50" />
         </div>
       </Photo>
-      <div className="relative z-10 mx-4 -mt-8 shrink-0 rounded-[14px] bg-white p-3.5 shadow-[0_12px_30px_rgb(16_32_28/0.18)]">
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Check in" value="Fri 15 Jan" />
-          <Field label="Check out" value="Mon 18 Jan" />
-          <Field label="Guests" value="2 adults" />
-          <Field label="Villa" value="Any" />
-        </div>
-        <div className="mt-3 flex h-[42px] items-center justify-center gap-2 rounded-[10px] text-[13px] font-semibold text-white" style={{ background: CORAL }}>
-          <CalendarDays className="size-4" /> Check availability
-        </div>
+      <div className="shrink-0 py-4 text-center" style={{ background: SAND }}>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.28em]">Visit our showroom</p>
+        <p className="mt-1 text-[11.5px]" style={{ color: "#6b6258" }}>
+          Camana Bay · Open daily 10am – 6pm
+        </p>
       </div>
-      <div className="mx-4 mt-4 flex shrink-0 gap-3 rounded-[14px] bg-white p-2.5">
-        <Photo src={PHOTO.room} className="h-[78px] w-[92px] shrink-0 rounded-[10px]" />
-        <div className="min-w-0 py-0.5">
-          <p className="text-[14px] font-semibold" style={{ fontFamily: SERIF }}>
-            Seafront Villa
-          </p>
-          <p className="mt-0.5 flex items-center gap-1 text-[11px]" style={{ color: "#6b6258" }}>
-            <Star className="size-3 fill-current" style={{ color: "#e0961f" }} /> 4.9 · Sleeps 4 · Private pool
-          </p>
-          <p className="mt-1.5 text-[12px]">
-            <span className="font-semibold">CI$295</span> <span style={{ color: "#8a8278" }}>/ night</span>
-          </p>
-        </div>
+      <div className="grid shrink-0 grid-cols-2 gap-2.5 px-3.5 pt-3.5">
+        <Tile src={PHOTO.arrivals} label="New arrivals" className="h-[118px]" />
+        <Tile src={PHOTO.outdoor} label="Outdoor" className="h-[118px]" />
       </div>
       <Credit className="mt-auto pb-7" />
     </div>
   );
 }
 
-/** The same booking site on a desktop browser (renders at 1200×740). */
+/** The same store on a desktop browser (renders at 1200×740). */
 export function DesktopSiteScreen() {
-  const nav = ["Villas", "Dining", "Experiences", "Gallery", "Contact"];
-  const villas = [
-    { name: "Seafront Villa", note: "Sleeps 4 · Private pool", price: "CI$295", src: PHOTO.room },
-    { name: "Garden Suite", note: "Sleeps 2 · Outdoor shower", price: "CI$210", src: PHOTO.pool },
-    { name: "Beach House", note: "Sleeps 6 · Steps to the sand", price: "CI$420", src: PHOTO.beach },
+  const nav = ["Living", "Bedroom", "Dining", "Outdoor", "Décor", "Sale"];
+  const tiles = [
+    { label: "New arrivals", src: PHOTO.arrivals },
+    { label: "Bedroom", src: PHOTO.bedroom },
+    { label: "Dining", src: PHOTO.dining },
+    { label: "Outdoor", src: PHOTO.outdoor },
   ];
   return (
-    <div className="flex h-full flex-col font-sans" style={{ background: SAND, color: INK }}>
-      <div className="flex h-[70px] shrink-0 items-center justify-between bg-white px-10">
-        <Logo size={1.15} />
-        <nav className="flex gap-8 text-[14px]" style={{ color: "#4a4540" }}>
-          {nav.map((x) => (
-            <span key={x}>{x}</span>
-          ))}
-        </nav>
-        <span className="rounded-full px-5 py-2.5 text-[13px] font-semibold text-white" style={{ background: CORAL }}>
-          Book your stay
+    <div className="flex h-full flex-col font-sans" style={{ background: "#fff", color: INK }}>
+      <div className="shrink-0 py-2 text-center text-[11.5px] font-medium uppercase tracking-[0.16em] text-white" style={{ background: TEAL }}>
+        Free island-wide delivery over CI$200
+      </div>
+      <div className="grid h-[74px] shrink-0 grid-cols-3 items-center px-10">
+        <span className="flex items-center gap-2 text-[13px]" style={{ color: "#6b6258" }}>
+          <Search className="size-[17px]" /> Search
+        </span>
+        <span className="justify-self-center">
+          <Logo size={1.2} />
+        </span>
+        <span className="flex items-center gap-5 justify-self-end text-[13px]">
+          <span>Account</span>
+          <Bag />
         </span>
       </div>
-      <Photo src={PHOTO.hero} className="h-[390px] shrink-0">
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(16_32_28/0.6),rgb(16_32_28/0.1)_65%)]" />
-        <div className="absolute left-10 top-[70px] max-w-[520px] text-white">
-          <p className="text-[52px] leading-[1.04]" style={{ fontFamily: SERIF }}>
-            Your quiet corner of the Caribbean
+      <nav className="flex h-[42px] shrink-0 items-center justify-center gap-9 border-y text-[12.5px] font-medium uppercase tracking-[0.16em]" style={{ borderColor: "#eee7dc" }}>
+        {nav.map((x) => (
+          <span key={x} style={x === "Sale" ? { color: CLAY } : undefined}>
+            {x}
+          </span>
+        ))}
+      </nav>
+      <Photo src={PHOTO.hero} className="h-[360px] shrink-0">
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(20_30_34/0.55),transparent_60%)]" />
+        <div className="absolute left-14 top-1/2 max-w-[440px] -translate-y-1/2 text-white">
+          <p className="text-[12px] font-medium uppercase tracking-[0.3em] text-white/85">New season</p>
+          <p className="mt-3 text-[48px] italic leading-[1.05]" style={{ fontFamily: SERIF }}>
+            The Island Living Collection
           </p>
-          <p className="mt-4 text-[16px] text-white/85">Six beachfront villas on Grand Cayman&apos;s East End, a short walk from the reef.</p>
-        </div>
-        <div className="absolute inset-x-10 bottom-7 flex items-center gap-6 rounded-[16px] bg-white px-6 py-4 shadow-[0_18px_40px_rgb(16_32_28/0.25)]">
-          <Field label="Check in" value="Fri 15 Jan" className="flex-1" />
-          <span className="h-9 w-px bg-[#ece5da]" />
-          <Field label="Check out" value="Mon 18 Jan" className="flex-1" />
-          <span className="h-9 w-px bg-[#ece5da]" />
-          <Field label="Guests" value="2 adults" className="flex-1" />
-          <span className="h-9 w-px bg-[#ece5da]" />
-          <Field label="Villa" value="Any villa" className="flex-1" />
-          <span className="flex h-[46px] items-center gap-2 rounded-[12px] px-6 text-[14px] font-semibold text-white" style={{ background: CORAL }}>
-            <CalendarDays className="size-4" /> Check availability
+          <p className="mt-3 text-[15px] text-white/85">Light woods, soft linens and pieces made for island homes.</p>
+          <span className="mt-6 inline-block bg-white px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.22em]" style={{ color: INK }}>
+            Shop the collection
           </span>
         </div>
+        <div className="absolute inset-x-0 bottom-4 flex justify-center gap-1.5">
+          <span className="h-[3px] w-6 rounded-full bg-white" />
+          <span className="h-[3px] w-2.5 rounded-full bg-white/50" />
+          <span className="h-[3px] w-2.5 rounded-full bg-white/50" />
+        </div>
       </Photo>
-      <div className="flex items-end justify-between px-10 pt-7">
-        <p className="text-[26px]" style={{ fontFamily: SERIF }}>
-          Our villas
-        </p>
-        <p className="text-[13px] font-medium" style={{ color: CORAL }}>
-          See all villas →
-        </p>
-      </div>
-      <div className="grid grid-cols-3 gap-5 px-10 pt-4">
-        {villas.map((v) => (
-          <div key={v.name} className="overflow-hidden rounded-[14px] bg-white">
-            <Photo src={v.src} className="h-[150px]" />
-            <div className="flex items-center justify-between px-4 py-3">
-              <div>
-                <p className="text-[15px] font-semibold" style={{ fontFamily: SERIF }}>
-                  {v.name}
-                </p>
-                <p className="mt-0.5 text-[12px]" style={{ color: "#6b6258" }}>
-                  {v.note}
-                </p>
-              </div>
-              <p className="text-right text-[13px]">
-                <span className="font-semibold">{v.price}</span>
-                <span className="block text-[11px]" style={{ color: "#8a8278" }}>
-                  per night
-                </span>
-              </p>
-            </div>
-          </div>
+      <div className="grid grid-cols-4 gap-4 px-10 pt-5">
+        {tiles.map((t) => (
+          <Tile key={t.label} src={t.src} label={t.label} className="h-[150px]" />
         ))}
       </div>
       <Credit className="mt-auto pb-3" />
@@ -223,12 +203,12 @@ export function ApplyScreen() {
         <p className="mt-1 text-[24px] font-semibold leading-tight">Claim your free website</p>
       </div>
       <div className="mx-4 mt-4 flex-1 space-y-3 rounded-t-[22px] bg-white p-4">
-        {field("Business name", "Palm Cove Villas")}
-        {field("What does your business do?", "Beachfront villa rentals")}
+        {field("Business name", "Seagrove Home & Living")}
+        {field("What does your business do?", "Furniture and home décor")}
         <div>
           <p className="text-[11px] font-medium text-[#0b1220]">What kind of site do you need?</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-[#1e3a8a] px-3 py-1.5 text-[11px] text-white">Bookings</span>
+            <span className="rounded-full bg-[#1e3a8a] px-3 py-1.5 text-[11px] text-white">Online shop</span>
             <span className="rounded-full bg-[#f3f4f6] px-3 py-1.5 text-[11px] text-[#374151]">Business website</span>
           </div>
         </div>
@@ -284,10 +264,11 @@ export function BuildScreen() {
   return (
     <div className="flex h-full flex-col bg-white font-sans">
       <StatusBar />
-      <div className="flex h-[56px] shrink-0 items-center px-4">
+      <div className="h-[26px] shrink-0" style={{ background: TEAL }} />
+      <div className="flex h-[54px] shrink-0 items-center justify-center border-b border-[#eee7dc]">
         <Logo />
       </div>
-      <div className="relative h-[300px] shrink-0 overflow-hidden bg-[repeating-linear-gradient(135deg,#f3eee7_0_12px,#ece5db_12px_24px)]">
+      <div className="relative h-[290px] shrink-0 overflow-hidden bg-[repeating-linear-gradient(135deg,#f3eee7_0_12px,#ece5db_12px_24px)]">
         <div className="absolute inset-x-8 bottom-8 space-y-2.5">
           {block("mx-auto h-3 w-24")}
           {block("mx-auto h-6 w-56")}
@@ -321,7 +302,7 @@ export function SampleSite({ className }: { className?: string }) {
 /** The example booking site on a desktop browser. */
 export function SampleDesktop({ className }: { className?: string }) {
   return (
-    <BrowserFrame address="palmcovevillas.ky" label="Example of a free website on a desktop" className={className}>
+    <BrowserFrame address="seagrovehome.ky" label="Example of a free website on a desktop" className={className}>
       <DesktopSiteScreen />
     </BrowserFrame>
   );

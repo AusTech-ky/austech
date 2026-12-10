@@ -28,6 +28,7 @@ import {
 import { ApplyForm } from "@/components/free-website/apply-form";
 import { OfferNav } from "@/components/free-website/offer-nav";
 import { StepsDeck } from "@/components/free-website/steps-deck";
+import { HeroPointer } from "@/components/free-website/hero-pointer";
 import { RotatingWord } from "@/components/free-website/rotating-word";
 import { Swipe } from "@/components/free-website/swipe";
 import { SampleDesktop, SampleSite } from "@/components/free-website/sample-site";
@@ -75,6 +76,7 @@ export default async function FreeWebsitePage() {
           className="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(96_165_250/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(96_165_250/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_60%_30%,black,transparent_75%)]"
         />
 
+        <HeroPointer />
         <Container className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h1 className="enter text-[clamp(2.3rem,1.4rem+3.6vw,4.1rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white" style={d(70)}>
@@ -122,11 +124,19 @@ export default async function FreeWebsitePage() {
           {/* The example site on a laptop and a phone, with the offer pinned around it. */}
           <div className="enter relative mx-auto hidden w-full max-w-[640px] sm:block lg:col-span-7 lg:max-w-none xl:-mr-10" style={d(160)}>
             <div aria-hidden className="absolute inset-x-[-10%] top-[5%] -z-10 h-[90%] rounded-full bg-[radial-gradient(closest-side,rgb(45_212_191/0.4),rgb(255_122_89/0.25),transparent)] blur-2xl" />
-            <div className="pb-[10%] pl-[12%]">
+            <div
+              className="pb-[10%] pl-[12%] transition-transform duration-300 ease-out"
+              style={{ transform: "perspective(1400px) rotateY(calc(var(--tx, 0) * 5deg)) rotateX(calc(var(--ty, 0) * -4deg))" }}
+            >
               <SampleDesktop className="ring-1 ring-white/10" />
             </div>
-            <div className="absolute bottom-0 left-0 w-[24%] animate-float">
+            <div
+              className="absolute bottom-0 left-0 w-[24%] transition-transform duration-300 ease-out"
+              style={{ transform: "translate(calc(var(--tx, 0) * -14px), calc(var(--ty, 0) * -10px))" }}
+            >
+              <div className="animate-float">
               <SampleSite className="-rotate-[3deg]" />
+              </div>
             </div>
             <div className="absolute -top-16 right-[6%] rounded-2xl bg-white px-4 py-3 shadow-lift">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Hosting from</p>
@@ -165,7 +175,7 @@ export default async function FreeWebsitePage() {
             Looks great on <span className="accent-serif text-[#ea580c]!">every screen.</span>
           </Heading>
           <p className="mt-3 max-w-xl text-[0.95rem] text-muted sm:text-lead">
-            An example of the kind of site we build: a booking site for a villa stay, on a laptop and on a phone.
+            An example of the kind of site we build: an online home store, on a laptop and on a phone.
           </p>
           <div className="relative mt-8 pb-6 sm:mt-14 sm:pr-[12%]">
             <div aria-hidden className="absolute inset-x-[10%] top-[15%] -z-10 h-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(45_212_191/0.25),rgb(255_181_71/0.18),transparent)] blur-2xl" />
