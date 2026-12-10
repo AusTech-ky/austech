@@ -117,11 +117,11 @@ export default async function FreeWebsitePage() {
           <div className="enter relative mx-auto w-full mt-2 max-w-[240px] sm:mt-0 sm:max-w-[300px] lg:col-span-5 lg:max-w-[330px]" style={d(160)}>
             <div aria-hidden className="absolute inset-x-[-20%] top-[10%] -z-10 h-[80%] rounded-full bg-sky/25 blur-3xl" />
             <SampleSite className="rotate-[2deg]" />
-            <div className="absolute -left-12 bottom-[10%] rounded-2xl bg-white px-3.5 py-2.5 shadow-lift sm:-left-20 sm:px-4 sm:py-3">
+            <div className="absolute -left-12 -bottom-[1%] rounded-2xl bg-white px-3.5 py-2.5 shadow-lift sm:-left-20 sm:px-4 sm:py-3">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Design and build</p>
               <p className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-navy">FREE</p>
             </div>
-            <div className="absolute -right-12 top-[27%] rounded-2xl bg-navy px-4 py-3 text-white shadow-lift ring-1 ring-white/10 sm:-right-14">
+            <div className="absolute -right-12 top-[11%] rounded-2xl bg-navy px-4 py-3 text-white shadow-lift ring-1 ring-white/10 sm:-right-14">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-white/60">Hosting</p>
               <p className="text-[1.3rem] font-bold leading-tight tracking-[-0.02em]">
                 {price(offer.monthly)}
