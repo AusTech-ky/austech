@@ -52,6 +52,23 @@ const icons = { layout: LayoutTemplate, mail: Mail, phone: Smartphone, search: S
 /** Caribbean accents used alongside the brand navy: sea, coral, sun, navy. */
 const tones = ["#0f766e", "#f2613f", "#e0961f", "#1e3a8a"];
 
+/** The button row at the bottom of a pricing card: fills with colour and nudges its arrow when the card is hovered. */
+function PlanCta({ children, className, hover }: { children: React.ReactNode; className?: string; hover?: string }) {
+  return (
+    <span
+      className={cn(
+        "relative mt-7 flex items-center justify-between gap-3 rounded-full px-5 py-3 text-[0.92rem] font-semibold transition-colors duration-300",
+        hover && "group-hover:bg-[var(--cta)]",
+        className,
+      )}
+      style={hover ? ({ "--cta": hover } as React.CSSProperties) : undefined}
+    >
+      {children}
+      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+    </span>
+  );
+}
+
 function Heading({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <Reveal className="slide-left">
@@ -127,27 +144,27 @@ export default async function FreeWebsitePage() {
           <div className="enter relative mx-auto hidden w-full max-w-[640px] sm:block lg:col-span-7 lg:max-w-none xl:-mr-10" style={d(160)}>
             <div aria-hidden className="absolute inset-x-[-10%] top-[5%] -z-10 h-[90%] rounded-full bg-[radial-gradient(closest-side,rgb(45_212_191/0.4),rgb(255_122_89/0.25),transparent)] blur-2xl" />
             <div
-              className="pb-[10%] pl-[12%] transition-transform duration-300 ease-out"
+              className="pb-[13%] pl-[15%] pt-[4%] transition-transform duration-300 ease-out"
               style={{ transform: "perspective(1400px) rotateY(calc(var(--tx, 0) * 5deg)) rotateX(calc(var(--ty, 0) * -4deg))" }}
             >
               <SampleDesktop className="ring-1 ring-white/10" />
             </div>
             <div
-              className="absolute bottom-0 left-0 w-[24%] transition-transform duration-300 ease-out"
+              className="absolute bottom-0 left-0 w-[26%] transition-transform duration-300 ease-out"
               style={{ transform: "translate(calc(var(--tx, 0) * -14px), calc(var(--ty, 0) * -10px))" }}
             >
               <div className="animate-float">
               <SampleSite className="-rotate-[3deg]" />
               </div>
             </div>
-            <div className="absolute -top-16 right-[6%] rounded-2xl bg-white px-4 py-3 shadow-lift">
+            <div className="absolute -right-3 top-0 rounded-2xl bg-white px-4 py-3 shadow-lift xl:-right-6">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Hosting from</p>
               <p className="text-[1.3rem] font-bold leading-tight tracking-[-0.02em] text-[#0f766e]">
                 {fromPrice}
                 <span className="text-[0.8rem] font-medium text-muted">/mo</span>
               </p>
             </div>
-            <div className="absolute -bottom-2 right-[10%] rounded-2xl bg-white px-4 py-3 shadow-lift">
+            <div className="absolute bottom-0 right-[6%] rounded-2xl bg-white px-4 py-3 shadow-lift">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Design and build</p>
               <p className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-[#ff7a59]">FREE</p>
             </div>
@@ -223,50 +240,65 @@ export default async function FreeWebsitePage() {
 
           <div className="mt-8 sm:mt-12">
           <Swipe label="Pricing" gridClassName="sm:gap-4 lg:grid-cols-3">
-            <Reveal className="slide-right relative overflow-hidden rounded-[1.5rem] bg-[linear-gradient(150deg,#1e3a8a,#0f766e)] p-6 text-white shadow-lift sm:p-8">
-              <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-[#ffb547]/30 blur-2xl" />
-              <p className="relative text-[0.85rem] font-medium text-white/70">Your website</p>
-              <p className="relative mt-3 text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em]">FREE</p>
-              <p className="relative mt-3 text-[0.9rem] text-white/65">Designed and built at no cost</p>
-              <ul className="relative mt-5 space-y-2.5 sm:mt-7 sm:space-y-3">
-                {buildIncludes.map((x) => (
-                  <li key={x} className="flex gap-3 text-[0.95rem]">
-                    <Check className="mt-0.5 size-4 shrink-0 text-[#ffcf6b]" strokeWidth={3} /> {x}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            {plans.map((plan, i) => (
-              <Reveal
-                key={plan.key}
-                delay={90 * (i + 1)}
-                className="slide-right relative overflow-hidden rounded-[1.5rem] p-6 sm:p-8"
-                style={{
-                  background: i ? "#fdf0ea" : "#e6f4f1",
-                  boxShadow: `inset 0 0 0 1.5px ${i ? "rgb(242 97 63 / 0.22)" : "rgb(15 118 110 / 0.2)"}, 0 1px 2px rgb(13 16 20 / 0.04)`,
-                }}
+            <Reveal className="slide-right h-full">
+              <a
+                href="#apply"
+                className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[linear-gradient(150deg,#1e3a8a,#0f766e)] p-6 text-white shadow-lift transition-[translate,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-2 hover:shadow-[0_30px_60px_-20px_rgb(15_118_110/0.55)] sm:p-8"
               >
-                <span
-                  className="inline-block rounded-full px-3 py-1 text-[0.8rem] font-semibold text-white"
-                  style={{ background: i ? "#f2613f" : "#0f766e" }}
-                >
-                  {plan.name}
-                </span>
-                <p className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-ink sm:text-[3.25rem]">{price(plan.monthly)}</span>
-                  <span className="text-muted">/month</span>
-                </p>
-                <p className="mt-3 text-[0.9rem] text-muted">{plan.for}</p>
-                <ul className="mt-5 space-y-2.5 sm:mt-7 sm:space-y-3">
-                  {plan.includes.map((x) => (
-                    <li key={x} className="flex gap-3 text-[0.95rem] text-ink-2">
-                      <Check className="mt-0.5 size-4 shrink-0" style={{ color: i ? "#f2613f" : "#0f766e" }} strokeWidth={3} /> {x}
+                <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-[#ffb547]/30 blur-2xl transition-transform duration-500 group-hover:scale-150" />
+                <p className="relative text-[0.85rem] font-medium text-white/70">Your website</p>
+                <p className="relative mt-3 text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em]">FREE</p>
+                <p className="relative mt-3 text-[0.9rem] text-white/65">Designed and built at no cost</p>
+                <ul className="relative mt-5 flex-1 space-y-2.5 sm:mt-7 sm:space-y-3">
+                  {buildIncludes.map((x) => (
+                    <li key={x} className="flex gap-3 text-[0.95rem]">
+                      <Check className="mt-0.5 size-4 shrink-0 text-[#ffcf6b]" strokeWidth={3} /> {x}
                     </li>
                   ))}
                 </ul>
-              </Reveal>
-            ))}
+                <PlanCta className="bg-white/12 text-white group-hover:bg-[#ffb547] group-hover:text-[#0b1220]">Apply for your free website</PlanCta>
+              </a>
+            </Reveal>
+
+            {plans.map((plan, i) => {
+              const tone = i ? "#f2613f" : "#0f766e";
+              return (
+                <Reveal key={plan.key} delay={90 * (i + 1)} className="slide-right h-full">
+                  <a
+                    href="#apply"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] p-6 transition-[translate,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-2 sm:p-8"
+                    style={
+                      {
+                        background: i ? "#fdf0ea" : "#e6f4f1",
+                        "--ring": i ? "rgb(242 97 63 / 0.22)" : "rgb(15 118 110 / 0.2)",
+                        "--glow": i ? "rgb(242 97 63 / 0.35)" : "rgb(15 118 110 / 0.35)",
+                      } as React.CSSProperties
+                    }
+                  >
+                    <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1.5px_var(--ring)] transition-shadow duration-300 group-hover:shadow-[inset_0_0_0_2px_var(--glow),0_30px_60px_-24px_var(--glow)]" />
+                    <div aria-hidden className="absolute -right-20 -top-20 size-48 scale-50 rounded-full opacity-0 blur-2xl transition-[scale,opacity] duration-500 group-hover:scale-100 group-hover:opacity-100" style={{ background: tone }} />
+                    <span className="relative inline-block self-start rounded-full px-3 py-1 text-[0.8rem] font-semibold text-white" style={{ background: tone }}>
+                      {plan.name}
+                    </span>
+                    <p className="relative mt-3 flex items-baseline gap-1.5">
+                      <span className="text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-ink sm:text-[3.25rem]">{price(plan.monthly)}</span>
+                      <span className="text-muted">/month</span>
+                    </p>
+                    <p className="relative mt-3 text-[0.9rem] text-muted">{plan.for}</p>
+                    <ul className="relative mt-5 flex-1 space-y-2.5 sm:mt-7 sm:space-y-3">
+                      {plan.includes.map((x) => (
+                        <li key={x} className="flex gap-3 text-[0.95rem] text-ink-2">
+                          <Check className="mt-0.5 size-4 shrink-0" style={{ color: tone }} strokeWidth={3} /> {x}
+                        </li>
+                      ))}
+                    </ul>
+                    <PlanCta className="bg-white text-ink group-hover:text-white" hover={tone}>
+                      Apply with {plan.name}
+                    </PlanCta>
+                  </a>
+                </Reveal>
+              );
+            })}
           </Swipe>
           </div>
 
