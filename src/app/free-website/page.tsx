@@ -13,7 +13,6 @@ import {
   Plus,
   Search,
   Smartphone,
-  Sparkles,
 } from "lucide-react";
 import { site } from "@/content/site";
 import {
@@ -31,7 +30,7 @@ import { OfferNav } from "@/components/free-website/offer-nav";
 import { StepsDeck } from "@/components/free-website/steps-deck";
 import { RotatingWord } from "@/components/free-website/rotating-word";
 import { Swipe } from "@/components/free-website/swipe";
-import { SampleSite } from "@/components/free-website/sample-site";
+import { SampleDesktop, SampleSite } from "@/components/free-website/sample-site";
 import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
@@ -77,14 +76,8 @@ export default async function FreeWebsitePage() {
         />
 
         <Container className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p
-              className="enter inline-flex items-center gap-2 rounded-full bg-[#ffb547]/15 px-3 py-1 text-[0.8rem] font-medium text-[#ffcf80] ring-1 ring-inset ring-[#ffb547]/35"
-              style={d(0)}
-            >
-              <Sparkles className="size-3.5" /> Limited spots each month
-            </p>
-            <h1 className="enter mt-6 text-[clamp(2.3rem,1.4rem+4vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white" style={d(70)}>
+          <div className="lg:col-span-5">
+            <h1 className="enter text-[clamp(2.3rem,1.4rem+3.6vw,4.1rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white" style={d(70)}>
               A free website
               <br />
               for your{" "}
@@ -93,7 +86,10 @@ export default async function FreeWebsitePage() {
                 className="accent-serif bg-[linear-gradient(90deg,#ffcf6b,#ff7a59)] bg-clip-text pb-[0.08em] text-transparent!"
               />
             </h1>
-            <p className="enter mt-6 max-w-lg text-lead text-white/70" style={d(140)}>
+            <p className="enter mt-3 text-[0.9rem] font-medium text-[#ffcf80]" style={d(100)}>
+              *Limited spots each month
+            </p>
+            <p className="enter mt-5 max-w-lg text-lead text-white/70" style={d(140)}>
               We&apos;re a local team in Grand Cayman. We design and build your website for free. You just pay a
               monthly hosting plan to keep it live and up to date.
             </p>
@@ -117,28 +113,31 @@ export default async function FreeWebsitePage() {
               <Button href="#apply" size="lg" arrow className="bg-[#ffb547]! text-[#0b1220]! hover:bg-[#ffc76e]!">
                 Apply for your free website
               </Button>
-              <a href={site.phone.href} className="inline-flex h-12 items-center justify-center gap-2 px-2 text-[0.95rem] text-white/75 transition-colors hover:text-white">
+              <a href={site.phone.href} className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap px-2 text-[0.95rem] text-white/75 transition-colors hover:text-white">
                 <Phone className="size-4" /> or call {site.phone.display}
               </a>
             </div>
           </div>
 
-          {/* An example site on a phone, with the offer pinned around it. */}
-          <div className="enter relative mx-auto hidden w-full max-w-[300px] sm:block lg:col-span-5 lg:max-w-[330px]" style={d(160)}>
-            <div aria-hidden className="absolute inset-x-[-20%] top-[10%] -z-10 h-[80%] rounded-full bg-[radial-gradient(closest-side,rgb(45_212_191/0.4),rgb(255_122_89/0.25),transparent)] blur-2xl" />
-            <div className="animate-float">
-              <SampleSite className="rotate-[2deg]" />
+          {/* The example site on a laptop and a phone, with the offer pinned around it. */}
+          <div className="enter relative mx-auto hidden w-full max-w-[640px] sm:block lg:col-span-7 lg:max-w-none xl:-mr-10" style={d(160)}>
+            <div aria-hidden className="absolute inset-x-[-10%] top-[5%] -z-10 h-[90%] rounded-full bg-[radial-gradient(closest-side,rgb(45_212_191/0.4),rgb(255_122_89/0.25),transparent)] blur-2xl" />
+            <div className="pb-[10%] pl-[12%]">
+              <SampleDesktop className="ring-1 ring-white/10" />
             </div>
-            <div className="absolute -left-12 -bottom-[1%] rounded-2xl bg-white px-3.5 py-2.5 shadow-lift sm:-left-20 sm:px-4 sm:py-3">
+            <div className="absolute bottom-0 left-0 w-[24%] animate-float">
+              <SampleSite className="-rotate-[3deg]" />
+            </div>
+            <div className="absolute -top-16 right-[6%] rounded-2xl bg-white px-4 py-3 shadow-lift">
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Hosting from</p>
+              <p className="text-[1.3rem] font-bold leading-tight tracking-[-0.02em] text-[#0f766e]">
+                {fromPrice}
+                <span className="text-[0.8rem] font-medium text-muted">/mo</span>
+              </p>
+            </div>
+            <div className="absolute -bottom-2 right-[10%] rounded-2xl bg-white px-4 py-3 shadow-lift">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Design and build</p>
               <p className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-[#ff7a59]">FREE</p>
-            </div>
-            <div className="absolute -right-12 top-[11%] rounded-2xl bg-[#0f766e] px-4 py-3 text-white shadow-lift ring-1 ring-white/10 sm:-right-14">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-white/60">Hosting from</p>
-              <p className="text-[1.3rem] font-bold leading-tight tracking-[-0.02em]">
-                {fromPrice}
-                <span className="text-[0.8rem] font-medium text-white/60">/mo</span>
-              </p>
             </div>
           </div>
         </Container>
@@ -158,6 +157,27 @@ export default async function FreeWebsitePage() {
           </span>
         </Container>
       </div>
+
+      {/* ── Example site, desktop and phone ──────────────────── */}
+      <Section id="example" className="overflow-hidden py-14! sm:hidden">
+        <Container>
+          <Heading>
+            Looks great on <span className="accent-serif text-[#ea580c]!">every screen.</span>
+          </Heading>
+          <p className="mt-3 max-w-xl text-[0.95rem] text-muted sm:text-lead">
+            An example of the kind of site we build: a booking site for a villa stay, on a laptop and on a phone.
+          </p>
+          <div className="relative mt-8 pb-6 sm:mt-14 sm:pr-[12%]">
+            <div aria-hidden className="absolute inset-x-[10%] top-[15%] -z-10 h-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(45_212_191/0.25),rgb(255_181_71/0.18),transparent)] blur-2xl" />
+            <Reveal className="slide-left">
+              <SampleDesktop />
+            </Reveal>
+            <Reveal delay={150} className="slide-right absolute -bottom-2 right-0 w-[30%] max-w-[250px] sm:w-[22%]">
+              <SampleSite className="rotate-[3deg]" />
+            </Reveal>
+          </div>
+        </Container>
+      </Section>
 
       {/* ── What you get ─────────────────────────────────────── */}
       <Section id="what" className="scroll-mt-16 py-14! sm:py-28! lg:py-32!">
@@ -210,7 +230,10 @@ export default async function FreeWebsitePage() {
                 key={plan.key}
                 delay={90 * (i + 1)}
                 className="slide-right relative overflow-hidden rounded-[1.5rem] p-6 sm:p-8"
-                style={{ background: i ? "#fdf0ea" : "#e6f4f1" }}
+                style={{
+                  background: i ? "#fdf0ea" : "#e6f4f1",
+                  boxShadow: `inset 0 0 0 1.5px ${i ? "rgb(242 97 63 / 0.22)" : "rgb(15 118 110 / 0.2)"}, 0 1px 2px rgb(13 16 20 / 0.04)`,
+                }}
               >
                 <span
                   className="inline-block rounded-full px-3 py-1 text-[0.8rem] font-semibold text-white"
