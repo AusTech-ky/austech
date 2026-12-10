@@ -11,11 +11,13 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  style,
   as: Tag = "div",
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  style?: React.CSSProperties;
   as?: "div" | "li" | "section" | "article";
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -43,7 +45,7 @@ export function Reveal({
       ref={ref as any}
       data-visible={visible}
       className={cn("reveal", className)}
-      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
+      style={{ ...style, "--reveal-delay": `${delay}ms` } as React.CSSProperties}
     >
       {children}
     </Tag>

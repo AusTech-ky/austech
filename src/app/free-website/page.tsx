@@ -206,9 +206,18 @@ export default async function FreeWebsitePage() {
             </Reveal>
 
             {plans.map((plan, i) => (
-              <Reveal key={plan.key} delay={90 * (i + 1)} className="slide-right relative overflow-hidden rounded-[1.5rem] bg-white p-6 ring-1 ring-line sm:p-8">
-                <span aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: i ? "#f2613f" : "#0f766e" }} />
-                <p className="text-[0.85rem] font-medium text-muted">{plan.name}</p>
+              <Reveal
+                key={plan.key}
+                delay={90 * (i + 1)}
+                className="slide-right relative overflow-hidden rounded-[1.5rem] p-6 sm:p-8"
+                style={{ background: i ? "#fdf0ea" : "#e6f4f1" }}
+              >
+                <span
+                  className="inline-block rounded-full px-3 py-1 text-[0.8rem] font-semibold text-white"
+                  style={{ background: i ? "#f2613f" : "#0f766e" }}
+                >
+                  {plan.name}
+                </span>
                 <p className="mt-3 flex items-baseline gap-1.5">
                   <span className="text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-ink sm:text-[3.25rem]">{price(plan.monthly)}</span>
                   <span className="text-muted">/month</span>
