@@ -428,7 +428,7 @@ export default async function FreeWebsitePage() {
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_60%_at_15%_20%,rgb(20_184_166/0.35),transparent_70%),radial-gradient(ellipse_50%_50%_at_90%_90%,rgb(255_122_89/0.3),transparent_70%)]"
         />
         <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="contents lg:block lg:col-span-5">
+          <div className="contents lg:sticky lg:top-24 lg:col-span-5 lg:block lg:self-start">
             <h2 className="text-h1 font-semibold text-white">
               Claim your <span className="accent-serif bg-[linear-gradient(90deg,#ffcf6b,#ff7a59)] bg-clip-text text-transparent!">free website.</span>
             </h2>
