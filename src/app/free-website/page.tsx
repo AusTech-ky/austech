@@ -27,7 +27,9 @@ import {
   steps,
 } from "@/content/free-website";
 import { ApplyForm } from "@/components/free-website/apply-form";
-import { MobileApplyBar } from "@/components/free-website/mobile-apply-bar";
+import { OfferNav } from "@/components/free-website/offer-nav";
+import { StepsLine } from "@/components/free-website/steps-line";
+import { Swipe } from "@/components/free-website/swipe";
 import { SampleSite } from "@/components/free-website/sample-site";
 import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/layout";
@@ -45,8 +47,18 @@ const d = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as React.CSSPropertie
 const icons = { layout: LayoutTemplate, mail: Mail, phone: Smartphone, search: Search };
 
 function Heading({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <h2 className={cn("max-w-2xl text-h2 font-semibold text-ink", className)}>{children}</h2>;
+  return (
+    <Reveal className="slide-left">
+      <h2 className={cn("max-w-2xl text-h2 font-semibold text-ink", className)}>{children}</h2>
+    </Reveal>
+  );
 }
+
+/** Kinds of local business, for the moving band under the hero. */
+const businesses = [
+  "Restaurants", "Salons", "Boat tours", "Contractors", "Fitness studios", "Landscapers",
+  "Cafés", "Dive shops", "Cleaning services", "Auto repair", "Photographers", "Real estate",
+];
 
 export default async function FreeWebsitePage() {
   // Rendered per request so the Turnstile key is read from the runtime environment, as on /contact.
@@ -110,7 +122,9 @@ export default async function FreeWebsitePage() {
           {/* An example site on a phone, with the offer pinned around it. */}
           <div className="enter relative mx-auto w-full mt-2 max-w-[240px] sm:mt-0 sm:max-w-[300px] lg:col-span-5 lg:max-w-[330px]" style={d(160)}>
             <div aria-hidden className="absolute inset-x-[-20%] top-[10%] -z-10 h-[80%] rounded-full bg-sky/25 blur-3xl" />
-            <SampleSite className="rotate-[2deg]" />
+            <div className="animate-float">
+              <SampleSite className="rotate-[2deg]" />
+            </div>
             <div className="absolute -left-12 -bottom-[1%] rounded-2xl bg-white px-3.5 py-2.5 shadow-lift sm:-left-20 sm:px-4 sm:py-3">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Design and build</p>
               <p className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-navy">FREE</p>
@@ -141,8 +155,24 @@ export default async function FreeWebsitePage() {
         </Container>
       </div>
 
+      {/* ── Ticker ───────────────────────────────────────────── */}
+      <div className="overflow-hidden bg-navy py-3.5 text-white" aria-label={`For ${businesses.join(", ")} and more`}>
+        <div className="marquee flex w-max" aria-hidden>
+          {[0, 1].map((copy) => (
+            <span key={copy} className="flex shrink-0 items-center">
+              {businesses.map((b) => (
+                <span key={b} className="flex items-center gap-5 px-2.5 text-[0.95rem] font-medium sm:text-[1.05rem]">
+                  {b}
+                  <span className="size-1.5 rounded-full bg-sky" />
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* ── What you get ─────────────────────────────────────── */}
-      <Section className="py-14! sm:py-28! lg:py-32!">
+      <Section id="what" className="scroll-mt-16 py-14! sm:py-28! lg:py-32!">
         <Container>
           <Heading>
             Everything you need <span className="accent-serif">to get found.</span>
@@ -151,7 +181,7 @@ export default async function FreeWebsitePage() {
             {included.map((item, i) => {
               const Icon = icons[item.icon];
               return (
-                <Reveal key={item.title} delay={i * 60} className="group rounded-card bg-white p-4 shadow-soft ring-1 ring-line transition-shadow hover:shadow-lift sm:p-6">
+                <Reveal key={item.title} delay={i * 90} className="zoom group rounded-card bg-white p-4 shadow-soft ring-1 ring-line transition-shadow hover:shadow-lift sm:p-6">
                   <span className="grid size-10 place-items-center rounded-xl bg-navy text-white transition-transform duration-300 group-hover:-rotate-6 sm:size-12 sm:rounded-2xl">
                     <Icon className="size-5" strokeWidth={1.8} />
                   </span>
@@ -165,14 +195,15 @@ export default async function FreeWebsitePage() {
       </Section>
 
       {/* ── Pricing ──────────────────────────────────────────── */}
-      <Section tone="canvas" className="py-14! sm:py-28! lg:py-32!">
+      <Section id="pricing" tone="canvas" className="scroll-mt-16 py-14! sm:py-28! lg:py-32!">
         <Container>
           <Heading>
             Simple pricing. <span className="accent-serif">No surprises.</span>
           </Heading>
 
-          <div className="mt-8 grid gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-3">
-            <Reveal className="relative overflow-hidden rounded-[1.5rem] bg-navy p-6 text-white shadow-lift sm:p-8">
+          <div className="mt-8 sm:mt-12">
+          <Swipe label="Pricing" gridClassName="sm:gap-4 lg:grid-cols-3">
+            <Reveal className="slide-right relative overflow-hidden rounded-[1.5rem] bg-navy p-6 text-white shadow-lift sm:p-8">
               <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-sky/25 blur-2xl" />
               <p className="relative text-[0.85rem] font-medium text-white/70">Your website</p>
               <p className="relative mt-3 text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em]">FREE</p>
@@ -187,7 +218,7 @@ export default async function FreeWebsitePage() {
             </Reveal>
 
             {plans.map((plan, i) => (
-              <Reveal key={plan.key} delay={60 * (i + 1)} className="rounded-[1.5rem] bg-white p-6 ring-1 ring-line sm:p-8">
+              <Reveal key={plan.key} delay={90 * (i + 1)} className="slide-right rounded-[1.5rem] bg-white p-6 ring-1 ring-line sm:p-8">
                 <p className="text-[0.85rem] font-medium text-muted">{plan.name}</p>
                 <p className="mt-3 flex items-baseline gap-1.5">
                   <span className="text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-ink sm:text-[3.25rem]">{price(plan.monthly)}</span>
@@ -203,6 +234,7 @@ export default async function FreeWebsitePage() {
                 </ul>
               </Reveal>
             ))}
+          </Swipe>
           </div>
 
           <Reveal className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -219,16 +251,15 @@ export default async function FreeWebsitePage() {
       </Section>
 
       {/* ── How it works ─────────────────────────────────────── */}
-      <Section className="py-14! sm:py-28! lg:py-32!">
+      <Section id="how" className="scroll-mt-16 py-14! sm:py-28! lg:py-32!">
         <Container>
           <Heading>
             Live in <span className="accent-serif">four steps.</span>
           </Heading>
           <ol className="relative mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
-            <span aria-hidden className="absolute bottom-6 left-5 top-6 w-px bg-[linear-gradient(180deg,var(--color-navy),var(--color-sky))] sm:hidden" />
-            <span aria-hidden className="absolute left-6 right-6 top-6 hidden h-px bg-[linear-gradient(90deg,var(--color-navy),var(--color-sky))] lg:block" />
+            <StepsLine />
             {steps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 80} className="relative flex items-start gap-4 sm:block">
+              <Reveal as="li" key={s.title} delay={i * 120} className="slide-right relative flex items-start gap-4 sm:block">
                 <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-navy font-semibold text-white ring-[6px] ring-paper sm:size-12 sm:text-[1.1rem] sm:ring-8">
                   {i + 1}
                 </span>
@@ -266,7 +297,7 @@ export default async function FreeWebsitePage() {
                 body: "You use it while you're on a hosting plan. Your content, logo and domain stay yours.",
               },
             ].map(({ Icon, title, body }, i) => (
-              <Reveal key={title} delay={i * 60} className="flex gap-4 rounded-card bg-white p-5 ring-1 ring-line sm:p-6">
+              <Reveal key={title} delay={i * 60} className={cn(i % 2 ? "slide-right" : "slide-left", "flex gap-4 rounded-card bg-white p-5 ring-1 ring-line sm:p-6")}>
                 <Icon className="size-6 shrink-0 text-navy" strokeWidth={1.8} />
                 <div>
                   <h3 className="font-semibold text-ink">{title}</h3>
@@ -317,7 +348,7 @@ export default async function FreeWebsitePage() {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────── */}
-      <Section className="py-14! sm:py-28! lg:py-32!">
+      <Section id="faq" className="scroll-mt-16 py-14! sm:py-28! lg:py-32!">
         <Container className="max-w-[860px]">
           <Heading>Good questions.</Heading>
           <div className="mt-8 space-y-2.5 sm:mt-10 sm:space-y-3">
@@ -339,7 +370,7 @@ export default async function FreeWebsitePage() {
         </Container>
       </Section>
 
-      <MobileApplyBar label="Apply for a free website" />
+      <OfferNav />
     </>
   );
 }
