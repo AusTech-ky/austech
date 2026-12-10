@@ -5,8 +5,10 @@ import {
   ArrowRight,
   BadgeCheck,
   Check,
+  Clock,
   Code2,
   FileText,
+  Globe,
   LayoutTemplate,
   Mail,
   MapPin,
@@ -34,6 +36,7 @@ import { OfferNav } from "@/components/free-website/offer-nav";
 import { StepsLine } from "@/components/free-website/steps-line";
 import { HeroPointer } from "@/components/free-website/hero-pointer";
 import { RotatingWord } from "@/components/free-website/rotating-word";
+import { TiltCard } from "@/components/free-website/tilt-card";
 import { Swipe } from "@/components/free-website/swipe";
 import { SampleDesktop, SampleSite } from "@/components/free-website/sample-site";
 import { Button } from "@/components/ui/button";
@@ -253,13 +256,13 @@ export default async function FreeWebsitePage() {
           <div className="mt-8 sm:mt-12">
           <Swipe label="Pricing" gridClassName="lg:grid-cols-3 lg:gap-4">
             <Reveal className="slide-right h-full">
-              <a
+              <TiltCard
                 href="#apply"
-                className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[linear-gradient(150deg,#1e3a8a,#0f766e)] p-6 text-white shadow-lift transition-[translate,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 sm:p-8"
+                light="rgb(255 255 255 / 0.14)"
+                className="rounded-[1.5rem] bg-[linear-gradient(150deg,#1e3a8a,#0f766e)] p-6 text-white shadow-lift sm:p-8"
               >
-                <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-[#ffb547]/30 blur-2xl" />
                 <p className="relative text-[0.85rem] font-medium text-white/70">Your website</p>
-                <p className="relative mt-3 text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em]">FREE</p>
+                <p className="relative mt-3 origin-left text-[2.6rem] font-bold leading-none tracking-[-0.04em] transition-transform duration-300 group-hover:scale-105 sm:text-[3.25rem]">FREE</p>
                 <p className="relative mt-3 text-[0.9rem] text-white/65">Designed and built at no cost</p>
                 <ul className="relative mt-5 flex-1 space-y-2.5 sm:mt-7 sm:space-y-3">
                   {buildIncludes.map((x) => (
@@ -268,31 +271,31 @@ export default async function FreeWebsitePage() {
                     </li>
                   ))}
                 </ul>
-                <PlanCta className="bg-white/12 text-white">Apply now</PlanCta>
-              </a>
+                <PlanCta className="bg-white/12 text-white group-hover:bg-[#ffb547] group-hover:text-[#0b1220]">Apply now</PlanCta>
+              </TiltCard>
             </Reveal>
 
             {plans.map((plan, i) => {
               const tone = i ? "#f2613f" : "#0f766e";
               return (
                 <Reveal key={plan.key} delay={90 * (i + 1)} className="slide-right h-full">
-                  <a
+                  <TiltCard
                     href="#apply"
-                    className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] p-6 transition-[translate,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 sm:p-8"
+                    className="rounded-[1.5rem] p-6 sm:p-8"
                     style={
                       {
                         background: i ? "#fdf0ea" : "#e6f4f1",
                         "--ring": i ? "rgb(242 97 63 / 0.22)" : "rgb(15 118 110 / 0.2)",
-                        "--glow": i ? "rgb(242 97 63 / 0.35)" : "rgb(15 118 110 / 0.35)",
+                        "--tone": tone,
                       } as React.CSSProperties
                     }
                   >
-                    <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1.5px_var(--ring)] transition-shadow duration-300 group-hover:shadow-[inset_0_0_0_1.5px_var(--glow),0_14px_30px_-18px_rgb(13_16_20/0.25)]" />
+                    <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1.5px_var(--ring)] transition-shadow duration-300 group-hover:shadow-[inset_0_0_0_2px_var(--tone),0_24px_50px_-24px_rgb(13_16_20/0.35)]" />
                     <span className="relative inline-block self-start rounded-full px-3 py-1 text-[0.8rem] font-semibold text-white" style={{ background: tone }}>
                       {plan.name}
                     </span>
-                    <p className="relative mt-3 flex items-baseline gap-1.5">
-                      <span className="text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-ink sm:text-[3.25rem]">{price(plan.monthly)}</span>
+                    <p className="relative mt-3 flex items-baseline gap-3">
+                      <span className="origin-left text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-ink transition-transform duration-300 group-hover:scale-105 sm:text-[3.25rem]">{price(plan.monthly)}</span>
                       <span className="text-muted">/month</span>
                     </p>
                     <p className="relative mt-3 text-[0.9rem] text-muted">{plan.for}</p>
@@ -303,25 +306,46 @@ export default async function FreeWebsitePage() {
                         </li>
                       ))}
                     </ul>
-                    <PlanCta className="bg-white text-ink">
+                    <PlanCta className="bg-white text-ink transition-colors duration-300 group-hover:bg-[var(--tone)] group-hover:text-white">
                       Apply with {plan.name}
                     </PlanCta>
-                  </a>
+                  </TiltCard>
                 </Reveal>
               );
             })}
           </Swipe>
           </div>
 
-          <Reveal className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <p className="shrink-0 text-[0.9rem] font-medium text-muted">Hosting starts on launch day. Cancel any time. Quoted separately:</p>
-            <ul className="flex flex-wrap gap-2">
-              {notIncluded.map((x) => (
-                <li key={x} className="rounded-full bg-white px-3 py-1 text-[0.85rem] text-ink-2 ring-1 ring-line">
+          <Reveal className="mt-6 grid gap-5 rounded-[1.5rem] bg-white p-5 shadow-soft sm:mt-8 sm:p-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10">
+            <ul className="flex flex-col gap-2.5 sm:flex-row sm:gap-6">
+              {["Hosting starts on launch day", "Cancel any time"].map((x) => (
+                <li key={x} className="flex items-center gap-2.5 text-[0.95rem] font-medium text-ink">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#0f766e]">
+                    <Check className="size-3.5 text-white" strokeWidth={3} />
+                  </span>
                   {x}
                 </li>
               ))}
             </ul>
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3 lg:justify-end">
+              <p className="shrink-0 text-[0.9rem] text-muted">Quoted separately:</p>
+              <ul className="flex flex-wrap gap-2">
+                {notIncluded.map((x, i) => {
+                  const Icon = [Clock, Sparkles, Globe][i % 3];
+                  const tint = [
+                    ["#fff3dc", "#b7791f"],
+                    ["#fdf0ea", "#f2613f"],
+                    ["#e6f4f1", "#0f766e"],
+                  ][i % 3];
+                  return (
+                    <li key={x} className="flex items-center gap-1.5 rounded-full py-1.5 pl-2 pr-3 text-[0.85rem] font-medium text-ink-2" style={{ background: tint[0] }}>
+                      <Icon className="size-3.5" style={{ color: tint[1] }} strokeWidth={2.2} />
+                      {x}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </Reveal>
         </Container>
       </Section>
