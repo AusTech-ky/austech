@@ -66,10 +66,10 @@ export const buildIncludes = [
 export const notIncluded = ["Extra support time", "New features after launch", "Domain and email fees"];
 
 export const steps = [
-  { title: "Apply", body: "Two minutes, right here." },
-  { title: "We talk", body: "A quick call about your business." },
-  { title: "We build", body: "Send your logo, photos and words." },
-  { title: "You go live", body: "Hosting starts on launch day." },
+  { title: "Apply", body: "Tell us about your business. It takes two minutes." },
+  { title: "We talk", body: "We call you to plan what your site needs." },
+  { title: "We build", body: "Send us your photos and words. We design and build it." },
+  { title: "You go live", body: "Your site goes live and hosting starts. We're here for updates." },
 ];
 
 export const faqs = [

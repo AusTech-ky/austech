@@ -28,7 +28,8 @@ import {
 } from "@/content/free-website";
 import { ApplyForm } from "@/components/free-website/apply-form";
 import { OfferNav } from "@/components/free-website/offer-nav";
-import { StepsLine } from "@/components/free-website/steps-line";
+import { StepsDeck } from "@/components/free-website/steps-deck";
+import { RotatingWord } from "@/components/free-website/rotating-word";
 import { Swipe } from "@/components/free-website/swipe";
 import { SampleSite } from "@/components/free-website/sample-site";
 import { Button } from "@/components/ui/button";
@@ -88,20 +89,25 @@ export default async function FreeWebsitePage() {
             >
               <Sparkles className="size-3.5" /> Limited spots each month
             </p>
-            <h1 className="enter mt-6 text-display font-semibold text-white" style={d(70)}>
-              Get a website <span className="accent-serif bg-[linear-gradient(90deg,#ffcf6b,#ff7a59)] bg-clip-text text-transparent!">for free.</span>
+            <h1 className="enter mt-6 text-[clamp(2.3rem,1.4rem+4vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white" style={d(70)}>
+              A free website
+              <br />
+              for your{" "}
+              <RotatingWord
+                words={["café.", "salon.", "shop.", "boat tours.", "gym.", "business."]}
+                className="accent-serif bg-[linear-gradient(90deg,#ffcf6b,#ff7a59)] bg-clip-text pb-[0.08em] text-transparent!"
+              />
             </h1>
             <p className="enter mt-6 max-w-lg text-lead text-white/70" style={d(140)}>
               We&apos;re a local team in Grand Cayman. We design and build your website for free. You just pay a
               monthly hosting plan to keep it live and up to date.
             </p>
 
-            <ul className="enter mt-7 grid max-w-lg grid-cols-2 gap-x-4 gap-y-3 text-[0.9rem] text-white sm:text-[1rem]" style={d(180)}>
+            <ul className="enter mt-7 flex max-w-xl flex-wrap gap-x-5 gap-y-2.5 text-[0.9rem] text-white sm:text-[1rem]" style={d(180)}>
               {[
                 "Free to build",
                 `Hosting from ${fromPrice}/mo`,
                 "1 hr of updates/mo",
-                "No contract",
               ].map((x) => (
                 <li key={x} className="flex items-center gap-2.5">
                   <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#2dd4bf]">
@@ -123,7 +129,7 @@ export default async function FreeWebsitePage() {
           </div>
 
           {/* An example site on a phone, with the offer pinned around it. */}
-          <div className="enter relative mx-auto w-full mt-2 max-w-[240px] sm:mt-0 sm:max-w-[300px] lg:col-span-5 lg:max-w-[330px]" style={d(160)}>
+          <div className="enter relative mx-auto hidden w-full max-w-[300px] sm:block lg:col-span-5 lg:max-w-[330px]" style={d(160)}>
             <div aria-hidden className="absolute inset-x-[-20%] top-[10%] -z-10 h-[80%] rounded-full bg-[radial-gradient(closest-side,rgb(45_212_191/0.4),rgb(255_122_89/0.25),transparent)] blur-2xl" />
             <div className="animate-float">
               <SampleSite className="rotate-[2deg]" />
@@ -254,28 +260,18 @@ export default async function FreeWebsitePage() {
         </Container>
       </Section>
 
-      {/* ── How it works ─────────────────────────────────────── */}
-      <Section id="how" className="scroll-mt-16 py-14! sm:py-28! lg:py-32!">
-        <Container>
-          <Heading>
-            Live in <span className="accent-serif">four steps.</span>
-          </Heading>
-          <ol className="relative mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
-            <StepsLine />
-            {steps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 120} className="slide-right relative flex items-start gap-4 sm:block">
-                <span style={{ background: tones[i % tones.length] }} className="relative grid size-10 shrink-0 place-items-center rounded-full font-semibold text-white ring-[6px] ring-paper sm:size-12 sm:text-[1.1rem] sm:ring-8">
-                  {i + 1}
-                </span>
-                <div className="pt-1.5 sm:pt-0">
-                  <h3 className="text-[1.1rem] font-semibold text-ink sm:mt-5 sm:text-[1.2rem]">{s.title}</h3>
-                  <p className="mt-1 text-[0.95rem] text-muted sm:mt-1.5">{s.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </Container>
-      </Section>
+      {/* ── How it works: a slide deck that holds still while you scroll ── */}
+      <section id="how" className="scroll-mt-16 bg-paper">
+        <StepsDeck
+          steps={steps}
+          tones={tones}
+          heading={
+            <h2 className="text-h2 font-semibold text-ink">
+              Live in <span className="accent-serif text-[#ea580c]!">four steps.</span>
+            </h2>
+          }
+        />
+      </section>
 
       {/* ── The fine print ───────────────────────────────────── */}
       <Section tone="canvas" className="py-14! sm:py-20!">

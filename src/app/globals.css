@@ -285,3 +285,11 @@
   .marquee { animation: none; }
   .reveal.slide-left, .reveal.slide-right, .reveal.zoom { transform: none; }
 }
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.word-in { animation: word-in 0.55s var(--ease-out-soft) both; }
+@media (prefers-reduced-motion: reduce) {
+  .word-in { animation: none; }
+}
