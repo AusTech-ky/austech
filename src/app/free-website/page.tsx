@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import {
+  ArrowRight,
   BadgeCheck,
   Check,
   Code2,
+  FileText,
   LayoutTemplate,
   Mail,
   MapPin,
@@ -337,11 +339,18 @@ export default async function FreeWebsitePage() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 text-[0.9rem] text-muted">
-            <Link href="/free-website/terms" className="font-medium text-navy underline underline-offset-4">
+          <Reveal className="mt-6 sm:mt-8">
+            <Link
+              href="/free-website/terms"
+              className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-5 text-[0.95rem] font-medium text-ink shadow-soft transition-shadow hover:shadow-lift"
+            >
+              <span className="grid size-9 place-items-center rounded-full bg-[#0f766e] text-white transition-transform duration-300 group-hover:-rotate-6">
+                <FileText className="size-4" strokeWidth={2} />
+              </span>
               Read the full terms and conditions
+              <ArrowRight className="size-4 text-[#f2613f] transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
-          </p>
+          </Reveal>
         </Container>
       </Section>
 
