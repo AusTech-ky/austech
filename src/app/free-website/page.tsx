@@ -249,7 +249,7 @@ export default async function FreeWebsitePage() {
           </Heading>
 
           <div className="mt-8 sm:mt-12">
-          <Swipe label="Pricing" gridClassName="sm:gap-4 lg:grid-cols-3">
+          <Swipe label="Pricing" gridClassName="lg:grid-cols-3 lg:gap-4">
             <Reveal className="slide-right h-full">
               <a
                 href="#apply"
