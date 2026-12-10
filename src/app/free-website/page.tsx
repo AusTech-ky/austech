@@ -27,7 +27,7 @@ import {
 } from "@/content/free-website";
 import { ApplyForm } from "@/components/free-website/apply-form";
 import { OfferNav } from "@/components/free-website/offer-nav";
-import { StepsDeck } from "@/components/free-website/steps-deck";
+import { StepsLine } from "@/components/free-website/steps-line";
 import { HeroPointer } from "@/components/free-website/hero-pointer";
 import { RotatingWord } from "@/components/free-website/rotating-word";
 import { Swipe } from "@/components/free-website/swipe";
@@ -282,17 +282,27 @@ export default async function FreeWebsitePage() {
       </Section>
 
       {/* ── How it works: a slide deck that holds still while you scroll ── */}
-      <section id="how" className="scroll-mt-16 bg-paper">
-        <StepsDeck
-          steps={steps}
-          tones={tones}
-          heading={
-            <h2 className="text-h2 font-semibold text-ink">
-              Live in <span className="accent-serif text-[#ea580c]!">four steps.</span>
-            </h2>
-          }
-        />
-      </section>
+      <Section id="how" className="scroll-mt-16 py-14! sm:py-28! lg:py-32!">
+        <Container>
+          <Heading>
+            Live in <span className="accent-serif text-[#ea580c]!">four steps.</span>
+          </Heading>
+          <ol className="relative mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
+            <StepsLine />
+            {steps.map((s, i) => (
+              <Reveal as="li" key={s.title} delay={i * 120} className="slide-right relative flex items-start gap-4 sm:block">
+                <span style={{ background: tones[i % tones.length] }} className="relative grid size-10 shrink-0 place-items-center rounded-full font-semibold text-white ring-[6px] ring-paper sm:size-12 sm:text-[1.1rem] sm:ring-8">
+                  {i + 1}
+                </span>
+                <div className="pt-1.5 sm:pt-0">
+                  <h3 className="text-[1.1rem] font-semibold text-ink sm:mt-5 sm:text-[1.2rem]">{s.title}</h3>
+                  <p className="mt-1 text-[0.95rem] text-muted sm:mt-1.5">{s.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </Container>
+      </Section>
 
       {/* ── The fine print ───────────────────────────────────── */}
       <Section tone="canvas" className="py-14! sm:py-20!">

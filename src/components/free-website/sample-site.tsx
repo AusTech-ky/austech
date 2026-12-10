@@ -1,4 +1,4 @@
-import { Check, Menu, Phone, PhoneOff, Search, ShoppingBag } from "lucide-react";
+import { Menu, Search, ShoppingBag } from "lucide-react";
 import { BrowserFrame, PhoneFrame } from "@/components/mockups/frames";
 import { StatusBar } from "@/components/mockups/primitives";
 import { cn } from "@/lib/cn";
@@ -183,109 +183,6 @@ export function DesktopSiteScreen() {
         ))}
       </div>
       <Credit className="mt-auto pb-3" />
-    </div>
-  );
-}
-
-/** Step 1: the application, filled in on a phone. */
-export function ApplyScreen() {
-  const field = (label: string, value: string) => (
-    <div>
-      <p className="text-[11px] font-medium text-[#0b1220]">{label}</p>
-      <div className="mt-1 rounded-[10px] bg-[#f3f4f6] px-3 py-2.5 text-[13px] text-[#0b1220]">{value}</div>
-    </div>
-  );
-  return (
-    <div className="flex h-full flex-col bg-[#0b1220] font-sans">
-      <StatusBar dark />
-      <div className="px-5 pt-3 text-white">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#2dd4bf]">austech.ky</p>
-        <p className="mt-1 text-[24px] font-semibold leading-tight">Claim your free website</p>
-      </div>
-      <div className="mx-4 mt-4 flex-1 space-y-3 rounded-t-[22px] bg-white p-4">
-        {field("Business name", "Seagrove Home & Living")}
-        {field("What does your business do?", "Furniture and home décor")}
-        <div>
-          <p className="text-[11px] font-medium text-[#0b1220]">What kind of site do you need?</p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-[#1e3a8a] px-3 py-1.5 text-[11px] text-white">Online shop</span>
-            <span className="rounded-full bg-[#f3f4f6] px-3 py-1.5 text-[11px] text-[#374151]">Business website</span>
-          </div>
-        </div>
-        <p className="flex items-center gap-2 text-[11px] text-[#374151]">
-          <span className="grid size-4 place-items-center rounded bg-[#1e3a8a]">
-            <Check className="size-3 text-white" strokeWidth={3} />
-          </span>
-          I accept the offer terms
-        </p>
-        <div className="flex h-11 items-center justify-center rounded-full bg-[#ffb547] text-[13px] font-semibold text-[#0b1220]">Apply for a free website</div>
-        <div className="flex items-center gap-2 rounded-xl bg-[#e7f7ef] px-3 py-2.5 text-[12px] font-medium text-[#13915f]">
-          <Check className="size-4" strokeWidth={3} /> Application sent. We&apos;ll call you soon.
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Step 2: Austech calling. */
-export function CallScreen() {
-  return (
-    <div className="flex h-full flex-col items-center bg-[linear-gradient(180deg,#0f766e,#1e3a8a_60%,#0b1220)] font-sans text-white">
-      <StatusBar dark />
-      <p className="mt-16 text-[13px] text-white/70">Incoming call</p>
-      <span className="relative mt-6 grid size-[96px] place-items-center rounded-full bg-white">
-        <span className="absolute inset-0 animate-ping rounded-full bg-white/30" />
-        <svg width="48" height="48" viewBox="1 1 22 22" fill="none" stroke="#1E3A8A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M12 20v2M12 2v2M17 20v2M17 2v2M2 12h2M2 17h2M2 7h2M20 12h2M20 17h2M20 7h2M7 20v2M7 2v2" />
-          <rect x="4" y="4" width="16" height="16" rx="2" />
-          <rect x="8" y="8" width="8" height="8" rx="1" />
-        </svg>
-      </span>
-      <p className="mt-6 text-[30px] font-semibold">Austech</p>
-      <p className="mt-1 text-[14px] text-white/70">Grand Cayman</p>
-      <div className="mx-6 mt-10 rounded-2xl bg-white/10 px-4 py-3 text-[13px] leading-snug text-white/90 ring-1 ring-white/15">
-        &ldquo;Hi! Let&apos;s talk about your new website. What do your customers need to see?&rdquo;
-      </div>
-      <div className="mt-auto mb-20 flex w-full justify-around px-12">
-        <span className="grid size-[64px] place-items-center rounded-full bg-[#ef4444]">
-          <PhoneOff className="size-6" />
-        </span>
-        <span className="grid size-[64px] animate-bounce place-items-center rounded-full bg-[#22c55e]">
-          <Phone className="size-6" />
-        </span>
-      </div>
-    </div>
-  );
-}
-
-/** Step 3: the store taking shape, as shimmering blocks with a progress chip. */
-export function BuildScreen() {
-  const block = (cls: string) => <div className={cn("animate-pulse rounded-[8px] bg-[#e7e2da]", cls)} />;
-  return (
-    <div className="flex h-full flex-col bg-white font-sans">
-      <StatusBar />
-      <div className="h-[26px] shrink-0" style={{ background: TEAL }} />
-      <div className="flex h-[54px] shrink-0 items-center justify-center border-b border-[#eee7dc]">
-        <Logo />
-      </div>
-      <div className="relative h-[290px] shrink-0 overflow-hidden bg-[repeating-linear-gradient(135deg,#f3eee7_0_12px,#ece5db_12px_24px)]">
-        <div className="absolute inset-x-8 bottom-8 space-y-2.5">
-          {block("mx-auto h-3 w-24")}
-          {block("mx-auto h-6 w-56")}
-          {block("mx-auto h-8 w-28")}
-        </div>
-      </div>
-      <div className="space-y-2 px-4 py-4">
-        {block("mx-auto h-3 w-40")}
-        {block("mx-auto h-3 w-52")}
-      </div>
-      <div className="grid grid-cols-2 gap-2.5 px-3.5">
-        {block("h-[110px]")}
-        {block("h-[110px]")}
-      </div>
-      <div className="mx-auto mt-auto mb-10 flex items-center gap-2 rounded-full bg-[#0b1220] px-4 py-2 text-[12px] font-medium text-white shadow-lg">
-        <span className="size-2 animate-pulse rounded-full bg-[#ffb547]" /> Building your site… 72%
-      </div>
     </div>
   );
 }
