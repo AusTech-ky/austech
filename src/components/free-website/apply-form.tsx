@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { ArrowRight, Check, Loader2, Plus } from "lucide-react";
 import { applicationOptions } from "@/content/free-website";
 import {
   submitApplication,
@@ -100,7 +100,7 @@ export function ApplyForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
   const [state, action, pending] = useActionState(submitApplication, initial);
   const successRef = useRef<HTMLDivElement>(null);
   const v = state.values ?? {};
-  const [currentSite, setCurrentSite] = useState(v.currentSite ?? "");
+  const [note, setNote] = useState(!!v.message);
 
   useEffect(() => {
     if (state.status !== "success") return;
@@ -164,31 +164,6 @@ export function ApplyForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
         </Field>
       </div>
 
-      <Field id="industry" label="What does your business do?" error={e.industry}>
-        <input
-          id="industry"
-          name="industry"
-          placeholder="For example: restaurant, salon, landscaping, boat tours"
-          defaultValue={v.industry}
-          className={cn(inputClass, "h-10")}
-          {...invalid("industry")}
-        />
-      </Field>
-
-      <Choice
-        name="currentSite"
-        legend="Do you have a website today?"
-        options={applicationOptions.hasWebsite}
-        defaultValue={v.currentSite}
-        error={e.currentSite}
-        onChange={setCurrentSite}
-      />
-      {(currentSite === "outdated" || currentSite === "social-only") && (
-        <Field id="currentUrl" label={currentSite === "outdated" ? "Your current website" : "Your Facebook or Instagram page"} optional>
-          <input id="currentUrl" name="currentUrl" defaultValue={v.currentUrl} className={cn(inputClass, "h-10")} />
-        </Field>
-      )}
-
       <Choice
         name="siteType"
         legend="What kind of site do you need?"
@@ -197,17 +172,24 @@ export function ApplyForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
         error={e.siteType}
       />
 
-      <Field id="message" label="Anything else we should know?" optional error={e.message}>
-        <textarea
-          id="message"
-          name="message"
-          rows={3}
-          defaultValue={v.message}
-          placeholder="What should customers be able to do on your site? Anything you've seen on other sites that you like?"
-          className={cn(inputClass, "resize-y py-2.5 leading-relaxed")}
-          {...invalid("message")}
-        />
-      </Field>
+      {note ? (
+        <Field id="message" label="Anything else we should know?" optional error={e.message}>
+          <textarea
+            id="message"
+            name="message"
+            rows={3}
+            autoFocus
+            defaultValue={v.message}
+            placeholder="What should customers be able to do on your site?"
+            className={cn(inputClass, "resize-y py-2.5 leading-relaxed")}
+            {...invalid("message")}
+          />
+        </Field>
+      ) : (
+        <button type="button" onClick={() => setNote(true)} className="flex items-center gap-1.5 text-[0.85rem] font-medium text-[#0f766e] hover:underline">
+          <Plus className="size-4" /> Add a note
+        </button>
+      )}
 
       <div>
         <label className="flex cursor-pointer items-start gap-3 text-[0.85rem] leading-relaxed text-ink-2">

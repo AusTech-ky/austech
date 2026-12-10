@@ -16,9 +16,6 @@ export type ApplicationField =
   | "business"
   | "email"
   | "phone"
-  | "industry"
-  | "currentSite"
-  | "currentUrl"
   | "siteType"
   | "message"
   | "terms";
@@ -51,9 +48,6 @@ export async function submitApplication(_prev: ApplicationState, formData: FormD
     business: get("business"),
     email: get("email"),
     phone: get("phone"),
-    industry: get("industry"),
-    currentSite: get("currentSite"),
-    currentUrl: get("currentUrl"),
     siteType: get("siteType"),
     message: get("message"),
     terms: get("terms"),
@@ -64,8 +58,6 @@ export async function submitApplication(_prev: ApplicationState, formData: FormD
   if (values.business.length < 2) errors.business = "Please tell us your business name.";
   if (!EMAIL.test(values.email)) errors.email = "Please enter a valid email address.";
   if (values.phone.replace(/\D/g, "").length < 7) errors.phone = "Please enter a phone number we can call.";
-  if (values.industry.length < 2) errors.industry = "Tell us briefly what your business does.";
-  if (!label(applicationOptions.hasWebsite, values.currentSite)) errors.currentSite = "Choose one.";
   if (!label(applicationOptions.siteType, values.siteType)) errors.siteType = "Choose one.";
   if (values.message.length > 3000) errors.message = "Please keep this under 3,000 characters.";
   if (values.terms !== "yes") errors.terms = "Please read and accept the offer terms.";
@@ -84,9 +76,6 @@ export async function submitApplication(_prev: ApplicationState, formData: FormD
     business: values.business,
     email: values.email,
     phone: values.phone,
-    industry: values.industry,
-    currentSite: label(applicationOptions.hasWebsite, values.currentSite)!,
-    currentUrl: values.currentUrl || undefined,
     siteType: label(applicationOptions.siteType, values.siteType)!,
     message: values.message || "",
   };

@@ -422,7 +422,7 @@ export default async function FreeWebsitePage() {
       </Section>
 
       {/* ── Apply ────────────────────────────────────────────── */}
-      <section id="apply" className="relative isolate scroll-mt-16 overflow-hidden bg-[#0b1220] py-14 sm:py-28">
+      <section id="apply" className="relative isolate scroll-mt-16 overflow-clip bg-[#0b1220] py-14 sm:py-28">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_60%_at_15%_20%,rgb(20_184_166/0.35),transparent_70%),radial-gradient(ellipse_50%_50%_at_90%_90%,rgb(255_122_89/0.3),transparent_70%)]"

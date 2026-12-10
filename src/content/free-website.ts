@@ -105,11 +105,6 @@ export const faqs = [
 
 /** Options on the application form. */
 export const applicationOptions = {
-  hasWebsite: [
-    { value: "none", label: "No website yet" },
-    { value: "outdated", label: "Yes, but it needs replacing" },
-    { value: "social-only", label: "Just social media" },
-  ],
   siteType: [
     { value: "business", label: "A site to show off my business" },
     { value: "shop", label: "Sell online or take bookings" },
