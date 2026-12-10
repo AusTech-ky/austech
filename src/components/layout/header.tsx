@@ -45,6 +45,10 @@ export function Header() {
   // Home, contact and the free website offer open on a dark band; until the page scrolls, the header sits on it.
   const onDark = (pathname === "/" || pathname === "/contact" || pathname === "/free-website") && !scrolled && !open;
 
+  // On the free website offer, the main button leads to its application form instead of the contact page.
+  const offer = pathname === "/free-website" || pathname.startsWith("/free-website/");
+  const cta = offer ? { href: "/free-website#apply", label: "Apply now" } : { href: "/contact", label: "Discuss your project" };
+
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
@@ -108,8 +112,8 @@ export function Header() {
         </nav>
 
         <div className="hidden md:block">
-          <Button href="/contact" size="md" arrow className={cn(onDark && "bg-white! text-navy! hover:bg-white/90!")}>
-            Discuss your project
+          <Button href={cta.href} size="md" arrow className={cn(onDark && "bg-white! text-navy! hover:bg-white/90!")}>
+            {cta.label}
           </Button>
         </div>
 
@@ -172,8 +176,8 @@ export function Header() {
             ))}
           </nav>
           <div className="mt-auto pt-10">
-            <Button href="/contact" size="lg" arrow className="w-full">
-              Discuss your project
+            <Button href={cta.href} size="lg" arrow className="w-full" onClick={() => setOpen(false)}>
+              {cta.label}
             </Button>
             <p className="mt-4 text-center text-sm text-muted">
               {site.email} · {site.phone.display}

@@ -253,7 +253,7 @@ export function ApplyForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
             </>
           ) : (
             <>
-              Apply for a free website
+              Apply now
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </>
           )}

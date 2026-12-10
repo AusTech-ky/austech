@@ -93,19 +93,21 @@ export default async function FreeWebsitePage() {
         <HeroPointer />
         <Container className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h1 className="enter text-[clamp(2.3rem,1.4rem+3.6vw,4.1rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white" style={d(70)}>
+            <h1 className="enter text-[clamp(2rem,1.1rem+3.4vw,3.4rem)] font-medium lg:text-[clamp(2.4rem,0.6rem+3vw,3.4rem)] leading-[1.08] tracking-[-0.03em] text-white" style={d(70)}>
               A free website
               <br />
+              <span className="whitespace-nowrap">
               for your{" "}
               <RotatingWord
                 words={["café.", "salon.", "shop.", "boat tours.", "gym.", "business."]}
                 className="accent-serif bg-[linear-gradient(90deg,#ffcf6b,#ff7a59)] bg-clip-text pb-[0.08em] text-transparent!"
               />
+              </span>
             </h1>
             <p className="enter mt-3 text-[0.9rem] font-medium text-[#ffcf80]" style={d(100)}>
               *Limited spots each month
             </p>
-            <p className="enter mt-5 max-w-lg text-lead text-white/70" style={d(140)}>
+            <p className="enter mt-5 max-w-md text-[0.95rem] leading-relaxed text-white/70 sm:text-base" style={d(140)}>
               We&apos;re a local team in Grand Cayman. We design and build your website for free. You just pay a
               monthly hosting plan to keep it live and up to date.
             </p>
@@ -127,7 +129,7 @@ export default async function FreeWebsitePage() {
 
             <div className="enter mt-8 flex flex-col gap-2 sm:mt-10 sm:flex-row sm:items-center sm:gap-3" style={d(230)}>
               <Button href="#apply" size="lg" arrow className="bg-[#ffb547]! text-[#0b1220]! hover:bg-[#ffc76e]!">
-                Apply for your free website
+                Apply now
               </Button>
               <a href={site.phone.href} className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap px-2 text-[0.95rem] text-white/75 transition-colors hover:text-white">
                 <Phone className="size-4" /> or call {site.phone.display}
@@ -153,7 +155,7 @@ export default async function FreeWebsitePage() {
               </div>
             </div>
             <div
-              className="absolute left-[22%] top-0 transition-transform duration-500 ease-out"
+              className="absolute -top-7 left-[22%] transition-transform duration-500 ease-out"
               style={{ transform: "translate(calc(var(--tx, 0) * 18px), calc(var(--ty, 0) * 12px))" }}
             >
             <p className="chip-pop flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-[0.9rem] text-ink shadow-lift" style={{ animationDelay: "600ms, -2s" }}>
@@ -266,7 +268,7 @@ export default async function FreeWebsitePage() {
                     </li>
                   ))}
                 </ul>
-                <PlanCta className="bg-white/12 text-white">Apply for your free website</PlanCta>
+                <PlanCta className="bg-white/12 text-white">Apply now</PlanCta>
               </a>
             </Reveal>
 
@@ -445,7 +447,7 @@ export default async function FreeWebsitePage() {
           </div>
           <div className="mt-10">
             <Button href="#apply" size="lg" arrow>
-              Apply for your free website
+              Apply now
             </Button>
           </div>
         </Container>
