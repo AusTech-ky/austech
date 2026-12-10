@@ -11,7 +11,6 @@ export type ApplicationEmailData = {
   business: string;
   email: string;
   phone: string;
-  island: string;
   industry: string;
   currentSite: string;
   currentUrl?: string;
@@ -25,7 +24,6 @@ function rows(d: ApplicationEmailData): [string, string | undefined][] {
     ["Business", d.business],
     ["Email", d.email],
     ["Phone", d.phone],
-    ["Island", d.island],
     ["What they do", d.industry],
     ["Website today", d.currentUrl ? `${d.currentSite} (${d.currentUrl})` : d.currentSite],
     ["Kind of site", d.siteType],

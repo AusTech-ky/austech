@@ -23,7 +23,6 @@ const application: ApplicationEmailData = {
   business: "Ebanks Landscaping",
   email: "marcus@example.com",
   phone: "+1 (345) 555-0142",
-  island: "Grand Cayman",
   industry: "Landscaping and garden maintenance",
   currentSite: "Just social media",
   currentUrl: "facebook.com/example",

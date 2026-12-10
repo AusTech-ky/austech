@@ -116,5 +116,4 @@ export const applicationOptions = {
     { value: "custom", label: "Something custom" },
     { value: "unsure", label: "Not sure yet" },
   ],
-  islands: ["Grand Cayman", "Cayman Brac", "Little Cayman"],
 } as const;

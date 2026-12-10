@@ -176,14 +176,6 @@ export function ApplyForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
       </Field>
 
       <Choice
-        name="island"
-        legend="Where are you based?"
-        options={applicationOptions.islands.map((i) => ({ value: i, label: i }))}
-        defaultValue={v.island}
-        error={e.island}
-      />
-
-      <Choice
         name="currentSite"
         legend="Do you have a website today?"
         options={applicationOptions.hasWebsite}
