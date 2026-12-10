@@ -63,7 +63,7 @@ export function Swipe({
             onClick={() => go(i)}
             className={cn(
               "h-1.5 rounded-full transition-all duration-300",
-              i === active ? "w-6 bg-navy" : cn("w-1.5", dark ? "bg-white/30" : "bg-ink/20"),
+              i === active ? "w-6 bg-[#f2613f]" : cn("w-1.5", dark ? "bg-white/30" : "bg-ink/20"),
             )}
           />
         ))}

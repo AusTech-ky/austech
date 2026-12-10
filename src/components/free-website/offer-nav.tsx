@@ -63,7 +63,7 @@ export function OfferNav() {
           tabIndex={show ? 0 : -1}
           className={cn(
             "flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[0.62rem] font-medium transition-colors",
-            current === id ? "bg-white/10 text-sky" : "text-white/60",
+            current === id ? "bg-white/10 text-[#2dd4bf]" : "text-white/60",
           )}
         >
           <Icon className="size-[18px]" strokeWidth={1.9} />
@@ -73,7 +73,7 @@ export function OfferNav() {
       <a
         href="#apply"
         tabIndex={show ? 0 : -1}
-        className="ml-0.5 flex h-[46px] items-center gap-1.5 rounded-2xl bg-sky px-4 text-[0.9rem] font-semibold text-[#0b1220]"
+        className="ml-0.5 flex h-[46px] items-center gap-1.5 rounded-2xl bg-[#ffb547] px-4 text-[0.9rem] font-semibold text-[#0b1220]"
       >
         Apply <ArrowRight className="size-4" />
       </a>

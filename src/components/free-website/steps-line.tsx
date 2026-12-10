@@ -32,9 +32,9 @@ export function StepsLine() {
   return (
     <div ref={ref} aria-hidden className="contents" style={{ "--p": 0 } as React.CSSProperties}>
       <span className="absolute bottom-6 left-5 top-6 w-px bg-line sm:hidden" />
-      <span className="absolute left-5 top-6 w-[3px] -translate-x-px rounded-full bg-[linear-gradient(180deg,var(--color-navy),var(--color-sky))] sm:hidden" style={{ height: "calc((100% - 3rem) * var(--p))" }} />
+      <span className="absolute left-5 top-6 w-[3px] -translate-x-px rounded-full bg-[linear-gradient(180deg,#0f766e,#f2613f,#e0961f,#1e3a8a)] sm:hidden" style={{ height: "calc((100% - 3rem) * var(--p))" }} />
       <span className="absolute left-6 right-6 top-6 hidden h-px bg-line lg:block" />
-      <span className="absolute left-6 top-6 hidden h-[3px] -translate-y-px rounded-full bg-[linear-gradient(90deg,var(--color-navy),var(--color-sky))] lg:block" style={{ width: "calc((100% - 3rem) * var(--p))" }} />
+      <span className="absolute left-6 top-6 hidden h-[3px] -translate-y-px rounded-full bg-[linear-gradient(90deg,#0f766e,#f2613f,#e0961f,#1e3a8a)] lg:block" style={{ width: "calc((100% - 3rem) * var(--p))" }} />
     </div>
   );
 }
