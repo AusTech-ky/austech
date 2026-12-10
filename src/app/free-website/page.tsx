@@ -20,11 +20,10 @@ import {
   buildIncludes,
   faqs,
   included,
-  monthlyIncludes,
+  fromPrice,
   notIncluded,
-  offer,
+  plans,
   price,
-  setupIncludes,
   steps,
 } from "@/content/free-website";
 import { ApplyForm } from "@/components/free-website/apply-form";
@@ -37,7 +36,7 @@ import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "Free website for Cayman businesses",
-  description: `${site.name} will design and build a one-page website with a contact form for your Cayman business for free. Just ${price(offer.monthly)} a month for hosting, with an hour of changes included. No minimum term. Apply in two minutes.`,
+  description: `${site.name} will design and build a website for your Cayman business for free. You just pay monthly hosting from ${fromPrice}, with an hour of updates included. No minimum term. Apply in two minutes.`,
   alternates: { canonical: "/free-website" },
 };
 
@@ -83,14 +82,14 @@ export default async function FreeWebsitePage() {
               Get a website <span className="accent-serif text-sky!">for free.</span>
             </h1>
             <p className="enter mt-6 max-w-lg text-lead text-white/70" style={d(140)}>
-              We&apos;re a local team in Grand Cayman. We&apos;ll design and build your business a one-page website
-              with a contact form, at no cost.
+              We&apos;re a local team in Grand Cayman. We design and build your website for free. You just pay a
+              monthly hosting plan to keep it live and up to date.
             </p>
 
             <ul className="enter mt-7 grid max-w-lg grid-cols-2 gap-x-4 gap-y-3 text-[0.9rem] text-white sm:text-[1rem]" style={d(180)}>
               {[
                 "Free to build",
-                `${price(offer.monthly)}/mo hosting`,
+                `Hosting from ${fromPrice}/mo`,
                 "1 hr of updates/mo",
                 "No contract",
               ].map((x) => (
@@ -122,9 +121,9 @@ export default async function FreeWebsitePage() {
               <p className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-navy">FREE</p>
             </div>
             <div className="absolute -right-12 top-[11%] rounded-2xl bg-navy px-4 py-3 text-white shadow-lift ring-1 ring-white/10 sm:-right-14">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-white/60">Hosting</p>
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-white/60">Hosting from</p>
               <p className="text-[1.3rem] font-bold leading-tight tracking-[-0.02em]">
-                {price(offer.monthly)}
+                {fromPrice}
                 <span className="text-[0.8rem] font-medium text-white/60">/mo</span>
               </p>
             </div>
@@ -182,7 +181,7 @@ export default async function FreeWebsitePage() {
               <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-sky/25 blur-2xl" />
               <p className="relative text-[0.85rem] font-medium text-white/70">Your website</p>
               <p className="relative mt-3 text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em]">FREE</p>
-              <p className="relative mt-3 text-[0.9rem] text-white/65">Design and build, no cost</p>
+              <p className="relative mt-3 text-[0.9rem] text-white/65">Designed and built at no cost</p>
               <ul className="relative mt-5 space-y-2.5 sm:mt-7 sm:space-y-3">
                 {buildIncludes.map((x) => (
                   <li key={x} className="flex gap-3 text-[0.95rem]">
@@ -192,44 +191,27 @@ export default async function FreeWebsitePage() {
               </ul>
             </Reveal>
 
-            <Reveal delay={60} className="rounded-[1.5rem] bg-white p-6 ring-1 ring-line sm:p-8">
-              <p className="text-[0.85rem] font-medium text-muted">Hosting and support</p>
-              <p className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em] text-ink">{price(offer.monthly)}</span>
-                <span className="text-muted">/month</span>
-              </p>
-              <p className="mt-3 text-[0.9rem] text-muted">From launch day. Cancel any time.</p>
-              <ul className="mt-5 space-y-2.5 sm:mt-7 sm:space-y-3">
-                {monthlyIncludes.map((x) => (
-                  <li key={x} className="flex gap-3 text-[0.95rem] text-ink-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-navy" strokeWidth={3} /> {x}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal delay={120} className="rounded-[1.5rem] bg-white p-6 ring-1 ring-line sm:p-8">
-              <p className="flex items-center justify-between text-[0.85rem] font-medium text-muted">
-                Full setup
-                <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[0.75rem] text-navy">Optional</span>
-              </p>
-              <p className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em] text-ink">{price(offer.setup)}</span>
-                <span className="text-muted">once</span>
-              </p>
-              <p className="mt-3 text-[0.9rem] text-muted">We set up everything around it.</p>
-              <ul className="mt-5 space-y-2.5 sm:mt-7 sm:space-y-3">
-                {setupIncludes.map((x) => (
-                  <li key={x} className="flex gap-3 text-[0.95rem] text-ink-2">
-                    <Plus className="mt-0.5 size-4 shrink-0 text-navy" strokeWidth={3} /> {x}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+            {plans.map((plan, i) => (
+              <Reveal key={plan.key} delay={60 * (i + 1)} className="rounded-[1.5rem] bg-white p-6 ring-1 ring-line sm:p-8">
+                <p className="text-[0.85rem] font-medium text-muted">{plan.name}</p>
+                <p className="mt-3 flex items-baseline gap-1.5">
+                  <span className="text-[2.6rem] font-bold leading-none tracking-[-0.04em] text-ink sm:text-[3.25rem]">{price(plan.monthly)}</span>
+                  <span className="text-muted">/month</span>
+                </p>
+                <p className="mt-3 text-[0.9rem] text-muted">{plan.for}</p>
+                <ul className="mt-5 space-y-2.5 sm:mt-7 sm:space-y-3">
+                  {plan.includes.map((x) => (
+                    <li key={x} className="flex gap-3 text-[0.95rem] text-ink-2">
+                      <Check className="mt-0.5 size-4 shrink-0 text-navy" strokeWidth={3} /> {x}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
           </div>
 
           <Reveal className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <p className="shrink-0 text-[0.9rem] font-medium text-ink">Quoted separately:</p>
+            <p className="shrink-0 text-[0.9rem] font-medium text-muted">Hosting starts on launch day. Cancel any time. Quoted separately:</p>
             <ul className="flex flex-wrap gap-2">
               {notIncluded.map((x) => (
                 <li key={x} className="rounded-full bg-white px-3 py-1 text-[0.85rem] text-ink-2 ring-1 ring-line">
@@ -286,7 +268,7 @@ export default async function FreeWebsitePage() {
               {
                 Icon: Code2,
                 title: "We own the code",
-                body: "You use it while you're a customer. Your content, logo and domain stay yours.",
+                body: "You use it while you're on a hosting plan. Your content, logo and domain stay yours.",
               },
             ].map(({ Icon, title, body }, i) => (
               <Reveal key={title} delay={i * 60} className="flex gap-4 rounded-card bg-white p-5 ring-1 ring-line sm:p-6">

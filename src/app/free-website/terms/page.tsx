@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/content/site";
-import { offer, price } from "@/content/free-website";
+import { offer, plans, price } from "@/content/free-website";
 import { PageHeader } from "@/components/sections/page-header";
 import { Container } from "@/components/ui/layout";
 
@@ -11,8 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/free-website/terms" },
 };
 
-const monthly = price(offer.monthly);
-const setup = price(offer.setup);
+const [standard, advanced] = plans;
 
 const sections: { title: string; body: React.ReactNode }[] = [
   {
@@ -20,10 +19,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          {site.legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) will design and build a
-          one-page website (the &ldquo;Website&rdquo;) for your business (&ldquo;you&rdquo;) at no charge, on the
-          condition that you subscribe to our hosting and support plan described below. These terms apply to everyone who
-          accepts the offer, and form the agreement between you and us.
+          {site.legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) will design and build a website
+          (the &ldquo;Website&rdquo;) for your business (&ldquo;you&rdquo;) at no charge. In return, you subscribe to one
+          of our monthly hosting plans for as long as you use the Website. These terms apply to everyone who accepts the
+          offer, and form the agreement between you and us.
         </p>
         <p>
           The offer is open to businesses, sole traders, charities and community groups based in the Cayman Islands. We
@@ -34,25 +33,20 @@ const sections: { title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    title: "2. What the free website includes",
+    title: "2. What we build",
     body: (
       <ul>
         <li>
-          <strong>One static page and a contact form.</strong> A single page with sections such as an introduction, your
-          services or products, photos, opening hours, a map and your contact details, plus one contact form that sends
-          enquiries to your email address. It does not include other forms, logins, online payments, bookings, a shop, a
-          blog or any feature that stores data.
+          <strong>Agreed with you first.</strong> Before we start, we agree in writing (email is fine) what the Website
+          will include: its pages, sections and features. That written scope is what we build for free.
         </li>
         <li>
           <strong>Your content.</strong> You provide your logo, photos and text. We can help tidy up wording, but you are
           responsible for making sure you have the right to use everything you send us, and that it is accurate.
         </li>
         <li>
-          <strong>
-            {offer.revisionRounds} rounds of changes before launch.
-          </strong>{" "}
-          After you see the first version, you can ask for changes in up to {offer.revisionRounds} rounds before the
-          Website goes live.
+          <strong>Changes before launch.</strong> You can review the Website and ask for reasonable changes within the
+          agreed scope before it goes live.
         </li>
         <li>
           <strong>Hosted by us.</strong> The Website runs on hosting that we choose and manage. It cannot be moved to
@@ -62,31 +56,43 @@ const sections: { title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    title: "3. Hosting and support fee",
+    title: "3. Hosting plans",
     body: (
       <>
         <p>
-          The hosting and support plan costs <strong>{monthly} per month</strong>, billed monthly in advance, starting on
-          the day the Website goes live. It includes:
+          Hosting is billed monthly in advance, starting on the day the Website goes live. The plan depends on what the
+          Website does, and we confirm it with you before we start building:
         </p>
         <ul>
-          <li>hosting of the Website and an SSL certificate;</li>
           <li>
             <strong>
-              up to {offer.supportHours} hour of support each month
-            </strong>{" "}
-            for small changes, such as replacing a photo, or changing text, prices or opening hours. Unused time does not
-            carry over to the next month and cannot be exchanged for money or other services.
+              {standard.name}: {price(standard.monthly)} per month
+            </strong>
+            , for business websites.
+          </li>
+          <li>
+            <strong>
+              {advanced.name}: {price(advanced.monthly)} per month
+            </strong>
+            , for websites with an online shop, bookings, payments, custom features or integrations with other systems.
           </li>
         </ul>
         <p>
-          Support beyond the included hour, new sections or pages, and changes to the design or layout are{" "}
-          <strong>priced individually</strong>. We will give you a quote and get your approval before starting any paid
-          work.
+          Every plan includes secure hosting and{" "}
+          <strong>
+            up to {offer.supportHours} hour of support each month
+          </strong>{" "}
+          for small changes, such as replacing a photo, or changing text, prices or opening hours. Unused time does not
+          carry over to the next month and cannot be exchanged for money or other services.
+        </p>
+        <p>
+          Support beyond the included hour, and new pages or features after launch, are <strong>priced individually</strong>.
+          We will give you a quote and get your approval before starting any paid work. If new features mean the Website
+          needs the Advanced plan, we will tell you before the change and the new price applies from the next month.
         </p>
         <p>
           If a payment is more than 14 days late, we may take the Website offline until the account is paid up. We may
-          change the monthly fee with at least 60 days&apos; written notice.
+          change plan prices with at least 60 days&apos; written notice.
         </p>
       </>
     ),
@@ -96,50 +102,33 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          There is <strong>no minimum term</strong>. The plan runs month to month from the day the Website goes live, and
+          There is <strong>no minimum term</strong>. Hosting runs month to month from the day the Website goes live, and
           either of us can cancel at any time with {offer.noticeDays} days&apos; written notice. Fees already paid are not
           refunded for part of a month.
         </p>
         <p>
-          When the plan ends, we take the Website offline. We will send you a copy of the content you provided on
-          request. Your domain name, if registered in your name, stays yours.
+          When hosting ends, we take the Website offline. We will send you a copy of the content you provided on request.
+          Your domain name, if registered in your name, stays yours.
         </p>
       </>
     ),
   },
   {
-    title: `5. Optional setup package (${setup})`,
+    title: "5. Third-party costs",
     body: (
-      <>
-        <p>
-          For a one-time fee of <strong>{setup}</strong>, payable before the work starts, we will set up the following
-          for your business where you want them:
-        </p>
-        <ul>
-          <li>registering or connecting your domain name;</li>
-          <li>custom email addresses on your domain;</li>
-          <li>a Google Business Profile, so you appear on Google Maps;</li>
-          <li>Google Analytics on the Website;</li>
-          <li>a Google Ads account, ready for you to run ads;</li>
-          <li>help setting up your Facebook and Instagram business pages.</li>
-        </ul>
-        <p>
-          The setup fee covers our time only. <strong>Third-party costs are not included</strong> and are paid by you
-          directly to the provider: for example, domain registration and renewal, email subscriptions (such as Google
-          Workspace or Microsoft 365) and any advertising spend. These accounts are set up in your name and belong to you.
-          Some services, such as Google Business Profile verification, depend on the provider and their timelines, which
-          we do not control.
-        </p>
-      </>
+      <p>
+        Costs charged by other providers are not included and are paid by you: for example, domain registration and
+        renewal, email subscriptions, payment processing fees and advertising spend.
+      </p>
     ),
   },
   {
     title: "6. Not included, priced separately",
     body: (
       <ul>
-        <li>additional pages;</li>
-        <li>payment pages and payment integrations, online booking and online shops;</li>
-        <li>integrations with other software or systems;</li>
+        <li>work outside the scope agreed before the build;</li>
+        <li>new pages or features after launch;</li>
+        <li>support beyond the hour included each month;</li>
         <li>writing large amounts of copy, photography and logo design;</li>
         <li>running or managing advertising campaigns and social media accounts.</li>
       </ul>

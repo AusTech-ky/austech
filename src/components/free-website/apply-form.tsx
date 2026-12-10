@@ -198,11 +198,11 @@ export function ApplyForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
       )}
 
       <Choice
-        name="setup"
-        legend="Would you like the setup package?"
-        options={applicationOptions.setup}
-        defaultValue={v.setup}
-        error={e.setup}
+        name="siteType"
+        legend="What kind of site do you need?"
+        options={applicationOptions.siteType}
+        defaultValue={v.siteType}
+        error={e.siteType}
       />
 
       <Field id="message" label="Anything else we should know?" optional error={e.message}>

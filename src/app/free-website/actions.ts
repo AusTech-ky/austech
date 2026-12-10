@@ -20,7 +20,7 @@ export type ApplicationField =
   | "industry"
   | "currentSite"
   | "currentUrl"
-  | "setup"
+  | "siteType"
   | "message"
   | "terms";
 
@@ -56,7 +56,7 @@ export async function submitApplication(_prev: ApplicationState, formData: FormD
     industry: get("industry"),
     currentSite: get("currentSite"),
     currentUrl: get("currentUrl"),
-    setup: get("setup"),
+    siteType: get("siteType"),
     message: get("message"),
     terms: get("terms"),
   };
@@ -69,7 +69,7 @@ export async function submitApplication(_prev: ApplicationState, formData: FormD
   if (!(applicationOptions.islands as readonly string[]).includes(values.island)) errors.island = "Choose an island.";
   if (values.industry.length < 2) errors.industry = "Tell us briefly what your business does.";
   if (!label(applicationOptions.hasWebsite, values.currentSite)) errors.currentSite = "Choose one.";
-  if (!label(applicationOptions.setup, values.setup)) errors.setup = "Choose one.";
+  if (!label(applicationOptions.siteType, values.siteType)) errors.siteType = "Choose one.";
   if (values.message.length > 3000) errors.message = "Please keep this under 3,000 characters.";
   if (values.terms !== "yes") errors.terms = "Please read and accept the offer terms.";
 
@@ -91,7 +91,7 @@ export async function submitApplication(_prev: ApplicationState, formData: FormD
     industry: values.industry,
     currentSite: label(applicationOptions.hasWebsite, values.currentSite)!,
     currentUrl: values.currentUrl || undefined,
-    setup: label(applicationOptions.setup, values.setup)!,
+    siteType: label(applicationOptions.siteType, values.siteType)!,
     message: values.message || "",
   };
 

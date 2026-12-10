@@ -27,7 +27,7 @@ const application: ApplicationEmailData = {
   industry: "Landscaping and garden maintenance",
   currentSite: "Just social media",
   currentUrl: "facebook.com/example",
-  setup: "Maybe, tell me more",
+  siteType: "A business website",
   message: "We'd like customers to see our work and call us for a quote.",
 };
 

@@ -7,12 +7,12 @@ const INK = "#24170d";
 const SAND = "#fbf6ee";
 
 /**
- * An example of what a free one-page site looks like, for a made-up
+ * An example of what a free website looks like, for a made-up
  * café. Drawn in a 390×800 phone screen, scaled to fit.
  */
 export function SampleSite({ className }: { className?: string }) {
   return (
-    <PhoneFrame label="Example of a free one-page website on a phone" className={className}>
+    <PhoneFrame label="Example of a free website on a phone" className={className}>
       <div className="flex h-full flex-col font-sans" style={{ background: SAND, color: INK }}>
         <StatusBar />
 

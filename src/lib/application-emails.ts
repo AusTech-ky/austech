@@ -1,5 +1,4 @@
 import { site } from "@/content/site";
-import { offer, price } from "@/content/free-website";
 import { INK, MUTED, defaultLogo, details, esc, shell, type Email } from "@/lib/inquiry-emails";
 
 /**
@@ -16,7 +15,7 @@ export type ApplicationEmailData = {
   industry: string;
   currentSite: string;
   currentUrl?: string;
-  setup: string;
+  siteType: string;
   message: string;
 };
 
@@ -29,7 +28,7 @@ function rows(d: ApplicationEmailData): [string, string | undefined][] {
     ["Island", d.island],
     ["What they do", d.industry],
     ["Website today", d.currentUrl ? `${d.currentSite} (${d.currentUrl})` : d.currentSite],
-    [`Setup package (${price(offer.setup)})`, d.setup],
+    ["Kind of site", d.siteType],
     ["About the business", d.message],
   ];
 }
