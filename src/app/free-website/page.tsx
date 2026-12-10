@@ -52,17 +52,10 @@ const icons = { layout: LayoutTemplate, mail: Mail, phone: Smartphone, search: S
 /** Caribbean accents used alongside the brand navy: sea, coral, sun, navy. */
 const tones = ["#0f766e", "#f2613f", "#e0961f", "#1e3a8a"];
 
-/** The button row at the bottom of a pricing card: fills with colour and nudges its arrow when the card is hovered. */
-function PlanCta({ children, className, hover }: { children: React.ReactNode; className?: string; hover?: string }) {
+/** The button row at the bottom of a pricing card; its arrow nudges forward when the card is hovered. */
+function PlanCta({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <span
-      className={cn(
-        "relative mt-7 flex items-center justify-between gap-3 rounded-full px-5 py-3 text-[0.92rem] font-semibold transition-colors duration-300",
-        hover && "group-hover:bg-[var(--cta)]",
-        className,
-      )}
-      style={hover ? ({ "--cta": hover } as React.CSSProperties) : undefined}
-    >
+    <span className={cn("relative mt-7 flex items-center justify-between gap-3 rounded-full px-5 py-3 text-[0.92rem] font-semibold", className)}>
       {children}
       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
     </span>
@@ -243,9 +236,9 @@ export default async function FreeWebsitePage() {
             <Reveal className="slide-right h-full">
               <a
                 href="#apply"
-                className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[linear-gradient(150deg,#1e3a8a,#0f766e)] p-6 text-white shadow-lift transition-[translate,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-2 hover:shadow-[0_30px_60px_-20px_rgb(15_118_110/0.55)] sm:p-8"
+                className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-[linear-gradient(150deg,#1e3a8a,#0f766e)] p-6 text-white shadow-lift transition-[translate,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 sm:p-8"
               >
-                <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-[#ffb547]/30 blur-2xl transition-transform duration-500 group-hover:scale-150" />
+                <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-[#ffb547]/30 blur-2xl" />
                 <p className="relative text-[0.85rem] font-medium text-white/70">Your website</p>
                 <p className="relative mt-3 text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em]">FREE</p>
                 <p className="relative mt-3 text-[0.9rem] text-white/65">Designed and built at no cost</p>
@@ -256,7 +249,7 @@ export default async function FreeWebsitePage() {
                     </li>
                   ))}
                 </ul>
-                <PlanCta className="bg-white/12 text-white group-hover:bg-[#ffb547] group-hover:text-[#0b1220]">Apply for your free website</PlanCta>
+                <PlanCta className="bg-white/12 text-white">Apply for your free website</PlanCta>
               </a>
             </Reveal>
 
@@ -266,7 +259,7 @@ export default async function FreeWebsitePage() {
                 <Reveal key={plan.key} delay={90 * (i + 1)} className="slide-right h-full">
                   <a
                     href="#apply"
-                    className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] p-6 transition-[translate,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-2 sm:p-8"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] p-6 transition-[translate,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 sm:p-8"
                     style={
                       {
                         background: i ? "#fdf0ea" : "#e6f4f1",
@@ -275,8 +268,7 @@ export default async function FreeWebsitePage() {
                       } as React.CSSProperties
                     }
                   >
-                    <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1.5px_var(--ring)] transition-shadow duration-300 group-hover:shadow-[inset_0_0_0_2px_var(--glow),0_30px_60px_-24px_var(--glow)]" />
-                    <div aria-hidden className="absolute -right-20 -top-20 size-48 scale-50 rounded-full opacity-0 blur-2xl transition-[scale,opacity] duration-500 group-hover:scale-100 group-hover:opacity-100" style={{ background: tone }} />
+                    <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1.5px_var(--ring)] transition-shadow duration-300 group-hover:shadow-[inset_0_0_0_1.5px_var(--glow),0_14px_30px_-18px_rgb(13_16_20/0.25)]" />
                     <span className="relative inline-block self-start rounded-full px-3 py-1 text-[0.8rem] font-semibold text-white" style={{ background: tone }}>
                       {plan.name}
                     </span>
@@ -292,7 +284,7 @@ export default async function FreeWebsitePage() {
                         </li>
                       ))}
                     </ul>
-                    <PlanCta className="bg-white text-ink group-hover:text-white" hover={tone}>
+                    <PlanCta className="bg-white text-ink">
                       Apply with {plan.name}
                     </PlanCta>
                   </a>
