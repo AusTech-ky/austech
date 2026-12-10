@@ -28,6 +28,7 @@ export async function Footer() {
       links: [
         { label: "Work", href: "/work" },
         { label: "About", href: "/about" },
+        { label: "Free website offer", href: "/free-website" },
         { label: "Contact", href: "/contact" },
       ],
     },

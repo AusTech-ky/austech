@@ -32,6 +32,11 @@ const sections: { title: string; body: React.ReactNode }[] = [
           address, company, what you&apos;re looking for, budget, timeline and message.
         </li>
         <li>
+          <strong>Free website applications.</strong> When you apply through the{" "}
+          <Link href="/free-website">free website page</Link>: your name, business name, email address, phone number,
+          island, what your business does, your current website and anything else you tell us.
+        </li>
+        <li>
           <strong>Emails.</strong> Anything you send us directly by email or phone.
         </li>
         <li>

@@ -21,25 +21,25 @@ export type InquiryEmailData = {
 
 export type Email = { subject: string; text: string; html: string };
 
-const NAVY = "#1E3A8A";
+export const NAVY = "#1E3A8A";
 const DARK = "#0B1220";
 const SKY = "#60A5FA";
-const INK = "#0B1220";
-const MUTED = "#5B6472";
+export const INK = "#0B1220";
+export const MUTED = "#5B6472";
 const SOFT = "#F4F7FC";
 const FONT = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;";
 
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const multiline = (s: string) => esc(s).replace(/\n/g, "<br>");
 
-const defaultLogo = `${site.url}/brand/email-logo-white.png`;
+export const defaultLogo = `${site.url}/brand/email-logo-white.png`;
 
 /**
  * Branded shell: a navy header band with the white logo and a sky rule,
  * a white body, and a quiet centred footer.
  */
-function shell({ preheader, body, logoUrl }: { preheader: string; body: string; logoUrl: string }) {
+export function shell({ preheader, body, logoUrl }: { preheader: string; body: string; logoUrl: string }) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only"><title>${esc(site.name)}</title></head>
@@ -68,7 +68,7 @@ function shell({ preheader, body, logoUrl }: { preheader: string; body: string; 
 }
 
 /** Details as soft tiles: label above value, no ruled table. */
-function details(items: [string, string | undefined][]) {
+export function details(items: [string, string | undefined][]) {
   const shown = items.filter(([, v]) => v && v.trim());
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${SOFT};border-radius:12px;">
 ${shown

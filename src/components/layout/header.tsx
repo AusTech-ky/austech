@@ -35,8 +35,8 @@ export function Header() {
     };
   }, [open]);
 
-  // Home and contact open on a dark band; until the page scrolls, the header sits on it.
-  const onDark = (pathname === "/" || pathname === "/contact") && !scrolled && !open;
+  // Home, contact and the free website offer open on a dark band; until the page scrolls, the header sits on it.
+  const onDark = (pathname === "/" || pathname === "/contact" || pathname === "/free-website") && !scrolled && !open;
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 

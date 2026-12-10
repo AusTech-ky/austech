@@ -22,6 +22,7 @@ export const site = {
     { label: "Work", href: "/work" },
     { label: "Products", href: "/products" },
     { label: "About", href: "/about" },
+    { label: "Free website", href: "/free-website" },
   ],
   social: [
     // { label: "LinkedIn", href: "https://www.linkedin.com/company/…" },
