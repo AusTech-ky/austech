@@ -27,7 +27,7 @@ export const price = (n: number) => `${currency}${n.toLocaleString("en-US")}`;
 
 /** What the free website itself includes. Icons are lucide names, mapped on the page. */
 export const included = [
-  { icon: "layout", title: "A one-page website", body: "Your logo, photos, services, hours and prices, in one clean page." },
+  { icon: "layout", title: "Your own website", body: "Your logo, photos, services, hours and prices, in one clean page." },
   { icon: "mail", title: "A contact form", body: "Customers message you from the page. It lands in your email." },
   { icon: "phone", title: "Made for phones", body: "Tap to call, tap for WhatsApp, tap for directions." },
   { icon: "search", title: "Ready for Google", body: "Set up so people searching for you can find you." },

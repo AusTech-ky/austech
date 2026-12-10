@@ -61,7 +61,7 @@ export default async function FreeWebsitePage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section id="offer-hero" className="relative isolate overflow-hidden bg-[#0b1220] pb-16 pt-28 sm:pb-24 sm:pt-36">
+      <section id="offer-hero" className="relative isolate overflow-hidden bg-[#0b1220] pb-12 pt-24 sm:pb-24 sm:pt-36">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_78%_40%,rgb(30_58_138/0.7),transparent_70%)]"
@@ -87,12 +87,12 @@ export default async function FreeWebsitePage() {
               with a contact form, at no cost.
             </p>
 
-            <ul className="enter mt-8 grid max-w-lg gap-3 text-[1rem] text-white sm:grid-cols-2" style={d(180)}>
+            <ul className="enter mt-7 grid max-w-lg grid-cols-2 gap-x-4 gap-y-3 text-[0.9rem] text-white sm:text-[1rem]" style={d(180)}>
               {[
-                "Free design and build",
-                `${price(offer.monthly)}/month hosting`,
-                "1 hour of changes monthly",
-                "No minimum term",
+                "Free to build",
+                `${price(offer.monthly)}/mo hosting`,
+                "1 hr of updates/mo",
+                "No contract",
               ].map((x) => (
                 <li key={x} className="flex items-center gap-2.5">
                   <span className="grid size-5 shrink-0 place-items-center rounded-full bg-sky">
@@ -103,7 +103,7 @@ export default async function FreeWebsitePage() {
               ))}
             </ul>
 
-            <div className="enter mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" style={d(230)}>
+            <div className="enter mt-8 flex flex-col gap-2 sm:mt-10 sm:flex-row sm:items-center sm:gap-3" style={d(230)}>
               <Button href="#apply" size="lg" arrow className="bg-sky! text-[#0b1220]! hover:bg-white!">
                 Apply for your free website
               </Button>
@@ -114,14 +114,14 @@ export default async function FreeWebsitePage() {
           </div>
 
           {/* An example site on a phone, with the offer pinned around it. */}
-          <div className="enter relative mx-auto w-full max-w-[260px] sm:max-w-[300px] lg:col-span-5 lg:max-w-[330px]" style={d(160)}>
+          <div className="enter relative mx-auto w-full mt-2 max-w-[240px] sm:mt-0 sm:max-w-[300px] lg:col-span-5 lg:max-w-[330px]" style={d(160)}>
             <div aria-hidden className="absolute inset-x-[-20%] top-[10%] -z-10 h-[80%] rounded-full bg-sky/25 blur-3xl" />
             <SampleSite className="rotate-[2deg]" />
-            <div className="absolute -left-10 bottom-[10%] rounded-2xl bg-white px-4 py-3 shadow-lift sm:-left-20">
+            <div className="absolute -left-12 bottom-[10%] rounded-2xl bg-white px-3.5 py-2.5 shadow-lift sm:-left-20 sm:px-4 sm:py-3">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Design and build</p>
               <p className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-navy">FREE</p>
             </div>
-            <div className="absolute -right-8 top-[27%] rounded-2xl bg-navy px-4 py-3 text-white shadow-lift ring-1 ring-white/10 sm:-right-14">
+            <div className="absolute -right-12 top-[27%] rounded-2xl bg-navy px-4 py-3 text-white shadow-lift ring-1 ring-white/10 sm:-right-14">
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-white/60">Hosting</p>
               <p className="text-[1.3rem] font-bold leading-tight tracking-[-0.02em]">
                 {price(offer.monthly)}
@@ -134,7 +134,7 @@ export default async function FreeWebsitePage() {
 
       {/* ── Local strip ──────────────────────────────────────── */}
       <div className="border-b border-line bg-white">
-        <Container className="flex flex-col items-center justify-center gap-x-10 gap-y-2 py-5 text-center text-[0.92rem] text-ink-2 sm:flex-row">
+        <Container className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-4 text-center text-[0.85rem] text-ink-2 sm:gap-x-10 sm:py-5 sm:text-[0.92rem]">
           <span className="flex items-center gap-2">
             <MapPin className="size-4 text-navy" /> Based in Grand Cayman
           </span>
@@ -142,27 +142,27 @@ export default async function FreeWebsitePage() {
             <Phone className="size-4 text-navy" /> Real people on the phone
           </span>
           <span className="flex items-center gap-2">
-            <BadgeCheck className="size-4 text-navy" /> Here to help local businesses
+            <BadgeCheck className="size-4 text-navy" /> Here to help
           </span>
         </Container>
       </div>
 
       {/* ── What you get ─────────────────────────────────────── */}
-      <Section>
+      <Section className="py-14! sm:py-28! lg:py-32!">
         <Container>
           <Heading eyebrow="What you get">
             Everything you need <span className="accent-serif">to get found.</span>
           </Heading>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4">
             {included.map((item, i) => {
               const Icon = icons[item.icon];
               return (
-                <Reveal key={item.title} delay={i * 60} className="group rounded-card bg-white p-6 shadow-soft ring-1 ring-line transition-shadow hover:shadow-lift">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-navy text-white transition-transform duration-300 group-hover:-rotate-6">
+                <Reveal key={item.title} delay={i * 60} className="group rounded-card bg-white p-4 shadow-soft ring-1 ring-line transition-shadow hover:shadow-lift sm:p-6">
+                  <span className="grid size-10 place-items-center rounded-xl bg-navy text-white transition-transform duration-300 group-hover:-rotate-6 sm:size-12 sm:rounded-2xl">
                     <Icon className="size-5" strokeWidth={1.8} />
                   </span>
-                  <h3 className="mt-6 text-[1.15rem] font-semibold text-ink">{item.title}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.body}</p>
+                  <h3 className="mt-4 text-[1rem] font-semibold leading-snug text-ink sm:mt-6 sm:text-[1.15rem]">{item.title}</h3>
+                  <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted sm:mt-2 sm:text-[0.95rem]">{item.body}</p>
                 </Reveal>
               );
             })}
@@ -171,19 +171,19 @@ export default async function FreeWebsitePage() {
       </Section>
 
       {/* ── Pricing ──────────────────────────────────────────── */}
-      <Section tone="canvas">
+      <Section tone="canvas" className="py-14! sm:py-28! lg:py-32!">
         <Container>
           <Heading eyebrow="Pricing">
             Simple pricing. <span className="accent-serif">No surprises.</span>
           </Heading>
 
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">
-            <Reveal className="relative overflow-hidden rounded-[1.5rem] bg-navy p-7 text-white shadow-lift sm:p-8">
+          <div className="mt-8 grid gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-3">
+            <Reveal className="relative overflow-hidden rounded-[1.5rem] bg-navy p-6 text-white shadow-lift sm:p-8">
               <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-sky/25 blur-2xl" />
               <p className="relative text-[0.85rem] font-medium text-white/70">Your website</p>
-              <p className="relative mt-3 text-[3.25rem] font-bold leading-none tracking-[-0.04em]">FREE</p>
+              <p className="relative mt-3 text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em]">FREE</p>
               <p className="relative mt-3 text-[0.9rem] text-white/65">Design and build, no cost</p>
-              <ul className="relative mt-7 space-y-3">
+              <ul className="relative mt-5 space-y-2.5 sm:mt-7 sm:space-y-3">
                 {buildIncludes.map((x) => (
                   <li key={x} className="flex gap-3 text-[0.95rem]">
                     <Check className="mt-0.5 size-4 shrink-0 text-sky" strokeWidth={3} /> {x}
@@ -192,14 +192,14 @@ export default async function FreeWebsitePage() {
               </ul>
             </Reveal>
 
-            <Reveal delay={60} className="rounded-[1.5rem] bg-white p-7 ring-1 ring-line sm:p-8">
+            <Reveal delay={60} className="rounded-[1.5rem] bg-white p-6 ring-1 ring-line sm:p-8">
               <p className="text-[0.85rem] font-medium text-muted">Hosting and support</p>
               <p className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[3.25rem] font-bold leading-none tracking-[-0.04em] text-ink">{price(offer.monthly)}</span>
+                <span className="text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em] text-ink">{price(offer.monthly)}</span>
                 <span className="text-muted">/month</span>
               </p>
               <p className="mt-3 text-[0.9rem] text-muted">From launch day. Cancel any time.</p>
-              <ul className="mt-7 space-y-3">
+              <ul className="mt-5 space-y-2.5 sm:mt-7 sm:space-y-3">
                 {monthlyIncludes.map((x) => (
                   <li key={x} className="flex gap-3 text-[0.95rem] text-ink-2">
                     <Check className="mt-0.5 size-4 shrink-0 text-navy" strokeWidth={3} /> {x}
@@ -208,17 +208,17 @@ export default async function FreeWebsitePage() {
               </ul>
             </Reveal>
 
-            <Reveal delay={120} className="rounded-[1.5rem] bg-white p-7 ring-1 ring-line sm:p-8">
+            <Reveal delay={120} className="rounded-[1.5rem] bg-white p-6 ring-1 ring-line sm:p-8">
               <p className="flex items-center justify-between text-[0.85rem] font-medium text-muted">
                 Full setup
                 <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[0.75rem] text-navy">Optional</span>
               </p>
               <p className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-[3.25rem] font-bold leading-none tracking-[-0.04em] text-ink">{price(offer.setup)}</span>
+                <span className="text-[2.6rem] font-bold leading-none sm:text-[3.25rem] tracking-[-0.04em] text-ink">{price(offer.setup)}</span>
                 <span className="text-muted">once</span>
               </p>
               <p className="mt-3 text-[0.9rem] text-muted">We set up everything around it.</p>
-              <ul className="mt-7 space-y-3">
+              <ul className="mt-5 space-y-2.5 sm:mt-7 sm:space-y-3">
                 {setupIncludes.map((x) => (
                   <li key={x} className="flex gap-3 text-[0.95rem] text-ink-2">
                     <Plus className="mt-0.5 size-4 shrink-0 text-navy" strokeWidth={3} /> {x}
@@ -242,20 +242,23 @@ export default async function FreeWebsitePage() {
       </Section>
 
       {/* ── How it works ─────────────────────────────────────── */}
-      <Section>
+      <Section className="py-14! sm:py-28! lg:py-32!">
         <Container>
           <Heading eyebrow="How it works">
             Live in <span className="accent-serif">four steps.</span>
           </Heading>
-          <ol className="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <ol className="relative mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
+            <span aria-hidden className="absolute bottom-6 left-5 top-6 w-px bg-[linear-gradient(180deg,var(--color-navy),var(--color-sky))] sm:hidden" />
             <span aria-hidden className="absolute left-6 right-6 top-6 hidden h-px bg-[linear-gradient(90deg,var(--color-navy),var(--color-sky))] lg:block" />
             {steps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 80} className="relative">
-                <span className="relative grid size-12 place-items-center rounded-full bg-navy text-[1.1rem] font-semibold text-white ring-8 ring-paper">
+              <Reveal as="li" key={s.title} delay={i * 80} className="relative flex items-start gap-4 sm:block">
+                <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-navy font-semibold text-white ring-[6px] ring-paper sm:size-12 sm:text-[1.1rem] sm:ring-8">
                   {i + 1}
                 </span>
-                <h3 className="mt-5 text-[1.2rem] font-semibold text-ink">{s.title}</h3>
-                <p className="mt-1.5 text-[0.95rem] text-muted">{s.body}</p>
+                <div className="pt-1.5 sm:pt-0">
+                  <h3 className="text-[1.1rem] font-semibold text-ink sm:mt-5 sm:text-[1.2rem]">{s.title}</h3>
+                  <p className="mt-1 text-[0.95rem] text-muted sm:mt-1.5">{s.body}</p>
+                </div>
               </Reveal>
             ))}
           </ol>
@@ -263,12 +266,12 @@ export default async function FreeWebsitePage() {
       </Section>
 
       {/* ── The fine print ───────────────────────────────────── */}
-      <Section tone="canvas" className="py-16! sm:py-20!">
+      <Section tone="canvas" className="py-14! sm:py-20!">
         <Container>
           <Heading eyebrow="The fine print">
             Three things <span className="accent-serif">to know.</span>
           </Heading>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-3 sm:mt-10 sm:gap-4 md:grid-cols-3">
             {[
               {
                 Icon: BadgeCheck,
@@ -286,7 +289,7 @@ export default async function FreeWebsitePage() {
                 body: "You use it while you're a customer. Your content, logo and domain stay yours.",
               },
             ].map(({ Icon, title, body }, i) => (
-              <Reveal key={title} delay={i * 60} className="flex gap-4 rounded-card bg-white p-6 ring-1 ring-line">
+              <Reveal key={title} delay={i * 60} className="flex gap-4 rounded-card bg-white p-5 ring-1 ring-line sm:p-6">
                 <Icon className="size-6 shrink-0 text-navy" strokeWidth={1.8} />
                 <div>
                   <h3 className="font-semibold text-ink">{title}</h3>
@@ -304,18 +307,18 @@ export default async function FreeWebsitePage() {
       </Section>
 
       {/* ── Apply ────────────────────────────────────────────── */}
-      <section id="apply" className="relative isolate scroll-mt-16 overflow-hidden bg-[#0b1220] py-20 sm:py-28">
+      <section id="apply" className="relative isolate scroll-mt-16 overflow-hidden bg-[#0b1220] py-14 sm:py-28">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_60%_at_15%_20%,rgb(30_58_138/0.6),transparent_70%)]"
         />
         <Container className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="contents lg:block lg:col-span-5">
             <h2 className="text-h1 font-semibold text-white">
               Claim your <span className="accent-serif text-sky!">free website.</span>
             </h2>
-            <p className="mt-5 max-w-md text-lead text-white/65">Takes two minutes. We&apos;ll call you to talk it through.</p>
-            <div className="mt-10 space-y-3 border-t border-white/10 pt-8 text-[0.95rem]">
+            <p className="-mt-8 max-w-md text-lead text-white/65 lg:mt-5">Takes two minutes. We&apos;ll call you to talk it through.</p>
+            <div className="order-last space-y-3 border-t border-white/10 pt-8 text-[0.95rem] lg:mt-10">
               <p className="text-white/50">Rather talk to someone?</p>
               <a href={site.phone.href} className="flex items-center gap-3 font-medium text-white transition-colors hover:text-sky">
                 <Phone className="size-4 text-white/50" /> {site.phone.display}
@@ -325,7 +328,7 @@ export default async function FreeWebsitePage() {
               </a>
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="-mt-4 lg:col-span-7 lg:mt-0">
             <ApplyForm turnstileSiteKey={process.env.TURNSTILE_SITE_KEY} />
             <p className="mt-4 text-center text-[0.75rem] text-white/45">
               <Link href="/privacy" className="underline underline-offset-2 hover:text-white/75">
@@ -337,13 +340,13 @@ export default async function FreeWebsitePage() {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────── */}
-      <Section>
+      <Section className="py-14! sm:py-28! lg:py-32!">
         <Container className="max-w-[860px]">
           <Heading eyebrow="Questions">Good questions.</Heading>
-          <div className="mt-10 space-y-3">
+          <div className="mt-8 space-y-2.5 sm:mt-10 sm:space-y-3">
             {faqs.map((f) => (
-              <details key={f.q} className="group rounded-2xl bg-white px-6 ring-1 ring-line open:shadow-soft">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[1.05rem] font-medium text-ink [&::-webkit-details-marker]:hidden">
+              <details key={f.q} className="group rounded-2xl bg-white px-5 ring-1 ring-line open:shadow-soft sm:px-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[1rem] font-medium text-ink sm:py-5 sm:text-[1.05rem] [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <Plus className="size-5 shrink-0 text-navy transition-transform duration-200 group-open:rotate-45" />
                 </summary>

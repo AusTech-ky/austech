@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * A slim "Apply now" bar pinned to the bottom of the screen on phones.
- * It appears once the hero has scrolled away and hides again over the form.
+ * It appears once the hero has scrolled away and hides from the form down.
  */
 export function MobileApplyBar({ label }: { label: string }) {
   const [show, setShow] = useState(false);
@@ -15,14 +15,18 @@ export function MobileApplyBar({ label }: { label: string }) {
     const hero = document.getElementById("offer-hero");
     const apply = document.getElementById("apply");
     if (!hero || !apply) return;
-    const seen = { hero: true, apply: false };
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) seen[e.target === hero ? "hero" : "apply"] = e.isIntersecting;
-      setShow(!seen.hero && !seen.apply);
-    });
-    io.observe(hero);
-    io.observe(apply);
-    return () => io.disconnect();
+    // Shown between the hero and the form only: not over the form, the FAQ or the footer.
+    const update = () => {
+      const h = window.innerHeight;
+      setShow(hero.getBoundingClientRect().bottom < 0 && apply.getBoundingClientRect().top > h);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return (
