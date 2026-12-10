@@ -29,7 +29,7 @@ export const price = (n: number) => `${currency}${n.toLocaleString("en-US")}`;
 export const included = [
   { title: "A one-page website", body: "A modern, fast, mobile-friendly page with your logo, photos, services, hours and contact details." },
   { title: "Designed and built by us", body: "We write the layout around your business and build it from scratch, not from a drag-and-drop template." },
-  { title: "Contact button and map", body: "Tap-to-call, email and WhatsApp links, plus your location on a map so customers can find you." },
+  { title: "A contact form", body: "Customers can message you from the page, and it lands straight in your email. Plus tap-to-call, WhatsApp and a map." },
   { title: "Ready for Google", body: "Page titles, descriptions and the basics search engines look for, so customers can find you." },
 ];
 
@@ -53,7 +53,7 @@ export const setupIncludes = [
 
 /** Priced separately, quoted before any work starts. */
 export const notIncluded = [
-  "Extra pages",
+  "Extra pages, and forms beyond the contact form",
   "Online payments, booking and shop pages",
   "Integrations with other systems",
   "Support beyond your monthly hour",
@@ -70,7 +70,7 @@ export const steps = [
 export const faqs = [
   {
     q: "Is it really free?",
-    a: `Yes. We design and build your one-page site at no cost. You pay ${price(offer.monthly)} a month for hosting and support, starting the day your site goes live.`,
+    a: `Yes. We design and build your one-page site, with a contact form, at no cost. You pay ${price(offer.monthly)} a month for hosting and support, starting the day your site goes live.`,
   },
   {
     q: "What's the catch?",

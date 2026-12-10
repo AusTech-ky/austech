@@ -21,7 +21,7 @@ import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Free website for Cayman businesses",
-  description: `${site.name} will design and build a one-page website for your Cayman business for free. Just ${price(offer.monthly)} a month for hosting, with an hour of changes included. Apply in two minutes.`,
+  description: `${site.name} will design and build a one-page website with a contact form for your Cayman business for free. Just ${price(offer.monthly)} a month for hosting, with an hour of changes included. Apply in two minutes.`,
   alternates: { canonical: "/free-website" },
 };
 
@@ -67,8 +67,8 @@ export default async function FreeWebsitePage() {
               Your business deserves a website. <span className="accent-serif text-sky!">We&apos;ll build it free.</span>
             </h1>
             <p className="enter mt-6 max-w-xl text-lead text-white/65" style={d(140)}>
-              We&apos;re a local team in Grand Cayman. We&apos;ll design and build a modern one-page website for your
-              business at no cost. You just pay {price(offer.monthly)} a month for hosting, with an hour of changes
+              We&apos;re a local team in Grand Cayman. We&apos;ll design and build a modern one-page website, with a contact
+              form, for your business at no cost. You just pay {price(offer.monthly)} a month for hosting, with an hour of changes
               included every month.
             </p>
             <div className="enter mt-9 flex flex-col gap-3 sm:flex-row" style={d(210)}>
@@ -88,7 +88,7 @@ export default async function FreeWebsitePage() {
           <div className="enter lg:col-span-5" style={d(180)}>
             <dl className="divide-y divide-white/10 rounded-[1.5rem] bg-white/[0.04] p-2 ring-1 ring-inset ring-white/12 backdrop-blur-sm">
               {[
-                ["Design and build", "Free", "A one-page website, made for your business"],
+                ["Design and build", "Free", "A one-page website with a contact form"],
                 ["Hosting and support", `${price(offer.monthly)}/mo`, `Includes ${offer.supportHours} hour of changes each month`],
                 ["Full setup", `${price(offer.setup)}`, "Optional, one time: domain, email, Google, social"],
               ].map(([k, v, note]) => (

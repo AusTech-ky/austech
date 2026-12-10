@@ -38,9 +38,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <ul>
         <li>
-          <strong>One static page.</strong> A single page with sections such as an introduction, your services or
-          products, photos, opening hours, a map and your contact details. It does not include logins, online payments,
-          bookings, a shop, a blog or any feature that stores data.
+          <strong>One static page and a contact form.</strong> A single page with sections such as an introduction, your
+          services or products, photos, opening hours, a map and your contact details, plus one contact form that sends
+          enquiries to your email address. It does not include other forms, logins, online payments, bookings, a shop, a
+          blog or any feature that stores data.
         </li>
         <li>
           <strong>Your content.</strong> You provide your logo, photos and text. We can help tidy up wording, but you are
