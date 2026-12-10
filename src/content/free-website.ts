@@ -15,8 +15,8 @@ export const offer = {
   supportHours: 1,
   /** Optional one-time setup package. */
   setup: 500,
-  /** Minimum number of months a client keeps hosting after launch. */
-  minimumMonths: 12,
+  /** Days of notice to cancel hosting. There is no minimum term. */
+  noticeDays: 30,
   /** Rounds of changes before launch. */
   revisionRounds: 2,
   /** Date the current terms took effect. */
@@ -25,46 +25,42 @@ export const offer = {
 
 export const price = (n: number) => `${currency}${n.toLocaleString("en-US")}`;
 
-/** What the free website itself includes. */
+/** What the free website itself includes. Icons are lucide names, mapped on the page. */
 export const included = [
-  { title: "A one-page website", body: "A modern, fast, mobile-friendly page with your logo, photos, services, hours and contact details." },
-  { title: "Designed and built by us", body: "We write the layout around your business and build it from scratch, not from a drag-and-drop template." },
-  { title: "A contact form", body: "Customers can message you from the page, and it lands straight in your email. Plus tap-to-call, WhatsApp and a map." },
-  { title: "Ready for Google", body: "Page titles, descriptions and the basics search engines look for, so customers can find you." },
-];
+  { icon: "layout", title: "A one-page website", body: "Your logo, photos, services, hours and prices, in one clean page." },
+  { icon: "mail", title: "A contact form", body: "Customers message you from the page. It lands in your email." },
+  { icon: "phone", title: "Made for phones", body: "Tap to call, tap for WhatsApp, tap for directions." },
+  { icon: "search", title: "Ready for Google", body: "Set up so people searching for you can find you." },
+] as const;
 
 /** What the monthly fee covers. */
 export const monthlyIncludes = [
-  "Hosting on fast, secure servers",
-  "An SSL certificate (the padlock in the address bar)",
-  `${offer.supportHours} hour of changes every month, like swapping a photo or updating your hours or prices`,
-  "A local team in Cayman you can call or email",
+  "Fast, secure hosting",
+  "SSL padlock included",
+  `${offer.supportHours} hour of changes every month`,
+  "A local team you can call",
 ];
 
 /** The optional setup package. */
 export const setupIncludes = [
-  "Your domain name (yourbusiness.ky or .com) registered and connected",
-  "Custom email, like hello@yourbusiness.ky",
-  "Google Business Profile, so you show up on Google Maps",
-  "Google Analytics, so you can see who visits",
-  "Your Google Ads account set up and ready to run",
-  "Help setting up your Facebook and Instagram pages",
+  "Domain name, like yourbusiness.ky",
+  "Email, like hello@yourbusiness.ky",
+  "Google Maps and Google Analytics",
+  "Google Ads account, ready to run",
+  "Facebook and Instagram setup",
 ];
+
+/** Free build: what the website price card lists. */
+export const buildIncludes = ["Designed around your business", "One page plus a contact form", "Built from scratch, not a template", `${offer.revisionRounds} rounds of changes before launch`];
 
 /** Priced separately, quoted before any work starts. */
-export const notIncluded = [
-  "Extra pages, and forms beyond the contact form",
-  "Online payments, booking and shop pages",
-  "Integrations with other systems",
-  "Support beyond your monthly hour",
-  "Third-party fees: domain registration, email subscriptions and ad spend",
-];
+export const notIncluded = ["Extra pages", "Online payments", "Bookings and shops", "Integrations", "Extra support time", "Domain, email and ad fees"];
 
 export const steps = [
-  { title: "Apply", body: "Tell us about your business. It takes about two minutes." },
-  { title: "We talk", body: "We call you to go over what you need and confirm the site is a good fit." },
-  { title: "We build", body: "You send your logo, photos and words, and we design and build the page." },
-  { title: "You go live", body: "You review it, we make your changes, and your site goes live. Billing starts at launch." },
+  { title: "Apply", body: "Two minutes, right here." },
+  { title: "We talk", body: "A quick call about your business." },
+  { title: "We build", body: "Send your logo, photos and words." },
+  { title: "You go live", body: "Billing starts on launch day." },
 ];
 
 export const faqs = [
@@ -90,7 +86,7 @@ export const faqs = [
   },
   {
     q: "How long is the commitment?",
-    a: `A minimum of ${offer.minimumMonths} months from launch, then month to month. After that you can cancel with 30 days' notice.`,
+    a: `None. Hosting is month to month, and you can cancel any time with ${offer.noticeDays} days' notice.`,
   },
   {
     q: "Who can apply?",

@@ -1,9 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { Check, MapPin, Minus, Phone } from "lucide-react";
+import {
+  BadgeCheck,
+  Check,
+  Code2,
+  LayoutTemplate,
+  Mail,
+  MapPin,
+  Megaphone,
+  Phone,
+  Plus,
+  Search,
+  Smartphone,
+  Sparkles,
+} from "lucide-react";
 import { site } from "@/content/site";
 import {
+  buildIncludes,
   faqs,
   included,
   monthlyIncludes,
@@ -14,293 +28,338 @@ import {
   steps,
 } from "@/content/free-website";
 import { ApplyForm } from "@/components/free-website/apply-form";
-import { HeroNetwork } from "@/components/sections/hero-network";
+import { MobileApplyBar } from "@/components/free-website/mobile-apply-bar";
+import { SampleSite } from "@/components/free-website/sample-site";
 import { Button } from "@/components/ui/button";
-import { Container, Section, SectionHeader } from "@/components/ui/layout";
+import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "Free website for Cayman businesses",
-  description: `${site.name} will design and build a one-page website with a contact form for your Cayman business for free. Just ${price(offer.monthly)} a month for hosting, with an hour of changes included. Apply in two minutes.`,
+  description: `${site.name} will design and build a one-page website with a contact form for your Cayman business for free. Just ${price(offer.monthly)} a month for hosting, with an hour of changes included. No minimum term. Apply in two minutes.`,
   alternates: { canonical: "/free-website" },
 };
 
 const d = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as React.CSSProperties;
 
-/** The credit every free site carries, shown as it appears in a client's footer. */
-function DesignedByCredit() {
+const icons = { layout: LayoutTemplate, mail: Mail, phone: Smartphone, search: Search };
+
+function Heading({ eyebrow, children, className }: { eyebrow: string; children: React.ReactNode; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-[0.85rem] text-[#6B7280]">
-      Designed by Austech
-      <svg width="16" height="16" viewBox="1 1 22 22" fill="none" stroke="#1E3A8A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M12 20v2M12 2v2M17 20v2M17 2v2M2 12h2M2 17h2M2 7h2M20 12h2M20 17h2M20 7h2M7 20v2M7 2v2" />
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-        <rect x="8" y="8" width="8" height="8" rx="1" />
-      </svg>
-    </span>
+    <div className={cn("max-w-2xl", className)}>
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="mt-4 text-h2 font-semibold text-ink">{children}</h2>
+    </div>
   );
 }
 
 export default async function FreeWebsitePage() {
   // Rendered per request so the Turnstile key is read from the runtime environment, as on /contact.
   await connection();
+
   return (
     <>
-      {/* Hero: the contact page's dark band, with the offer at a glance. */}
-      <section className="relative isolate overflow-hidden bg-[#0b1220] pb-20 pt-32 sm:pb-28 sm:pt-40">
+      {/* ── Hero ─────────────────────────────────────────────── */}
+      <section id="offer-hero" className="relative isolate overflow-hidden bg-[#0b1220] pb-16 pt-28 sm:pb-24 sm:pt-36">
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_80%_30%,rgb(30_58_138/0.55),transparent_70%)]"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_78%_40%,rgb(30_58_138/0.7),transparent_70%)]"
         />
         <div
           aria-hidden
           className="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(96_165_250/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(96_165_250/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_60%_30%,black,transparent_75%)]"
         />
-        <HeroNetwork className="enter pointer-events-none absolute -right-[70%] top-24 -z-10 h-[420px] w-auto opacity-20 sm:top-10 sm:-right-[15%] sm:h-[680px] sm:opacity-40 lg:hidden" />
 
-        <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
+        <Container className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="enter inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1 text-[0.8rem] text-white/75 ring-1 ring-inset ring-white/15" style={d(0)}>
-              <MapPin className="size-3.5 text-sky" /> For businesses in the Cayman Islands
+            <p
+              className="enter inline-flex items-center gap-2 rounded-full bg-sky/15 px-3 py-1 text-[0.8rem] font-medium text-sky ring-1 ring-inset ring-sky/30"
+              style={d(0)}
+            >
+              <Sparkles className="size-3.5" /> Limited spots each month
             </p>
-            <h1 className="enter mt-6 text-h1 font-semibold text-white" style={d(70)}>
-              Your business deserves a website. <span className="accent-serif text-sky!">We&apos;ll build it free.</span>
+            <h1 className="enter mt-6 text-display font-semibold text-white" style={d(70)}>
+              Get a website <span className="accent-serif text-sky!">for free.</span>
             </h1>
-            <p className="enter mt-6 max-w-xl text-lead text-white/65" style={d(140)}>
-              We&apos;re a local team in Grand Cayman. We&apos;ll design and build a modern one-page website, with a contact
-              form, for your business at no cost. You just pay {price(offer.monthly)} a month for hosting, with an hour of changes
-              included every month.
+            <p className="enter mt-6 max-w-lg text-lead text-white/70" style={d(140)}>
+              We&apos;re a local team in Grand Cayman. We&apos;ll design and build your business a one-page website
+              with a contact form, at no cost.
             </p>
-            <div className="enter mt-9 flex flex-col gap-3 sm:flex-row" style={d(210)}>
-              <Button href="#apply" size="lg" arrow className="bg-white! text-navy! hover:bg-white/90!">
-                Apply now
+
+            <ul className="enter mt-8 grid max-w-lg gap-3 text-[1rem] text-white sm:grid-cols-2" style={d(180)}>
+              {[
+                "Free design and build",
+                `${price(offer.monthly)}/month hosting`,
+                "1 hour of changes monthly",
+                "No minimum term",
+              ].map((x) => (
+                <li key={x} className="flex items-center gap-2.5">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-sky">
+                    <Check className="size-3 text-[#0b1220]" strokeWidth={3.5} />
+                  </span>
+                  {x}
+                </li>
+              ))}
+            </ul>
+
+            <div className="enter mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" style={d(230)}>
+              <Button href="#apply" size="lg" arrow className="bg-sky! text-[#0b1220]! hover:bg-white!">
+                Apply for your free website
               </Button>
-              <Button
-                href="/free-website/terms"
-                size="lg"
-                className="bg-white/10! text-white! shadow-none! ring-1 ring-white/15 hover:bg-white/15!"
-              >
-                Read the terms
-              </Button>
+              <a href={site.phone.href} className="inline-flex h-12 items-center justify-center gap-2 px-2 text-[0.95rem] text-white/75 transition-colors hover:text-white">
+                <Phone className="size-4" /> or call {site.phone.display}
+              </a>
             </div>
           </div>
 
-          <div className="enter lg:col-span-5" style={d(180)}>
-            <dl className="divide-y divide-white/10 rounded-[1.5rem] bg-white/[0.04] p-2 ring-1 ring-inset ring-white/12 backdrop-blur-sm">
-              {[
-                ["Design and build", "Free", "A one-page website with a contact form"],
-                ["Hosting and support", `${price(offer.monthly)}/mo`, `Includes ${offer.supportHours} hour of changes each month`],
-                ["Full setup", `${price(offer.setup)}`, "Optional, one time: domain, email, Google, social"],
-              ].map(([k, v, note]) => (
-                <div key={k} className="flex items-center justify-between gap-6 px-5 py-5">
-                  <div>
-                    <dt className="text-[0.95rem] font-medium text-white">{k}</dt>
-                    <p className="mt-1 text-[0.82rem] text-white/55">{note}</p>
-                  </div>
-                  <dd className="shrink-0 text-[1.4rem] font-semibold tracking-[-0.02em] text-sky">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-3 text-center text-[0.75rem] text-white/45">
-              Terms and conditions apply.{" "}
-              <Link href="/free-website/terms" className="underline underline-offset-2 hover:text-white/75">
-                See the full terms
-              </Link>
-            </p>
+          {/* An example site on a phone, with the offer pinned around it. */}
+          <div className="enter relative mx-auto w-full max-w-[260px] sm:max-w-[300px] lg:col-span-5 lg:max-w-[330px]" style={d(160)}>
+            <div aria-hidden className="absolute inset-x-[-20%] top-[10%] -z-10 h-[80%] rounded-full bg-sky/25 blur-3xl" />
+            <SampleSite className="rotate-[2deg]" />
+            <div className="absolute -left-10 bottom-[10%] rounded-2xl bg-white px-4 py-3 shadow-lift sm:-left-20">
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-muted">Design and build</p>
+              <p className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-navy">FREE</p>
+            </div>
+            <div className="absolute -right-8 top-[27%] rounded-2xl bg-navy px-4 py-3 text-white shadow-lift ring-1 ring-white/10 sm:-right-14">
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.12em] text-white/60">Hosting</p>
+              <p className="text-[1.3rem] font-bold leading-tight tracking-[-0.02em]">
+                {price(offer.monthly)}
+                <span className="text-[0.8rem] font-medium text-white/60">/mo</span>
+              </p>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* What you get */}
+      {/* ── Local strip ──────────────────────────────────────── */}
+      <div className="border-b border-line bg-white">
+        <Container className="flex flex-col items-center justify-center gap-x-10 gap-y-2 py-5 text-center text-[0.92rem] text-ink-2 sm:flex-row">
+          <span className="flex items-center gap-2">
+            <MapPin className="size-4 text-navy" /> Based in Grand Cayman
+          </span>
+          <span className="flex items-center gap-2">
+            <Phone className="size-4 text-navy" /> Real people on the phone
+          </span>
+          <span className="flex items-center gap-2">
+            <BadgeCheck className="size-4 text-navy" /> Here to help local businesses
+          </span>
+        </Container>
+      </div>
+
+      {/* ── What you get ─────────────────────────────────────── */}
       <Section>
         <Container>
-          <SectionHeader
-            title={
-              <>
-                Everything a small business needs <span className="accent-serif">to be found online.</span>
-              </>
-            }
-            intro="Most customers in Cayman look you up on their phone before they call or visit. A clear, fast page with your details on it wins those customers."
-          />
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {included.map((item, i) => (
-              <Reveal key={item.title} delay={i * 60} className="rounded-card bg-white p-6 shadow-soft ring-1 ring-line">
-                <span className="grid size-9 place-items-center rounded-full bg-accent-soft">
-                  <Check className="size-4 text-navy" strokeWidth={2.5} />
-                </span>
-                <h3 className="mt-5 text-[1.05rem] font-semibold text-ink">{item.title}</h3>
-                <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{item.body}</p>
-              </Reveal>
-            ))}
+          <Heading eyebrow="What you get">
+            Everything you need <span className="accent-serif">to get found.</span>
+          </Heading>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {included.map((item, i) => {
+              const Icon = icons[item.icon];
+              return (
+                <Reveal key={item.title} delay={i * 60} className="group rounded-card bg-white p-6 shadow-soft ring-1 ring-line transition-shadow hover:shadow-lift">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-navy text-white transition-transform duration-300 group-hover:-rotate-6">
+                    <Icon className="size-5" strokeWidth={1.8} />
+                  </span>
+                  <h3 className="mt-6 text-[1.15rem] font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.body}</p>
+                </Reveal>
+              );
+            })}
           </div>
         </Container>
       </Section>
 
-      {/* Pricing */}
+      {/* ── Pricing ──────────────────────────────────────────── */}
       <Section tone="canvas">
         <Container>
-          <SectionHeader
-            title={
-              <>
-                Simple pricing. <span className="accent-serif">No surprises.</span>
-              </>
-            }
-            intro="The website is free. You pay a monthly fee to keep it online and up to date, and you can add our setup package if you want us to handle the rest."
-          />
-          <div className="mt-14 grid gap-5 lg:grid-cols-2">
-            <Reveal className="rounded-[1.5rem] bg-ink p-7 text-white sm:p-9">
-              <p className="eyebrow text-sky!">Hosting and support</p>
-              <p className="mt-4 flex items-baseline gap-2">
-                <span className="text-[2.75rem] font-semibold tracking-[-0.03em]">{price(offer.monthly)}</span>
-                <span className="text-white/55">per month</span>
-              </p>
-              <p className="mt-2 text-[0.9rem] text-white/55">
-                Starts when your site goes live. Minimum {offer.minimumMonths} months.
-              </p>
-              <ul className="mt-7 space-y-3">
-                {monthlyIncludes.map((x) => (
-                  <li key={x} className="flex gap-3 text-[0.95rem] text-white/85">
-                    <Check className="mt-0.5 size-4 shrink-0 text-sky" strokeWidth={2.5} /> {x}
+          <Heading eyebrow="Pricing">
+            Simple pricing. <span className="accent-serif">No surprises.</span>
+          </Heading>
+
+          <div className="mt-12 grid gap-4 lg:grid-cols-3">
+            <Reveal className="relative overflow-hidden rounded-[1.5rem] bg-navy p-7 text-white shadow-lift sm:p-8">
+              <div aria-hidden className="absolute -right-16 -top-16 size-48 rounded-full bg-sky/25 blur-2xl" />
+              <p className="relative text-[0.85rem] font-medium text-white/70">Your website</p>
+              <p className="relative mt-3 text-[3.25rem] font-bold leading-none tracking-[-0.04em]">FREE</p>
+              <p className="relative mt-3 text-[0.9rem] text-white/65">Design and build, no cost</p>
+              <ul className="relative mt-7 space-y-3">
+                {buildIncludes.map((x) => (
+                  <li key={x} className="flex gap-3 text-[0.95rem]">
+                    <Check className="mt-0.5 size-4 shrink-0 text-sky" strokeWidth={3} /> {x}
                   </li>
                 ))}
               </ul>
             </Reveal>
-            <Reveal delay={80} className="rounded-[1.5rem] bg-white p-7 ring-1 ring-line sm:p-9">
-              <p className="eyebrow">Optional setup package</p>
-              <p className="mt-4 flex items-baseline gap-2">
-                <span className="text-[2.75rem] font-semibold tracking-[-0.03em] text-ink">{price(offer.setup)}</span>
-                <span className="text-muted">one time</span>
+
+            <Reveal delay={60} className="rounded-[1.5rem] bg-white p-7 ring-1 ring-line sm:p-8">
+              <p className="text-[0.85rem] font-medium text-muted">Hosting and support</p>
+              <p className="mt-3 flex items-baseline gap-1.5">
+                <span className="text-[3.25rem] font-bold leading-none tracking-[-0.04em] text-ink">{price(offer.monthly)}</span>
+                <span className="text-muted">/month</span>
               </p>
-              <p className="mt-2 text-[0.9rem] text-muted">We set up everything around your website, so you don&apos;t have to.</p>
+              <p className="mt-3 text-[0.9rem] text-muted">From launch day. Cancel any time.</p>
+              <ul className="mt-7 space-y-3">
+                {monthlyIncludes.map((x) => (
+                  <li key={x} className="flex gap-3 text-[0.95rem] text-ink-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-navy" strokeWidth={3} /> {x}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={120} className="rounded-[1.5rem] bg-white p-7 ring-1 ring-line sm:p-8">
+              <p className="flex items-center justify-between text-[0.85rem] font-medium text-muted">
+                Full setup
+                <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[0.75rem] text-navy">Optional</span>
+              </p>
+              <p className="mt-3 flex items-baseline gap-1.5">
+                <span className="text-[3.25rem] font-bold leading-none tracking-[-0.04em] text-ink">{price(offer.setup)}</span>
+                <span className="text-muted">once</span>
+              </p>
+              <p className="mt-3 text-[0.9rem] text-muted">We set up everything around it.</p>
               <ul className="mt-7 space-y-3">
                 {setupIncludes.map((x) => (
                   <li key={x} className="flex gap-3 text-[0.95rem] text-ink-2">
-                    <Check className="mt-0.5 size-4 shrink-0 text-navy" strokeWidth={2.5} /> {x}
+                    <Plus className="mt-0.5 size-4 shrink-0 text-navy" strokeWidth={3} /> {x}
                   </li>
                 ))}
               </ul>
             </Reveal>
           </div>
 
-          <Reveal className="mt-5 grid gap-8 rounded-[1.5rem] bg-white p-7 ring-1 ring-line sm:p-9 lg:grid-cols-2">
-            <div>
-              <p className="eyebrow">Priced separately</p>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
-                Need more than one page? We&apos;ll quote anything extra before we start, so you always know the cost
-                up front.
-              </p>
-              <ul className="mt-5 space-y-2.5">
-                {notIncluded.map((x) => (
-                  <li key={x} className="flex gap-3 text-[0.92rem] text-ink-2">
-                    <Minus className="mt-0.5 size-4 shrink-0 text-faint" /> {x}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="eyebrow">The fine print, in plain English</p>
-              <ul className="mt-5 space-y-3 text-[0.92rem] leading-relaxed text-ink-2">
-                <li>
-                  Your site carries a small credit at the bottom of the page:
-                  <span className="mt-2 flex w-fit rounded-lg bg-canvas px-3 py-2 ring-1 ring-line">
-                    <DesignedByCredit />
-                  </span>
+          <Reveal className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <p className="shrink-0 text-[0.9rem] font-medium text-ink">Quoted separately:</p>
+            <ul className="flex flex-wrap gap-2">
+              {notIncluded.map((x) => (
+                <li key={x} className="rounded-full bg-white px-3 py-1 text-[0.85rem] text-ink-2 ring-1 ring-line">
+                  {x}
                 </li>
-                <li>We may show your site in our own marketing and portfolio.</li>
-                <li>
-                  {site.name} owns the code and design, and licenses them to you while you&apos;re a customer. Your
-                  content, logo, photos and domain stay yours.
-                </li>
-                <li>
-                  <Link href="/free-website/terms" className="font-medium text-navy underline underline-offset-2">
-                    Read the full terms and conditions
-                  </Link>
-                </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
           </Reveal>
         </Container>
       </Section>
 
-      {/* How it works */}
+      {/* ── How it works ─────────────────────────────────────── */}
       <Section>
         <Container>
-          <SectionHeader
-            title={
-              <>
-                Local people, <span className="accent-serif">here to help.</span>
-              </>
-            }
-            intro="We're based in Grand Cayman, so you can talk to a real person who knows the island. Here's how it works."
-          />
-          <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Heading eyebrow="How it works">
+            Live in <span className="accent-serif">four steps.</span>
+          </Heading>
+          <ol className="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            <span aria-hidden className="absolute left-6 right-6 top-6 hidden h-px bg-[linear-gradient(90deg,var(--color-navy),var(--color-sky))] lg:block" />
             {steps.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 60} className="rounded-card bg-white p-6 ring-1 ring-line">
-                <span className="grid size-8 place-items-center rounded-full bg-navy font-mono text-[0.78rem] text-white">{i + 1}</span>
-                <h3 className="mt-5 text-[1.05rem] font-semibold text-ink">{s.title}</h3>
-                <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{s.body}</p>
+              <Reveal as="li" key={s.title} delay={i * 80} className="relative">
+                <span className="relative grid size-12 place-items-center rounded-full bg-navy text-[1.1rem] font-semibold text-white ring-8 ring-paper">
+                  {i + 1}
+                </span>
+                <h3 className="mt-5 text-[1.2rem] font-semibold text-ink">{s.title}</h3>
+                <p className="mt-1.5 text-[0.95rem] text-muted">{s.body}</p>
               </Reveal>
             ))}
           </ol>
         </Container>
       </Section>
 
-      {/* Apply */}
-      <Section id="apply" tone="canvas" className="scroll-mt-16">
-        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-12">
+      {/* ── The fine print ───────────────────────────────────── */}
+      <Section tone="canvas" className="py-16! sm:py-20!">
+        <Container>
+          <Heading eyebrow="The fine print">
+            Three things <span className="accent-serif">to know.</span>
+          </Heading>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                Icon: BadgeCheck,
+                title: "A small credit",
+                body: (
+                  <>
+                    Your site shows <b className="font-medium text-ink">Designed by Austech</b> at the bottom.
+                  </>
+                ),
+              },
+              { Icon: Megaphone, title: "We can show it off", body: "We may feature your site in our ads and portfolio." },
+              {
+                Icon: Code2,
+                title: "We own the code",
+                body: "You use it while you're a customer. Your content, logo and domain stay yours.",
+              },
+            ].map(({ Icon, title, body }, i) => (
+              <Reveal key={title} delay={i * 60} className="flex gap-4 rounded-card bg-white p-6 ring-1 ring-line">
+                <Icon className="size-6 shrink-0 text-navy" strokeWidth={1.8} />
+                <div>
+                  <h3 className="font-semibold text-ink">{title}</h3>
+                  <p className="mt-1 text-[0.92rem] leading-relaxed text-muted">{body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-6 text-[0.9rem] text-muted">
+            <Link href="/free-website/terms" className="font-medium text-navy underline underline-offset-4">
+              Read the full terms and conditions
+            </Link>
+          </p>
+        </Container>
+      </Section>
+
+      {/* ── Apply ────────────────────────────────────────────── */}
+      <section id="apply" className="relative isolate scroll-mt-16 overflow-hidden bg-[#0b1220] py-20 sm:py-28">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_60%_at_15%_20%,rgb(30_58_138/0.6),transparent_70%)]"
+        />
+        <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="text-h2 font-semibold text-ink">
-              Apply for your <span className="accent-serif">free website</span>
+            <h2 className="text-h1 font-semibold text-white">
+              Claim your <span className="accent-serif text-sky!">free website.</span>
             </h2>
-            <p className="mt-5 text-lead text-muted">
-              Tell us a little about your business. We review every application and take on a limited number of sites
-              each month.
-            </p>
-            <div className="mt-10 space-y-3 border-t border-line pt-8 text-[0.92rem]">
-              <p className="text-muted">Rather talk to someone?</p>
-              <a href={site.phone.href} className="flex items-center gap-3 font-medium text-ink transition-colors hover:text-navy">
-                <Phone className="size-4 text-faint" /> {site.phone.display}
+            <p className="mt-5 max-w-md text-lead text-white/65">Takes two minutes. We&apos;ll call you to talk it through.</p>
+            <div className="mt-10 space-y-3 border-t border-white/10 pt-8 text-[0.95rem]">
+              <p className="text-white/50">Rather talk to someone?</p>
+              <a href={site.phone.href} className="flex items-center gap-3 font-medium text-white transition-colors hover:text-sky">
+                <Phone className="size-4 text-white/50" /> {site.phone.display}
               </a>
-              <a href={`mailto:${site.email}`} className="block font-medium text-ink transition-colors hover:text-navy">
-                {site.email}
+              <a href={`mailto:${site.email}`} className="flex items-center gap-3 font-medium text-white transition-colors hover:text-sky">
+                <Mail className="size-4 text-white/50" /> {site.email}
               </a>
             </div>
           </div>
           <div className="lg:col-span-7">
             <ApplyForm turnstileSiteKey={process.env.TURNSTILE_SITE_KEY} />
-            <p className="mt-4 text-center text-[0.75rem] text-muted">
-              <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+            <p className="mt-4 text-center text-[0.75rem] text-white/45">
+              <Link href="/privacy" className="underline underline-offset-2 hover:text-white/75">
                 Privacy policy
               </Link>
             </p>
           </div>
         </Container>
-      </Section>
+      </section>
 
-      {/* FAQ */}
+      {/* ── FAQ ──────────────────────────────────────────────── */}
       <Section>
         <Container className="max-w-[860px]">
-          <SectionHeader title="Questions" />
-          <div className="mt-10 divide-y divide-line border-y border-line">
+          <Heading eyebrow="Questions">Good questions.</Heading>
+          <div className="mt-10 space-y-3">
             {faqs.map((f) => (
-              <details key={f.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[1.05rem] font-medium text-ink [&::-webkit-details-marker]:hidden">
+              <details key={f.q} className="group rounded-2xl bg-white px-6 ring-1 ring-line open:shadow-soft">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[1.05rem] font-medium text-ink [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span aria-hidden className="text-[1.3rem] font-light text-faint transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
+                  <Plus className="size-5 shrink-0 text-navy transition-transform duration-200 group-open:rotate-45" />
                 </summary>
-                <p className="mt-3 max-w-[44rem] text-[0.97rem] leading-relaxed text-muted">{f.a}</p>
+                <p className="-mt-1 max-w-[44rem] pb-5 text-[0.97rem] leading-relaxed text-muted">{f.a}</p>
               </details>
             ))}
           </div>
           <div className="mt-10">
             <Button href="#apply" size="lg" arrow>
-              Apply now
+              Apply for your free website
             </Button>
           </div>
         </Container>
       </Section>
+
+      <MobileApplyBar label="Apply for a free website" />
     </>
   );
 }

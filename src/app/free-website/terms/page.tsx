@@ -86,19 +86,19 @@ const sections: { title: string; body: React.ReactNode }[] = [
         </p>
         <p>
           If a payment is more than 14 days late, we may take the Website offline until the account is paid up. We may
-          change the monthly fee with at least 60 days&apos; written notice, but not during your minimum term.
+          change the monthly fee with at least 60 days&apos; written notice.
         </p>
       </>
     ),
   },
   {
-    title: "4. Minimum term and cancelling",
+    title: "4. No minimum term; cancelling",
     body: (
       <>
         <p>
-          The plan has a <strong>minimum term of {offer.minimumMonths} months</strong> from the day the Website goes live,
-          and then continues month to month. After the minimum term, either of us can cancel with 30 days&apos; written
-          notice. If you cancel before the minimum term ends, the fees for the rest of the minimum term become due.
+          There is <strong>no minimum term</strong>. The plan runs month to month from the day the Website goes live, and
+          either of us can cancel at any time with {offer.noticeDays} days&apos; written notice. Fees already paid are not
+          refunded for part of a month.
         </p>
         <p>
           When the plan ends, we take the Website offline. We will send you a copy of the content you provided on
