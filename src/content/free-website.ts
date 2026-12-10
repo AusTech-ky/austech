@@ -28,7 +28,7 @@ export const plans = [
     key: "standard",
     name: "Standard hosting",
     monthly: 150,
-    for: "For most business websites",
+    for: "For sites that show off your business",
     includes: ["Securely hosted", `${offer.supportHours} hour of updates every month`, "A local team you can call"],
   },
   {
@@ -111,8 +111,8 @@ export const applicationOptions = {
     { value: "social-only", label: "Just social media" },
   ],
   siteType: [
-    { value: "business", label: "A business website" },
-    { value: "shop", label: "Online shop or bookings" },
+    { value: "business", label: "A site to show off my business" },
+    { value: "shop", label: "Sell online or take bookings" },
     { value: "custom", label: "Something custom" },
     { value: "unsure", label: "Not sure yet" },
   ],

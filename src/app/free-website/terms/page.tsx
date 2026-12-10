@@ -68,7 +68,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
             <strong>
               {standard.name}: {price(standard.monthly)} per month
             </strong>
-            , for business websites.
+            , for websites that show off your business: what you do, photos and how to reach you.
           </li>
           <li>
             <strong>
