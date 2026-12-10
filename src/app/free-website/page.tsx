@@ -409,13 +409,13 @@ export default async function FreeWebsitePage() {
           <Reveal className="mt-6 sm:mt-8">
             <Link
               href="/free-website/terms"
-              className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-5 text-[0.95rem] font-medium text-ink shadow-soft transition-shadow hover:shadow-lift"
+              className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-5 text-[0.95rem] font-medium text-ink shadow-soft transition-colors duration-300 hover:bg-[#0f766e] hover:text-white"
             >
-              <span className="grid size-9 place-items-center rounded-full bg-[#0f766e] text-white transition-transform duration-300 group-hover:-rotate-6">
+              <span className="grid size-9 place-items-center rounded-full bg-[#0f766e] text-white transition-colors duration-300 group-hover:bg-white group-hover:text-[#0f766e]">
                 <FileText className="size-4" strokeWidth={2} />
               </span>
               Read the full terms and conditions
-              <ArrowRight className="size-4 text-[#f2613f] transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="size-4 text-[#f2613f] transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-white" />
             </Link>
           </Reveal>
         </Container>
