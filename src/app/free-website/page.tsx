@@ -316,7 +316,7 @@ export default async function FreeWebsitePage() {
           </Swipe>
           </div>
 
-          <Reveal className="mt-6 grid gap-5 rounded-[1.5rem] bg-white p-5 shadow-soft sm:mt-8 sm:p-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10">
+          <Reveal className="mt-6 grid gap-4 rounded-[1.5rem] bg-white p-5 shadow-soft sm:mt-8 sm:p-6">
             <ul className="flex flex-col gap-2.5 sm:flex-row sm:gap-6">
               {["Hosting starts on launch day", "Cancel any time"].map((x) => (
                 <li key={x} className="flex items-center gap-2.5 text-[0.95rem] font-medium text-ink">
@@ -327,7 +327,7 @@ export default async function FreeWebsitePage() {
                 </li>
               ))}
             </ul>
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3 lg:justify-end">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
               <p className="shrink-0 text-[0.9rem] text-muted">Quoted separately:</p>
               <ul className="flex flex-wrap gap-2">
                 {notIncluded.map((x, i) => {
