@@ -6,10 +6,10 @@ import { cn } from "@/lib/cn";
 
 /** Why a local business would hire us: a short line each. */
 export const reasons = [
-  { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", tone: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]", ink: "text-navy" },
-  { icon: MessageCircle, title: "No middlemen", line: "You talk to the people building it.", tone: "bg-[linear-gradient(150deg,#f2faf9,#dcefeb)]", ink: "text-sea" },
-  { icon: CalendarCheck, title: "Working in weeks", line: "Not a big reveal after six months.", tone: "bg-[linear-gradient(150deg,#f2faf9,#dcefeb)]", ink: "text-sea" },
-  { icon: ShieldCheck, title: "Here after launch", line: "We host it, fix it and keep improving it.", tone: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]", ink: "text-navy" },
+  { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", tone: "bg-[linear-gradient(150deg,#f3f7ff,#dfe9fc)]", ink: "text-navy" },
+  { icon: MessageCircle, title: "No middlemen", line: "You talk to the people building it.", tone: "bg-[linear-gradient(150deg,#f2faf9,#d6eee9)]", ink: "text-sea" },
+  { icon: CalendarCheck, title: "Working in weeks", line: "Not a big reveal after six months.", tone: "bg-[linear-gradient(150deg,#fffaf0,#fbe8bf)]", ink: "text-sun-ink" },
+  { icon: ShieldCheck, title: "Here after launch", line: "We host it, fix it and keep improving it.", tone: "bg-[linear-gradient(150deg,#fff7f4,#f9dccf)]", ink: "text-coral" },
 ];
 
 export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {

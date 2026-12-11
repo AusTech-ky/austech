@@ -7,13 +7,13 @@ import { cn } from "@/lib/cn";
 
 /** A soft card colour per project accent. */
 const cardColours: Record<Accent, string> = {
-  fuel: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
-  swift: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
-  relay: "bg-[linear-gradient(150deg,#f2faf9,#dcefeb)]",
-  property: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
-  people: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
-  sea: "bg-[linear-gradient(150deg,#f2faf9,#dcefeb)]",
-  accent: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
+  fuel: "bg-[linear-gradient(150deg,#fffaf0,#fbe8bf)]",
+  swift: "bg-[linear-gradient(150deg,#f3f7ff,#dfe9fc)]",
+  relay: "bg-[linear-gradient(150deg,#f2faf9,#d6eee9)]",
+  property: "bg-[linear-gradient(150deg,#f3f7ff,#dfe9fc)]",
+  people: "bg-[linear-gradient(150deg,#fff7f4,#f9dccf)]",
+  sea: "bg-[linear-gradient(150deg,#f2faf9,#d6eee9)]",
+  accent: "bg-[linear-gradient(150deg,#f3f7ff,#dfe9fc)]",
 };
 
 /**

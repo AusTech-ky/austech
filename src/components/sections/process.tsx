@@ -2,8 +2,8 @@ import { StepsLine } from "@/components/free-website/steps-line";
 import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
 
-/** The same stepper as the free website page, in brand blues: numbers joined by a line that draws in. */
-const tones = ["#1e3a8a", "#2f5fd0", "#3b82f6", "#0f766e"];
+/** The same stepper as the free website page, one colour per step: numbers joined by a line that draws in. */
+const tones = ["#1e3a8a", "#0f766e", "#e0961f", "#f2613f"];
 
 export function Process({ steps, tone = "paper" }: { steps: { title: string; description: string }[]; tone?: "paper" | "canvas" | "mist" }) {
   return (

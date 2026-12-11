@@ -8,7 +8,7 @@ const outcomes = [
     before: "The same order typed into three different places.",
     title: "Less typing things in twice",
     example: "At Fuel Up, invoices and statements now go out by themselves.",
-    tone: "sky" as const,
+    tone: "sun" as const,
   },
   {
     before: "Customers ringing to ask what they could have looked up.",
@@ -20,7 +20,7 @@ const outcomes = [
     before: "Finding out how the month went once the month is over.",
     title: "You can see how things are going",
     example: "Swift's bank statements sort themselves into the right accounts.",
-    tone: "deep" as const,
+    tone: "coral" as const,
   },
 ];
 

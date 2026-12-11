@@ -31,14 +31,14 @@ const needs: Need[] = [
     key: "websites", want: "more customers finding me", title: "Websites", line: "Look the part online and take bookings while you sleep.", eg: "a charter company",
     desktop: { screenshot: "/work/19-north/desktop.jpg", alt: "", address: "Boat charter · Home", frame: "browser" },
     phone: { screenshot: "/work/19-north/home-mobile.jpg", alt: "", frame: "phone" }, pings: ["New booking request", "Sat 13 · 4 guests"],
-    icon: Globe, soft: "bg-[linear-gradient(150deg,#f5fcfb,#c9e9e3)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#7fe3d6]",
+    icon: Globe, soft: "bg-[linear-gradient(150deg,#f5fcfb,#c9e9e3)]", chip: "bg-sea-soft text-sea", ink: "text-sea", glowInk: "text-[#7fe3d6]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(20_184_166/0.35),transparent_70%)]",
   },
   {
     key: "business-apps", want: "less admin for my team", title: "Team apps", line: "Orders, accounts and staff in one place, on any phone.", eg: "Fuel Up",
     desktop: { product: "fuelup", view: "dashboard", frame: "browser" },
     phone: { product: "fuelup", view: "mobile", frame: "phone" }, pings: ["Statement sent", "Island Logistics"],
-    icon: LayoutDashboard, soft: "bg-[linear-gradient(150deg,#fffaf0,#f8e3b5)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#ffd27a]",
+    icon: LayoutDashboard, soft: "bg-[linear-gradient(150deg,#fffaf0,#f8e3b5)]", chip: "bg-sun-soft text-sun-ink", ink: "text-sun-ink", glowInk: "text-[#ffd27a]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(235_197_70/0.3),transparent_70%)]",
   },
   {
@@ -52,14 +52,14 @@ const needs: Need[] = [
     key: "integrations", want: "my systems talking to each other", title: "Integrations", line: "Pay, books and banking in sync. No copying and pasting.", eg: "Roster",
     desktop: { screenshot: "/work/roster/pay-run-desktop.jpg", alt: "", address: "Roster · Pay run", frame: "browser" },
     phone: { screenshot: "/work/roster/portal-mobile.jpg", alt: "", frame: "phone" }, pings: ["Payslips sent to staff", "October pay run"],
-    icon: Plug, soft: "bg-[linear-gradient(150deg,#fff8f5,#f7d5c8)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#ffab8f]",
+    icon: Plug, soft: "bg-[linear-gradient(150deg,#fff8f5,#f7d5c8)]", chip: "bg-coral-soft text-coral", ink: "text-coral", glowInk: "text-[#ffab8f]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(242_97_63/0.3),transparent_70%)]",
   },
   {
     key: "bespoke-software", want: "something that fits how we work", title: "Custom software", line: "When off-the-shelf stops fitting, we build what does.", eg: "a furniture store",
     desktop: { screenshot: "/work/furniture-inventory/desktop-po.jpg", alt: "", address: "Inventory · Purchase orders", frame: "browser" },
     phone: { screenshot: "/work/furniture-inventory/phone-product.jpg", alt: "", frame: "phone" }, pings: ["Stock moved", "Warehouse → showroom"],
-    icon: Braces, soft: "bg-[linear-gradient(150deg,#fbf8f3,#e8dcc6)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#e6d2ad]",
+    icon: Braces, soft: "bg-[linear-gradient(150deg,#f6f9ff,#d3e0fa)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#e6d2ad]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(185_162_124/0.35),transparent_70%)]",
   },
 ];
@@ -110,7 +110,7 @@ function Showpiece({ n, className }: { n: Need; className?: string }) {
         className="showcase-in absolute left-[-0.5rem] top-0 flex items-center gap-2.5 rounded-2xl bg-navy py-2.5 pl-2.5 pr-4 text-white shadow-lift max-sm:scale-90 max-sm:origin-top-left"
         style={{ animationDelay: "300ms", animationFillMode: "both" }}
       >
-        <span className="grid size-8 place-items-center rounded-xl bg-white/15 text-sky">
+        <span className={cn("grid size-8 place-items-center rounded-xl", n.chip)}>
           <n.icon className="size-4" strokeWidth={1.8} />
         </span>
         <span>
@@ -159,7 +159,7 @@ export function WhatWeBuild() {
                 <li key={n.key}>
                   <div
                     onMouseEnter={() => setI(j)}
-                    className={cn("group flex items-baseline gap-5 rounded-2xl px-4 py-3.5 transition-colors sm:px-5", on && "bg-canvas")}
+                    className={cn("group flex items-baseline gap-5 rounded-2xl px-4 py-3.5 transition-colors sm:px-5", on && n.soft)}
                   >
                     <span className="w-6 shrink-0 font-mono text-label text-muted">0{j + 1}</span>
                     <span className="flex-1">

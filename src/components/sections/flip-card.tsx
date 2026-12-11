@@ -4,19 +4,19 @@ import { useState } from "react";
 import { CalendarClock, Files, PhoneCall, RotateCw } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-/** Brand colours only: navy with a sky glow, and the sea teal as the one quiet accent. */
+/** One Caribbean colour per card, the same colour on its front glow and its back. */
 const tones = {
-  sky: {
-    back: "bg-sky-soft", dot: "bg-sky", ink: "text-navy", glowInk: "text-[#9cc5fb]", icon: Files,
-    front: "bg-[#0b1430] [background-image:radial-gradient(ellipse_80%_80%_at_90%_0%,rgb(96_165_250/0.4),transparent_70%),radial-gradient(ellipse_70%_70%_at_0%_100%,rgb(30_58_138/0.7),transparent_70%)]",
+  sun: {
+    back: "bg-sun-soft", dot: "bg-sun", ink: "text-sun-ink", glowInk: "text-[#ffd27a]", icon: Files,
+    front: "bg-[#0a1430] [background-image:radial-gradient(ellipse_80%_80%_at_90%_0%,rgb(235_197_70/0.38),transparent_70%),radial-gradient(ellipse_70%_70%_at_0%_100%,rgb(47_82_136/0.6),transparent_70%)]",
   },
   sea: {
     back: "bg-sea-soft", dot: "bg-sea", ink: "text-sea", glowInk: "text-[#7fe3d6]", icon: PhoneCall,
     front: "bg-[#061a22] [background-image:radial-gradient(ellipse_80%_80%_at_90%_0%,rgb(20_184_166/0.38),transparent_70%),radial-gradient(ellipse_70%_70%_at_0%_100%,rgb(30_58_138/0.55),transparent_70%)]",
   },
-  deep: {
-    back: "bg-sky-soft", dot: "bg-navy", ink: "text-navy", glowInk: "text-[#9cc5fb]", icon: CalendarClock,
-    front: "bg-[#0b1220] [background-image:radial-gradient(ellipse_80%_80%_at_90%_0%,rgb(30_58_138/0.95),transparent_70%),radial-gradient(ellipse_70%_70%_at_0%_100%,rgb(20_184_166/0.2),transparent_70%)]",
+  coral: {
+    back: "bg-coral-soft", dot: "bg-coral", ink: "text-coral", glowInk: "text-[#ffab8f]", icon: CalendarClock,
+    front: "bg-[#170d0a] [background-image:radial-gradient(ellipse_80%_80%_at_90%_0%,rgb(226_88_11/0.45),transparent_70%),radial-gradient(ellipse_70%_70%_at_0%_100%,rgb(223_90_71/0.25),transparent_70%)]",
   },
 };
 
