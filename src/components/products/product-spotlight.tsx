@@ -57,7 +57,7 @@ export function ProductSpotlight({ product, spotlight }: { product: Product; spo
       <div aria-hidden className={cn(panelLayers.glow, t.glow)} />
       <div aria-hidden className={cn(panelLayers.grid, t.grid)} />
 
-      <div className="px-6 pt-10 sm:px-10 sm:pt-14 lg:px-16 lg:pt-16">
+      <div className="px-6 pt-8 sm:px-10 sm:pt-10 lg:px-14 lg:pt-12">
         <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <a
             href={lockup.href}
@@ -76,12 +76,12 @@ export function ProductSpotlight({ product, spotlight }: { product: Product; spo
             )}
           </a>
 
-          <h2 className="mt-8 text-h1 font-semibold text-white">
+          <h2 className="mt-6 text-h2 font-semibold text-white">
             {spotlight.title} <span className={cn("accent-serif sm:whitespace-nowrap", t.accent)}>{spotlight.accent}</span>
           </h2>
-          <p className="mt-5 max-w-xl text-lead text-white/65">{spotlight.lead}</p>
+          <p className="mt-3 max-w-xl text-lead text-white/65">{spotlight.lead}</p>
 
-          <ul className="mt-7 flex flex-wrap justify-center gap-2">
+          <ul className="mt-5 flex flex-wrap justify-center gap-2">
             {spotlight.points.map((p) => (
               <li
                 key={p}
@@ -93,10 +93,9 @@ export function ProductSpotlight({ product, spotlight }: { product: Product; spo
             ))}
           </ul>
 
-          <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+          <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
             <Button
               href={site?.href ?? `/contact?project=${product.slug}`}
-              size="lg"
               arrow
               className="bg-white! text-ink! hover:bg-white/90!"
             >
@@ -105,7 +104,6 @@ export function ProductSpotlight({ product, spotlight }: { product: Product; spo
             {product.caseStudySlug && (
               <Button
                 href={`/work/${product.caseStudySlug}`}
-                size="lg"
                 arrow
                 className="bg-white/[0.06]! text-white! shadow-none! ring-1 ring-white/15 hover:bg-white/10!"
               >
@@ -115,8 +113,8 @@ export function ProductSpotlight({ product, spotlight }: { product: Product; spo
           </div>
         </Reveal>
 
-        <Reveal delay={120} className="relative mx-auto mt-14 max-w-[1000px] sm:mt-16">
-          <div className={phone ? "relative pr-[12%]" : "relative"}>
+        <Reveal delay={120} className="relative mx-auto mt-10 max-w-[780px] sm:mt-12">
+          <div className={cn("relative max-h-[15rem] overflow-hidden sm:max-h-[20rem] lg:max-h-[22rem]", phone && "pr-[12%]")}>
             <Mockup view={browser} className="rounded-b-none! shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]!" />
             {phone && (
               <div className="absolute bottom-[-3%] right-0 w-[22%]">
