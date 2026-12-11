@@ -136,7 +136,7 @@ export function WhatWeBuild() {
   return (
     <section id="services" className="py-14 sm:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <Reveal><Head intro="Websites, apps and software made around how your business works, so your team spends less time on admin and your customers get a smoother experience." /></Reveal>
+        <Reveal><Head intro="Software made around how your business works, so there’s less admin and happier customers." /></Reveal>
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
           <ul className="lg:col-span-5">
             {needs.map((n, j) => {
