@@ -2,7 +2,6 @@ import { getCaseStudies, getFeaturedProjects, getProcess, getProducts, getServic
 import { Hero } from "@/components/sections/hero";
 import { Outcomes } from "@/components/sections/outcomes";
 import { ServiceShowcase } from "@/components/sections/service-showcase";
-import { WhyUs } from "@/components/sections/why-us";
 import { Process } from "@/components/sections/process";
 import { CtaBand } from "@/components/sections/cta-band";
 import { WorkCards } from "@/components/work/work-cards";
@@ -40,9 +39,6 @@ export default async function HomePage() {
           <ServiceShowcase services={services} />
         </Container>
       </Section>
-      <WhyUs />
-      <Process steps={steps} tone="mist" />
-
       {/* Products */}
       <ProductSpotlights
         products={products}
@@ -83,8 +79,17 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      <div className="pt-14 sm:pt-16" />
-      <CtaBand />
+      <Process steps={steps} />
+
+      <CtaBand
+        withReasons
+        title={
+          <>
+            Let&apos;s talk about <span className="accent-serif">your business</span>
+          </>
+        }
+        body="A free, no-pressure chat with the people who'd build it. We'll tell you honestly what software could do for you."
+      />
     </>
   );
 }
