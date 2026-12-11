@@ -18,7 +18,8 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("py-14 sm:py-16 lg:py-20", tone === "canvas" && "bg-canvas", tone === "mist" && "bg-mist", className)}
+      className={cn("py-14 sm:py-16 lg:py-20", tone === "canvas" && "bg-canvas", // A rounded panel inset from the page edges, in a soft brand blue, so alternate sections read as designed blocks.
+        tone === "mist" && "mx-2 rounded-[2rem] bg-[#edf2fb] sm:mx-4 sm:rounded-[2.75rem]", className)}
     >
       {children}
     </section>
