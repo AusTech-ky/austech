@@ -99,31 +99,16 @@ function AutomationPhone() {
 /** The desktop screen with the phone version over its corner, and what just happened popping in beside them. */
 function Showpiece({ n, className }: { n: Need; className?: string }) {
   return (
-    <div className={cn("relative mx-auto w-full max-w-[40rem] pb-10 pt-6", className)}>
+    <div className={cn("relative mx-auto w-full max-w-[40rem] pb-4", className)}>
       <div className="showcase-in w-[88%]">
         <Mockup view={n.desktop} />
       </div>
       <div className="showcase-in absolute bottom-0 right-0 w-[27%]" style={{ animationDelay: "150ms", animationFillMode: "both" }}>
         {n.phone === "automation" ? <AutomationPhone /> : <Mockup view={n.phone} />}
       </div>
-      <div
-        className="showcase-in absolute left-[-0.5rem] top-0 flex items-center gap-2.5 rounded-2xl bg-navy py-2.5 pl-2.5 pr-4 text-white shadow-lift max-sm:scale-90 max-sm:origin-top-left"
-        style={{ animationDelay: "300ms", animationFillMode: "both" }}
-      >
-        <span className={cn("grid size-8 place-items-center rounded-xl", n.chip)}>
-          <n.icon className="size-4" strokeWidth={1.8} />
-        </span>
-        <span>
-          <span className="block text-[0.8rem] font-semibold leading-tight">{n.pings[0]}</span>
-          <span className="block text-[0.72rem] text-white/70">{n.pings[1]}</span>
-        </span>
-      </div>
-      <div
-        className="showcase-in absolute bottom-2 left-0 rounded-full bg-navy px-3.5 py-1.5 text-[0.75rem] font-semibold text-white shadow-lift"
-        style={{ animationDelay: "450ms", animationFillMode: "both" }}
-      >
+      <p className="mt-3 text-label text-muted">
         Built for {n.eg}
-      </div>
+      </p>
     </div>
   );
 }
