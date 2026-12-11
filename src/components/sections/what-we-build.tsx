@@ -107,19 +107,19 @@ function Showpiece({ n, className }: { n: Need; className?: string }) {
         {n.phone === "automation" ? <AutomationPhone /> : <Mockup view={n.phone} />}
       </div>
       <div
-        className="showcase-in absolute left-[-0.5rem] top-0 flex items-center gap-2.5 rounded-2xl bg-white py-2.5 pl-2.5 pr-4 text-ink shadow-lift max-sm:scale-90 max-sm:origin-top-left"
+        className="showcase-in absolute left-[-0.5rem] top-0 flex items-center gap-2.5 rounded-2xl bg-navy py-2.5 pl-2.5 pr-4 text-white shadow-lift max-sm:scale-90 max-sm:origin-top-left"
         style={{ animationDelay: "300ms", animationFillMode: "both" }}
       >
-        <span className={cn("grid size-8 place-items-center rounded-xl", n.chip)}>
+        <span className="grid size-8 place-items-center rounded-xl bg-white/15 text-sky">
           <n.icon className="size-4" strokeWidth={1.8} />
         </span>
         <span>
           <span className="block text-[0.8rem] font-semibold leading-tight">{n.pings[0]}</span>
-          <span className="block text-[0.72rem] text-muted">{n.pings[1]}</span>
+          <span className="block text-[0.72rem] text-white/70">{n.pings[1]}</span>
         </span>
       </div>
       <div
-        className="showcase-in absolute bottom-2 left-0 rounded-full bg-white px-3.5 py-1.5 text-[0.75rem] font-semibold text-ink shadow-lift"
+        className="showcase-in absolute bottom-2 left-0 rounded-full bg-navy px-3.5 py-1.5 text-[0.75rem] font-semibold text-white shadow-lift"
         style={{ animationDelay: "450ms", animationFillMode: "both" }}
       >
         Built for {n.eg}
