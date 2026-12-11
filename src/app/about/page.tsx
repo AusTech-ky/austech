@@ -43,12 +43,12 @@ const principles = [
 
 /** Each principle gets a colour and a slight tilt; hover straightens it. */
 const tones = [
-  { bg: "bg-white", dot: "bg-navy", rot: "lg:-rotate-[1deg]" },
-  { bg: "bg-sea-soft", dot: "bg-sea", rot: "lg:rotate-[0.75deg]" },
-  { bg: "bg-sun-soft", dot: "bg-sun", rot: "lg:-rotate-[0.5deg]" },
-  { bg: "bg-coral-soft", dot: "bg-coral", rot: "lg:rotate-[1deg]" },
-  { bg: "bg-sky-soft", dot: "bg-sky-ink", rot: "lg:-rotate-[0.75deg]" },
-  { bg: "bg-white", dot: "bg-sun", rot: "lg:rotate-[0.5deg]" },
+  { bg: "bg-white", dot: "bg-navy", rot: "" },
+  { bg: "bg-sea-soft", dot: "bg-sea", rot: "" },
+  { bg: "bg-sun-soft", dot: "bg-sun", rot: "" },
+  { bg: "bg-coral-soft", dot: "bg-coral", rot: "" },
+  { bg: "bg-sky-soft", dot: "bg-sky-ink", rot: "" },
+  { bg: "bg-white", dot: "bg-sun", rot: "" },
 ];
 
 export default async function AboutPage() {

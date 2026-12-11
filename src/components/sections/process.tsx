@@ -4,13 +4,13 @@ import { cn } from "@/lib/cn";
 
 /** One colour per step, so the four read as a path rather than a table. */
 const tones = [
-  { bg: "bg-sky-soft", num: "text-navy", rot: "lg:-rotate-[1.5deg]", shift: "" },
-  { bg: "bg-sea-soft", num: "text-sea", rot: "lg:rotate-[1deg]", shift: "lg:translate-y-5" },
-  { bg: "bg-sun-soft", num: "text-sun-ink", rot: "lg:-rotate-[1deg]", shift: "" },
-  { bg: "bg-coral-soft", num: "text-coral", rot: "lg:rotate-[1.5deg]", shift: "lg:translate-y-5" },
+  { bg: "bg-sky-soft", num: "text-navy", rot: "", shift: "" },
+  { bg: "bg-sea-soft", num: "text-sea", rot: "", shift: "lg:translate-y-5" },
+  { bg: "bg-sun-soft", num: "text-sun-ink", rot: "", shift: "" },
+  { bg: "bg-coral-soft", num: "text-coral", rot: "", shift: "lg:translate-y-5" },
 ];
 
-export function Process({ steps, tone = "paper" }: { steps: { title: string; description: string }[]; tone?: "paper" | "canvas" }) {
+export function Process({ steps, tone = "paper" }: { steps: { title: string; description: string }[]; tone?: "paper" | "canvas" | "mist" }) {
   return (
     <Section tone={tone}>
       <Container>

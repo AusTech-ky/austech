@@ -158,7 +158,7 @@ export function ProductSpotlights({ products, header }: { products: Product[]; h
   const lit = products.filter((p) => p.spotlight);
   if (!lit.length) return null;
   return (
-    <section className="pt-20 sm:pt-28 lg:pt-32">
+    <section className="py-20 sm:py-28 lg:py-32">
       <Container>
         {header}
         <div className="mt-14 space-y-6 sm:mt-16">

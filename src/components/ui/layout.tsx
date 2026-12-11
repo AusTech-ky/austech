@@ -12,13 +12,13 @@ export function Section({
 }: {
   id?: string;
   className?: string;
-  tone?: "paper" | "canvas";
+  tone?: "paper" | "canvas" | "mist";
   children: React.ReactNode;
 }) {
   return (
     <section
       id={id}
-      className={cn("py-20 sm:py-28 lg:py-32", tone === "canvas" && "bg-canvas", className)}
+      className={cn("py-20 sm:py-28 lg:py-32", tone === "canvas" && "bg-canvas", tone === "mist" && "bg-mist", className)}
     >
       {children}
     </section>

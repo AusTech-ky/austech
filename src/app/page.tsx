@@ -1,7 +1,7 @@
 import { getCaseStudies, getFeaturedProjects, getProcess, getProducts, getServices } from "@/lib/content";
 import { Hero } from "@/components/sections/hero";
 import { Outcomes } from "@/components/sections/outcomes";
-import { Capabilities } from "@/components/sections/capabilities";
+import { ServiceShowcase } from "@/components/sections/service-showcase";
 import { WhyUs } from "@/components/sections/why-us";
 import { Process } from "@/components/sections/process";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -27,8 +27,21 @@ export default async function HomePage() {
     <>
       <Hero />
       <Outcomes />
-      <Capabilities services={services} />
+      <Section tone="mist" id="services">
+        <Container>
+          <SectionHeader
+            title={
+              <>
+                What we <span className="accent-serif">build</span>
+              </>
+            }
+            intro="Anything from a website that brings in enquiries to the system your whole team runs on. Pick one to see real work."
+          />
+          <ServiceShowcase services={services} />
+        </Container>
+      </Section>
       <WhyUs />
+      <Process steps={steps} tone="mist" />
 
       {/* Products */}
       <ProductSpotlights
@@ -51,7 +64,7 @@ export default async function HomePage() {
       />
 
       {/* Selected work */}
-      <Section tone="canvas" id="work">
+      <Section tone="mist" id="work">
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeader
@@ -70,7 +83,6 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      <Process steps={steps} />
       <div className="pt-20 sm:pt-28" />
       <CtaBand />
     </>
