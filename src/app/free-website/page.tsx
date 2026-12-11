@@ -233,12 +233,23 @@ export default async function FreeWebsitePage() {
             {included.map((item, i) => {
               const Icon = icons[item.icon];
               return (
-                <Reveal key={item.title} delay={i * 90} className="zoom group rounded-card bg-white p-4 shadow-soft ring-1 ring-line transition-shadow hover:shadow-lift sm:p-6">
-                  <span style={{ background: tones[i % tones.length] }} className="grid size-10 place-items-center rounded-xl text-white transition-transform duration-300 group-hover:-rotate-6 sm:size-12 sm:rounded-2xl">
-                    <Icon className="size-5" strokeWidth={1.8} />
-                  </span>
-                  <h3 className="mt-4 text-[1rem] font-semibold leading-snug text-ink sm:mt-6 sm:text-[1.15rem]">{item.title}</h3>
-                  <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted sm:mt-2 sm:text-[0.95rem]">{item.body}</p>
+                <Reveal key={item.title} delay={i * 90} className="zoom h-full">
+                  <div className="group relative isolate h-full rounded-card bg-white p-4 shadow-soft transition-[translate] duration-500 ease-[var(--ease-out-soft)] after:pointer-events-none after:absolute after:inset-0 after:-z-20 after:rounded-card after:opacity-0 after:shadow-lift after:transition-opacity after:duration-500 hover:-translate-y-1.5 hover:after:opacity-100 sm:p-6">
+                    {/* A soft wash of the card's colour fades in from the icon's corner */}
+                    <span
+                      aria-hidden
+                      style={{ background: `radial-gradient(120% 90% at 0% 0%, ${tones[i % tones.length]}24, transparent 70%)` }}
+                      className="absolute inset-0 -z-10 rounded-card opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    />
+                    <span
+                      style={{ background: tones[i % tones.length] }}
+                      className="grid size-10 place-items-center rounded-xl text-white transition-transform duration-500 ease-[cubic-bezier(0.34,1.5,0.64,1)] group-hover:scale-110 sm:size-12 sm:rounded-2xl"
+                    >
+                      <Icon className="size-5 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-0.5" strokeWidth={1.8} />
+                    </span>
+                    <h3 className="mt-4 text-[1rem] font-semibold leading-snug text-ink sm:mt-6 sm:text-[1.15rem]">{item.title}</h3>
+                    <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted sm:mt-2 sm:text-[0.95rem]">{item.body}</p>
+                  </div>
                 </Reveal>
               );
             })}
