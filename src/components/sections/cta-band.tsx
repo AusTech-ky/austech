@@ -15,7 +15,7 @@ export function CtaBand({
   body?: string;
 }) {
   return (
-    <section className="pb-14 sm:pb-20">
+    <section className="py-10 sm:py-14">
       <Container>
         <Reveal>
           <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-12 text-center sm:px-12 sm:py-16">
