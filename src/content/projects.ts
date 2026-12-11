@@ -9,6 +9,7 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     slug: "fuel-up",
+    card: { title: "Fuel accounts for stations", line: "Fuel Up" },
     name: productNames.fuelup,
     client: "Fuel retail", // PLACEHOLDER — client name if approved for publication
     tagline: "A fuel management platform that runs a station network's credit customers, from the pump to the monthly statement.",
@@ -170,6 +171,7 @@ export const projects: Project[] = [
   },
   {
     slug: "furniture-inventory",
+    card: { title: "Inventory for a furniture store" },
     name: "Furniture Store Inventory Management",
     client: "Home furnishings retailer",
     tagline:
@@ -280,6 +282,7 @@ export const projects: Project[] = [
   },
   {
     slug: "boat-charter-website",
+    card: { title: "Website for a boat charter" },
     name: "Boat Charter Website",
     client: "Private yacht charter", // anonymised at the client's request
     tagline:
@@ -382,6 +385,7 @@ export const projects: Project[] = [
   },
   {
     slug: "swift-bank-reconciliation",
+    card: { title: "Bookkeeping for Swift" },
     name: "Automated Bookkeeping",
     client: "Swift Auto Rentals",
     clientNamed: true,
@@ -470,6 +474,7 @@ export const projects: Project[] = [
   },
   {
     slug: "roster",
+    card: { title: "Payroll for commission teams", line: "Roster by Manage.ky" },
     name: productNames.people,
     client: "Austech product", // not shown; the screens use a made-up company and staff
     tagline:
@@ -636,6 +641,7 @@ export const projects: Project[] = [
   },
   {
     slug: "swift-vehicle-tracking",
+    card: { title: "Fleet tracking for Swift" },
     name: "Swift Fleet",
     client: "Swift", // Vehicle leasing & rental
     clientNamed: true,
@@ -698,6 +704,7 @@ export const projects: Project[] = [
   },
   {
     slug: "relay",
+    card: { title: "WhatsApp inbox for teams", line: "Relay" },
     name: productNames.relay,
     client: "Austech product",
     tagline: "A shared WhatsApp inbox so a whole team can serve customers from one business number.",

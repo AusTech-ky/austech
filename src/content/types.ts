@@ -70,6 +70,8 @@ export type Project = {
   clientNamed?: boolean;
   /** Short line shown on cards. */
   tagline: string;
+  /** Title on the work cards, "what for whom", plus an optional second line only when it adds something. */
+  card?: { title: string; line?: string };
   summary: string;
   sector: string;
   services: ServiceKey[];

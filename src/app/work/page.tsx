@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { getProjects } from "@/lib/content";
 import { PageHeader } from "@/components/sections/page-header";
 import { CtaBand } from "@/components/sections/cta-band";
-import { ProjectCard } from "@/components/work/project-card";
+import { WorkCards } from "@/components/work/work-cards";
 import { Container } from "@/components/ui/layout";
-import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -15,7 +14,6 @@ export const metadata: Metadata = {
 
 export default async function WorkPage() {
   const projects = await getProjects();
-  const [first, ...rest] = projects;
 
   return (
     <>
@@ -28,20 +26,9 @@ export default async function WorkPage() {
         lead="A selection of platforms we've designed and built. Each one started with a business problem, not a feature list."
       />
 
-      <section className="pb-24 sm:pb-32">
+      <section className="pb-14 sm:pb-20">
         <Container>
-          {first && (
-            <Reveal>
-              <ProjectCard project={first} large />
-            </Reveal>
-          )}
-          <div className="mt-20 grid gap-x-6 gap-y-20 md:grid-cols-2">
-            {rest.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 80}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
-          </div>
+          <WorkCards projects={projects} stack />
         </Container>
       </section>
 
