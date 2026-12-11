@@ -26,7 +26,7 @@ const outcomes = [
 
 export function Outcomes() {
   return (
-    <Section className="mx-2 rounded-[2rem] bg-[linear-gradient(160deg,#eef3fc,#f8f7f3)] sm:mx-4 sm:rounded-[2.75rem]">
+    <Section tone="canvas">
       <Container>
         <Reveal className="max-w-2xl">
           <h2 className="text-h2 font-semibold text-ink">
