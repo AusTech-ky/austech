@@ -20,7 +20,6 @@ export default async function HomePage() {
   // Products with a panel up top aren't shown again in the work list.
   const lit = new Set(products.filter((p) => p.spotlight).map((p) => p.slug));
   const live = caseStudies.filter((p) => !p.productSlug || !lit.has(p.productSlug));
-  const upcoming = featured.filter((p) => p.status === "coming-soon");
 
   return (
     <>
@@ -66,7 +65,7 @@ export default async function HomePage() {
               All work
             </Button>
           </div>
-          <WorkCards projects={live} upcoming={upcoming} />
+          <WorkCards projects={live} />
         </Container>
       </Section>
 

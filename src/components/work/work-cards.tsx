@@ -20,7 +20,7 @@ const cardColours: Record<Accent, string> = {
  * Live work: a crisp crop of the real screen on the project's colour, then the
  * result in one line and the link. Side by side on desktop, a swipeable row on phones.
  */
-export function WorkCards({ projects, upcoming }: { projects: Project[]; upcoming: Project[] }) {
+export function WorkCards({ projects }: { projects: Project[] }) {
   return (
     <>
       <ul className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5 [&::-webkit-scrollbar]:hidden">
@@ -50,14 +50,6 @@ export function WorkCards({ projects, upcoming }: { projects: Project[]; upcomin
         ))}
       </ul>
 
-      {upcoming.length > 0 && (
-        <Reveal className="mt-4 sm:mt-5">
-          <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-sky-soft px-4 py-2 text-label text-ink-2">
-            <span className="font-semibold text-navy">Coming next</span>
-            {upcoming.map((p) => p.name).join(" and ")}
-          </p>
-        </Reveal>
-      )}
     </>
   );
 }
