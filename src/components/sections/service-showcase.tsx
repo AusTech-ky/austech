@@ -13,7 +13,7 @@ const icons = { globe: Globe, layout: LayoutDashboard, code: Braces, workflow: W
  * A real screen from our own work for each service, drawn by the same
  * crisp frames the case studies use (no re-encoded, upscaled screenshots).
  */
-const shots: Record<ServiceKey, { from: string; tint: string; dot: string; main: MockupView; phone?: MockupView }> = {
+export const shots: Record<ServiceKey, { from: string; tint: string; dot: string; main: MockupView; phone?: MockupView }> = {
   "business-apps": {
     from: "Fuel Up",
     tint: "bg-[#fbf1dc]",
@@ -132,7 +132,7 @@ export function ServiceShowcase({ services }: { services: Service[] }) {
   );
 }
 
-function Picture({ serviceKey }: { serviceKey: ServiceKey }) {
+export function Picture({ serviceKey }: { serviceKey: ServiceKey }) {
   const shot = shots[serviceKey];
   return (
     <div className={cn("showcase-in relative overflow-hidden rounded-[1.75rem] p-6 pb-10 sm:p-8 sm:pb-12", shot.tint)}>
