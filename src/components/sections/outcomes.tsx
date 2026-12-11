@@ -33,7 +33,7 @@ export function Outcomes() {
             Fix what <span className="accent-serif">slows you down</span>
           </h2>
           <p className="mt-5 text-lead text-muted">
-            Flip a card to see what changes once it&apos;s fixed.
+            We start with what you want to be different, and work backwards from there.
           </p>
         </Reveal>
         <ul className="mt-10 grid gap-5 lg:grid-cols-3 lg:gap-6">
