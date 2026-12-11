@@ -51,7 +51,7 @@ export default async function HomePage() {
       />
 
       {/* Selected work */}
-      <Section id="work">
+      <Section id="work" className="pt-12 pb-10 sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-14">
         <Container>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeader

@@ -28,35 +28,35 @@ type Need = {
 /** What we build, in a customer's words, each shown on a real phone screen with what just happened. */
 const needs: Need[] = [
   {
-    key: "websites", want: "more customers finding me", title: "Websites", line: "Fast, mobile-friendly websites that show what you do, answer customers' questions and take bookings or enquiries day and night. We design, host and look after them for you.", eg: "a charter company",
+    key: "websites", want: "more customers finding me", title: "Websites", line: "Look the part online and take bookings while you sleep.", eg: "a charter company",
     desktop: { screenshot: "/work/19-north/desktop.jpg", alt: "", address: "Boat charter · Home", frame: "browser" },
     phone: { screenshot: "/work/19-north/home-mobile.jpg", alt: "", frame: "phone" }, pings: ["New booking request", "Sat 13 · 4 guests"],
     icon: Globe, soft: "bg-[linear-gradient(150deg,#f5fcfb,#c9e9e3)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#7fe3d6]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(20_184_166/0.35),transparent_70%)]",
   },
   {
-    key: "business-apps", want: "less admin for my team", title: "Team apps", line: "Web apps your staff use every day to take orders, run customer accounts and keep track of work. They work on any phone, tablet or computer, and each person sees only what they need.", eg: "Fuel Up",
+    key: "business-apps", want: "less admin for my team", title: "Team apps", line: "Orders, accounts and staff in one place, on any phone.", eg: "Fuel Up",
     desktop: { product: "fuelup", view: "dashboard", frame: "browser" },
     phone: { product: "fuelup", view: "mobile", frame: "phone" }, pings: ["Statement sent", "Island Logistics"],
     icon: LayoutDashboard, soft: "bg-[linear-gradient(150deg,#fffaf0,#f8e3b5)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#ffd27a]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(235_197_70/0.3),transparent_70%)]",
   },
   {
-    key: "automation", want: "the boring jobs done for me", title: "Automations", line: "Software that does the repetitive jobs for you, like sending statements and reminders, sorting bank transactions and building reports. It runs on a schedule and flags anything that needs a person.", eg: "Swift",
+    key: "automation", want: "the boring jobs done for me", title: "Automations", line: "The repetitive jobs, done for you every day.", eg: "Swift",
     desktop: { product: "swiftbooks", view: "review", frame: "browser" },
     phone: "automation", pings: ["Bank statement sorted", "48 transactions"],
     icon: Workflow, soft: "bg-[linear-gradient(150deg,#f6f9ff,#d3e0fa)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#9cc5fb]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(96_165_250/0.35),transparent_70%)]",
   },
   {
-    key: "integrations", want: "my systems talking to each other", title: "Integrations", line: "We connect the tools you already use, such as payroll, accounting, payments and banking, so information moves between them by itself instead of being typed in twice.", eg: "Roster",
+    key: "integrations", want: "my systems talking to each other", title: "Integrations", line: "Pay, books and banking in sync. No copying and pasting.", eg: "Roster",
     desktop: { screenshot: "/work/roster/pay-run-desktop.jpg", alt: "", address: "Roster · Pay run", frame: "browser" },
     phone: { screenshot: "/work/roster/portal-mobile.jpg", alt: "", frame: "phone" }, pings: ["Payslips sent to staff", "October pay run"],
     icon: Plug, soft: "bg-[linear-gradient(150deg,#fff8f5,#f7d5c8)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#ffab8f]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(242_97_63/0.3),transparent_70%)]",
   },
   {
-    key: "bespoke-software", want: "something that fits how we work", title: "Custom software", line: "When off-the-shelf software doesn't fit how you work, we build a system around your process, from stock and purchasing to scheduling and customer portals.", eg: "a furniture store",
+    key: "bespoke-software", want: "something that fits how we work", title: "Custom software", line: "When off-the-shelf stops fitting, we build what does.", eg: "a furniture store",
     desktop: { screenshot: "/work/furniture-inventory/desktop-po.jpg", alt: "", address: "Inventory · Purchase orders", frame: "browser" },
     phone: { screenshot: "/work/furniture-inventory/phone-product.jpg", alt: "", frame: "phone" }, pings: ["Stock moved", "Warehouse → showroom"],
     icon: Braces, soft: "bg-[linear-gradient(150deg,#fbf8f3,#e8dcc6)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#e6d2ad]",
@@ -150,7 +150,7 @@ export function WhatWeBuild() {
   return (
     <section id="services" className="py-14 sm:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <Head intro="Pick one to see it running for a real business." />
+        <Head intro="Websites, apps and software made around how your business works, so your team spends less time on admin and your customers get a smoother experience." />
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
           <ul className="lg:col-span-5">
             {needs.map((n, j) => {
