@@ -1,6 +1,4 @@
-import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { site } from "@/content/site";
-import { Mockup } from "@/components/mockups";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/layout";
 import { HeroNetwork } from "./hero-network";
@@ -25,7 +23,7 @@ export function Hero() {
   return (
     <section className="relative overflow-x-clip">
       {/* Dark brand band with the animated network behind the headline */}
-      <div className="relative isolate overflow-hidden bg-[#0b1220] pb-28 pt-24 sm:pb-36 sm:pt-28 lg:pt-32">
+      <div className="relative isolate overflow-hidden bg-[#0b1220] pb-20 pt-24 sm:pb-24 sm:pt-28 lg:pb-28 lg:pt-32">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_70%_at_75%_40%,rgb(30_58_138/0.55),transparent_70%)]"
@@ -34,7 +32,7 @@ export function Hero() {
           aria-hidden
           className="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(96_165_250/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(96_165_250/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_75%)]"
         />
-        <HeroNetwork className="enter pointer-events-none absolute -right-[55%] top-16 -z-10 h-[55%] w-auto opacity-25 sm:-right-[12%] sm:top-8 sm:h-[80%] sm:opacity-60 lg:right-[2%] lg:top-6 lg:h-[84%] lg:opacity-100" />
+        <HeroNetwork className="enter pointer-events-none absolute -right-[55%] top-16 -z-10 h-[55%] w-auto opacity-25 sm:-right-[12%] sm:top-8 sm:h-[90%] sm:opacity-60 lg:right-[2%] lg:top-6 lg:h-[95%] lg:opacity-100" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgb(96_165_250/0.6),transparent)]" />
 
         <Container>
@@ -85,44 +83,6 @@ export function Hero() {
         </Container>
       </div>
 
-      {/* Product composition, overlapping the band */}
-      <Container className="relative -mt-16 max-w-[1080px] sm:-mt-24">
-        <div className="enter relative" style={d(360)}>
-          <div className="relative pr-[9%] sm:pr-[12%]">
-            <Mockup view={{ product: "relay", view: "inbox", frame: "browser" }} className="rounded-b-none!" />
-          </div>
-
-          {/* Phone */}
-          <div className="absolute -bottom-6 right-0 w-[27%] animate-float sm:w-[23%] lg:w-[21%]">
-            <Mockup view={{ product: "fuelup", view: "mobile", frame: "phone" }} />
-          </div>
-
-          {/* Floating notifications */}
-          <div className="enter absolute -left-2 top-[22%] hidden w-[270px] md:block lg:-left-10" style={d(900)}>
-            <div className="flex items-center gap-3 rounded-2xl bg-white/95 p-3 shadow-lift ring-1 ring-ink/5 backdrop-blur">
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#fcebea]">
-                <AlertTriangle className="size-4 text-negative" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[0.8rem] font-medium text-ink">KY-1184 left rental zone</p>
-                <p className="text-[0.72rem] text-muted">Swift Fleet · just now</p>
-              </div>
-            </div>
-          </div>
-          <div className="enter absolute -left-2 top-[48%] hidden w-[280px] lg:-left-16 lg:block" style={d(1100)}>
-            <div className="flex items-center gap-3 rounded-2xl bg-white/95 p-3 shadow-lift ring-1 ring-ink/5 backdrop-blur">
-              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-relay-soft">
-                <CheckCircle2 className="size-4 text-relay" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[0.8rem] font-medium text-ink">Statements sent to 231 accounts</p>
-                <p className="text-[0.72rem] text-muted">Fuel Up · automated</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Container>
-      <div className="relative h-px bg-line" />
     </section>
   );
 }
