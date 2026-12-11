@@ -2,6 +2,7 @@ import { getFeaturedProjects, getProcess, getProducts, getServices } from "@/lib
 import { Hero } from "@/components/sections/hero";
 import { Outcomes } from "@/components/sections/outcomes";
 import { Capabilities } from "@/components/sections/capabilities";
+import { WhyUs } from "@/components/sections/why-us";
 import { Process } from "@/components/sections/process";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ProjectFeature } from "@/components/work/project-feature";
@@ -23,6 +24,9 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <Outcomes />
+      <Capabilities services={services} />
+      <WhyUs />
 
       {/* Products */}
       <ProductSpotlights
@@ -43,9 +47,6 @@ export default async function HomePage() {
           </div>
         }
       />
-
-      <Outcomes />
-      <Capabilities services={services} />
 
       {/* Selected work */}
       <Section tone="canvas" id="work">

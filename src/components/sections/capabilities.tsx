@@ -178,8 +178,10 @@ function PicSales() {
 }
 
 /** Each service's picture: whose work it is, their colours, and the piece itself. */
-const pics: Record<ServiceKey, { from: string; dot: string; bg: string; shadow: string; Pic: () => React.ReactElement }> = {
+const pics: Record<ServiceKey, { card: string; dark: boolean; from: string; dot: string; bg: string; shadow: string; Pic: () => React.ReactElement }> = {
   "business-apps": {
+    card: "bg-[#ffc24b]",
+    dark: false,
     from: "Fuel Up",
     dot: "bg-[#ebc546]",
     bg: "bg-[linear-gradient(160deg,#fffaf0,#f7ebc6)]",
@@ -187,6 +189,8 @@ const pics: Record<ServiceKey, { from: string; dot: string; bg: string; shadow: 
     Pic: PicFuelUp,
   },
   "bespoke-software": {
+    card: "bg-navy",
+    dark: true,
     from: "Furniture store",
     dot: "bg-[#b9a27c]",
     bg: "bg-[linear-gradient(160deg,#fbfaf7,#ece4d6)]",
@@ -194,6 +198,8 @@ const pics: Record<ServiceKey, { from: string; dot: string; bg: string; shadow: 
     Pic: PicStock,
   },
   websites: {
+    card: "bg-sea",
+    dark: true,
     from: "Charter website",
     dot: "bg-[#0f766e]",
     bg: "bg-[linear-gradient(160deg,#f1f9f8,#d3ebe7)]",
@@ -201,6 +207,8 @@ const pics: Record<ServiceKey, { from: string; dot: string; bg: string; shadow: 
     Pic: PicCharter,
   },
   automation: {
+    card: "bg-[#2563eb]",
+    dark: true,
     from: "Swift",
     dot: "bg-[#2563eb]",
     bg: "bg-[linear-gradient(160deg,#f5f8ff,#dde8fd)]",
@@ -208,6 +216,8 @@ const pics: Record<ServiceKey, { from: string; dot: string; bg: string; shadow: 
     Pic: PicBank,
   },
   integrations: {
+    card: "bg-coral",
+    dark: true,
     from: "Roster",
     dot: "bg-[#e2580b]",
     bg: "bg-[linear-gradient(160deg,#fff7f1,#fce6d9)]",
@@ -232,7 +242,7 @@ export function Capabilities({ services }: { services: Service[] }) {
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {services.map((s, i) => {
             const Icon = serviceIcons[s.icon];
-            const { from, dot, bg, shadow, Pic } = pics[s.key];
+            const { card: cardBg, dark, from, dot, bg, shadow, Pic } = pics[s.key];
             return (
               <Reveal
                 key={s.key}
@@ -240,32 +250,50 @@ export function Capabilities({ services }: { services: Service[] }) {
                 className={cn(i < 2 ? "lg:col-span-3" : "lg:col-span-2", i === 4 && "sm:col-span-2 lg:col-span-2")}
               >
                 {/* The whole card links via the heading's stretched link, so the logos can be links of their own. */}
-                <div className="group relative flex h-full flex-col rounded-[22px] bg-white p-2 pb-6 shadow-soft transition-shadow duration-500 ease-[var(--ease-out-soft)] hover:shadow-lift">
+                <div
+                  className={cn(
+                    "group relative flex h-full flex-col overflow-hidden rounded-[26px] p-2.5 pb-6 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5",
+                    cardBg,
+                    dark ? "text-white" : "text-ink",
+                  )}
+                >
                   <div
                     aria-hidden
-                    className={cn("pop relative grid h-[290px] place-items-center overflow-hidden rounded-[16px] px-5 pb-5 pt-11", bg)}
+                    className={cn(
+                      "pop relative grid h-[270px] place-items-center overflow-hidden rounded-[20px] px-5 pb-5 pt-11 transition-transform duration-700 ease-[cubic-bezier(0.34,1.4,0.5,1)] group-hover:-rotate-1 group-hover:scale-[1.02]",
+                      bg,
+                    )}
                     style={{ "--pic-shadow": shadow } as React.CSSProperties}
                   >
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[0.72rem] font-medium text-ink-2 ring-1 ring-black/5">
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-[0.72rem] font-medium text-ink-2">
                       <span className={cn("size-1.5 rounded-full", dot)} />
                       {from}
                     </span>
                     <Pic />
                   </div>
 
-                  <div className="px-4 pt-5 sm:px-5">
-                    <div className="flex items-center gap-2.5">
-                      <Icon className="size-[18px] shrink-0 text-navy" strokeWidth={1.8} />
-                      <h3 className="text-[1.3rem] font-semibold tracking-[-0.02em] text-ink">
-                        <Link href={`/services#${s.key}`} className="after:absolute after:inset-0 after:rounded-[22px]">
+                  <div className="px-4 pt-6 sm:px-5">
+                    <div className="flex items-start gap-3">
+                      <h3 className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em]">
+                        <Link href={`/services#${s.key}`} className="after:absolute after:inset-0 after:rounded-[26px]">
                           {s.title}
                         </Link>
                       </h3>
-                      <ArrowRight className="ml-auto size-4 shrink-0 text-faint transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-ink" />
+                      <span
+                        className={cn(
+                          "ml-auto grid size-10 shrink-0 place-items-center rounded-full transition-all duration-500 group-hover:-rotate-45",
+                          dark ? "bg-white/15 group-hover:bg-white group-hover:text-ink" : "bg-ink/10 group-hover:bg-ink group-hover:text-white",
+                        )}
+                      >
+                        <ArrowRight className="size-4" />
+                      </span>
                     </div>
-                    <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{s.short}</p>
+                    <p className={cn("mt-2 flex items-start gap-2 text-[0.98rem] leading-relaxed", dark ? "text-white/80" : "text-ink/75")}>
+                      <Icon className="mt-1 size-4 shrink-0 opacity-70" strokeWidth={1.8} />
+                      {s.short}
+                    </p>
                   </div>
-                  <ClientLogos service={s.key} className="mt-auto px-4 pt-6 sm:px-5" />
+                  <ClientLogos service={s.key} onDark={dark} className="mt-auto px-4 pt-6 sm:px-5" />
                 </div>
               </Reveal>
             );

@@ -23,12 +23,12 @@ const clients: Partial<Record<ServiceKey, { name: string; logo: string; width: n
 };
 
 /** Light grey client logos under a small "Clients" label. */
-export function ClientLogos({ service = "websites", className }: { service?: ServiceKey; className?: string }) {
+export function ClientLogos({ service = "websites", className, onDark }: { service?: ServiceKey; className?: string; onDark?: boolean }) {
   const list = clients[service];
   if (!list?.length) return null;
   return (
     <div className={cn("relative z-10", className)}>
-      <p className="text-[0.75rem] font-medium text-faint">Clients</p>
+      <p className={cn("text-[0.75rem] font-medium", onDark ? "text-white/60" : "text-faint")}>Clients</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-7 gap-y-3">
         {list.map((c) => (
           <Link key={c.href} href={c.href} aria-label={`${c.name} case study`} className="block">
@@ -37,7 +37,7 @@ export function ClientLogos({ service = "websites", className }: { service?: Ser
               alt={c.name}
               width={c.width}
               height={c.height}
-              className={cn("w-auto brightness-0 transition-opacity duration-300", c.opacity ?? "opacity-30 hover:opacity-60", c.className)}
+              className={cn("w-auto brightness-0 transition-opacity duration-300", onDark ? "invert opacity-70 hover:opacity-100" : (c.opacity ?? "opacity-30 hover:opacity-60"), c.className)}
             />
           </Link>
         ))}
