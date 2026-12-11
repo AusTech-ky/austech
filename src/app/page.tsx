@@ -23,8 +23,8 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <WhyUs />
       <Outcomes />
+      <WhyUs />
       <WhatWeBuild />
       <Process steps={steps} tone="canvas" />
 

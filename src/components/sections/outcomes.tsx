@@ -26,7 +26,7 @@ const outcomes = [
 
 export function Outcomes() {
   return (
-    <Section tone="canvas">
+    <Section>
       <Container>
         <Reveal className="max-w-2xl">
           <h2 className="text-h2 font-semibold text-ink">
