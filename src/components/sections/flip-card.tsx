@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCw } from "lucide-react";
+import { CalendarClock, Files, PhoneCall, RotateCw } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const tones = {
-  sun: { back: "bg-sun-soft", dot: "bg-sun", ink: "text-sun-ink" },
-  sea: { back: "bg-sea-soft", dot: "bg-sea", ink: "text-sea" },
-  coral: { back: "bg-coral-soft", dot: "bg-coral", ink: "text-coral" },
+  sun: { back: "bg-sun-soft", dot: "bg-sun", ink: "text-sun-ink", icon: Files },
+  sea: { back: "bg-sea-soft", dot: "bg-sea", ink: "text-sea", icon: PhoneCall },
+  coral: { back: "bg-coral-soft", dot: "bg-coral", ink: "text-coral", icon: CalendarClock },
 };
 
 /**
@@ -27,25 +27,29 @@ export function FlipCard({
 }) {
   const [flipped, setFlipped] = useState(false);
   const t = tones[tone];
+  const Icon = t.icon;
   return (
     <button
       type="button"
       aria-pressed={flipped}
-      aria-label={`${before} After: ${title}. ${example}`}
+      aria-label={`Before: ${before} After: ${title}. ${example}`}
       onClick={() => setFlipped((f) => !f)}
       className="flip group block h-[17rem] w-full cursor-pointer text-left [perspective:1200px] focus-visible:outline-offset-4"
       data-flipped={flipped}
     >
       <span className="flip-inner relative block size-full">
-        {/* Before */}
-        <span className="flip-face absolute inset-0 flex flex-col rounded-[1.5rem] bg-canvas p-7 sm:p-8">
-          <span className="text-[0.9rem] font-medium text-muted">Before</span>
-          <span className="mt-4 font-[family-name:var(--font-display)] text-[1.45rem] font-semibold leading-snug tracking-[-0.02em] text-ink-2/70 line-through decoration-coral/60 decoration-2">
-            {before}
+        {/* Before: the headache, in the customer's own words, on navy */}
+        <span className="flip-face absolute inset-0 flex flex-col overflow-hidden rounded-[1.5rem] bg-navy-deep p-7 text-white sm:p-8">
+          <span aria-hidden className={cn("absolute -right-10 -top-10 size-36 rounded-full opacity-90", t.dot)} />
+          <span aria-hidden className="relative grid size-12 place-items-center rounded-2xl bg-white/10">
+            <Icon className="size-[22px] text-white" strokeWidth={1.8} />
           </span>
-          <span className="mt-auto inline-flex items-center gap-2 text-[0.85rem] font-medium text-ink-2">
-            <RotateCw className="size-3.5 transition-transform duration-500 group-hover:rotate-180" />
-            See the fix
+          <span className="relative mt-6 font-[family-name:var(--font-display)] text-[1.4rem] font-semibold leading-snug tracking-[-0.02em]">
+            &ldquo;{before}&rdquo;
+          </span>
+          <span className="relative mt-auto inline-flex items-center gap-2 self-start rounded-full bg-white px-3.5 py-1.5 text-[0.85rem] font-semibold text-navy transition-transform duration-300 group-hover:scale-105">
+            <RotateCw className="flip-nudge size-3.5" />
+            Flip to fix it
           </span>
         </span>
 

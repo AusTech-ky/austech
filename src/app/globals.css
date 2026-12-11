@@ -347,6 +347,13 @@
   .flip:hover .flip-inner { transform: rotateY(180deg); }
   .flip[data-flipped="true"]:hover .flip-inner { transform: rotateY(180deg); }
 }
+/* The flip icon gives a small turn every few seconds, to hint that the card flips. */
+.flip-nudge { animation: flip-nudge 3.5s var(--ease-out-soft) infinite; }
+@keyframes flip-nudge {
+  0%, 70% { transform: rotate(0deg); }
+  90%, 100% { transform: rotate(360deg); }
+}
 @media (prefers-reduced-motion: reduce) {
   .flip-inner { transition: none; }
+  .flip-nudge { animation: none; }
 }
