@@ -30,10 +30,10 @@ export function Outcomes() {
       <Container>
         <Reveal className="max-w-2xl">
           <h2 className="text-h2 font-semibold text-ink">
-            What changes when it&apos;s <span className="accent-serif">done right</span>
+            Sound <span className="accent-serif">familiar?</span>
           </h2>
           <p className="mt-5 text-lead text-muted">
-            We start with what you want to be different, and work backwards from there.
+            Flip a card to see what changes once it&apos;s fixed.
           </p>
         </Reveal>
         <ul className="mt-10 grid gap-5 lg:grid-cols-3 lg:gap-6">
