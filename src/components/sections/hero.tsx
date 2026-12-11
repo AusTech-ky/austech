@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { MapPin } from "lucide-react";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/layout";
@@ -19,11 +21,17 @@ const phrases = [
   "for your needs.",
 ] as const;
 
+const logos = [
+  { name: "Fuel Up", src: "/clients/fuel-up-grey.png", w: 1187, h: 331, cls: "h-6" },
+  { name: "Swift Auto Rentals", src: "/clients/swift-auto-rentals.svg", w: 4870, h: 1980, cls: "h-8" },
+  { name: "manage.ky", src: "/clients/manage-ky.svg", w: 773, h: 130, cls: "h-[1.1rem]" },
+];
+
 export function Hero() {
   return (
     <section className="relative overflow-x-clip">
       {/* Dark brand band with the animated network behind the headline */}
-      <div className="relative isolate overflow-hidden bg-[#0b1220] pb-20 pt-24 sm:pb-24 sm:pt-28 lg:pb-28 lg:pt-32">
+      <div className="relative isolate overflow-hidden bg-[#0b1220] pb-24 pt-24 sm:pb-28 sm:pt-28 lg:pb-32 lg:pt-32">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_70%_at_75%_40%,rgb(30_58_138/0.55),transparent_70%)]"
@@ -33,7 +41,6 @@ export function Hero() {
           className="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(96_165_250/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(96_165_250/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_75%)]"
         />
         <HeroNetwork className="enter pointer-events-none absolute -right-[55%] top-16 -z-10 h-[55%] w-auto opacity-25 sm:-right-[12%] sm:top-8 sm:h-[90%] sm:opacity-60 lg:right-[2%] lg:top-6 lg:h-[95%] lg:opacity-100" />
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgb(96_165_250/0.6),transparent)]" />
 
         <Container>
           <div className="max-w-[46rem]">
@@ -83,6 +90,22 @@ export function Hero() {
         </Container>
       </div>
 
+      {/* Sits across the bottom edge of the dark band, so the hero runs into the page instead of stopping dead. */}
+      <Container className="relative z-10 -mt-12 sm:-mt-14">
+        <div className="enter flex flex-col gap-5 rounded-[1.5rem] bg-white px-6 py-5 shadow-[0_24px_60px_-28px_rgb(11_18_32/0.45)] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6" style={d(320)}>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-7">
+            <span className="text-[0.85rem] text-muted">Running at local businesses like</span>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+              {logos.map((l) => (
+                <Image key={l.name} src={l.src} alt={l.name} width={l.w} height={l.h} className={`w-auto opacity-45 brightness-0 ${l.cls}`} />
+              ))}
+            </div>
+          </div>
+          <span className="hidden items-center gap-2 rounded-full bg-sky-soft px-3.5 py-1.5 text-[0.85rem] font-medium text-navy sm:inline-flex">
+            <MapPin className="size-4" /> Based in Grand Cayman
+          </span>
+        </div>
+      </Container>
     </section>
   );
 }

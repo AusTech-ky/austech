@@ -25,6 +25,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <WhyUs />
       <Outcomes />
       <WhatWeBuild />
       <Process steps={steps} />
@@ -69,7 +70,6 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      <WhyUs />
       <CtaBand />
     </>
   );
