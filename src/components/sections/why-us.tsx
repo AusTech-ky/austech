@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
 
 /** Why a local business would hire us: a short line each, and a big icon to carry it. */
-const reasons = [
+export const reasons = [
   { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", tone: "bg-sky-soft", ink: "text-navy" },
   { icon: Handshake, title: "No middlemen", line: "You talk to the people building it.", tone: "bg-sea-soft", ink: "text-sea" },
   { icon: Zap, title: "Working in weeks", line: "Not a big reveal after six months.", tone: "bg-sun-soft", ink: "text-sun-ink" },
