@@ -1,0 +1,221 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRight, Braces, Globe, LayoutDashboard, Plug, Workflow } from "lucide-react";
+import type { ServiceKey } from "@/content/types";
+import { Mockup } from "@/components/mockups";
+import { shots } from "@/components/sections/service-showcase";
+import { cn } from "@/lib/cn";
+
+/** The same five services, said the way a customer would ask for them. */
+const needs: {
+  key: ServiceKey;
+  want: string;
+  build: string;
+  line: string;
+  result: string;
+  icon: typeof Globe;
+  soft: string;
+  chip: string;
+  ink: string;
+}[] = [
+  { key: "websites", want: "more customers finding me", build: "A website that brings in enquiries", line: "Fast, good-looking and easy to update, with a clear way to book or get in touch.", result: "A charter company now takes bookings straight from its site.", icon: Globe, soft: "bg-[linear-gradient(150deg,#f5fcfb,#c9e9e3)]", chip: "bg-sea-soft text-sea", ink: "text-sea" },
+  { key: "business-apps", want: "less admin for my team", build: "An app your whole team runs on", line: "Accounts, orders, staff and stock in one place, on any screen.", result: "Fuel Up's cashiers, drivers and office all work from one app.", icon: LayoutDashboard, soft: "bg-[linear-gradient(150deg,#fffaf0,#f8e3b5)]", chip: "bg-sun-soft text-sun-ink", ink: "text-sun-ink" },
+  { key: "automation", want: "the boring jobs done for me", build: "Automations that do the repetitive work", line: "Reminders, reports, statements and data entry that happen on their own.", result: "Swift's bank statements now sort themselves into the right accounts.", icon: Workflow, soft: "bg-[linear-gradient(150deg,#f6f9ff,#d3e0fa)]", chip: "bg-sky-soft text-navy", ink: "text-navy" },
+  { key: "integrations", want: "my systems talking to each other", build: "Connections between the tools you already use", line: "Payroll, accounting, payments and messaging, without copying and pasting.", result: "Roster sends pay runs straight to the bank and the books.", icon: Plug, soft: "bg-[linear-gradient(150deg,#fff8f5,#f7d5c8)]", chip: "bg-coral-soft text-coral", ink: "text-coral" },
+  { key: "bespoke-software", want: "something that fits how we work", build: "Software made for your business only", line: "When off-the-shelf tools stop fitting, we build the one that does.", result: "A furniture store tracks every piece across showroom and warehouse.", icon: Braces, soft: "bg-[linear-gradient(150deg,#fbf8f3,#e8dcc6)]", chip: "bg-[#f1ece4] text-[#7a6440]", ink: "text-[#7a6440]" },
+];
+
+function Screens({ k, className }: { k: ServiceKey; className?: string }) {
+  const shot = shots[k];
+  return (
+    <div className={cn("relative", shot.phone && "pr-[16%]", className)}>
+      <Mockup view={shot.main} />
+      {shot.phone && (
+        <div className="absolute -bottom-5 right-0 w-[26%]">
+          <Mockup view={shot.phone} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Head({ dark, intro }: { dark?: boolean; intro: string }) {
+  return (
+    <div className="max-w-2xl">
+      <h2 className={cn("text-h2 font-semibold", dark ? "text-white" : "text-ink")}>
+        What we <span className="accent-serif">build</span>
+      </h2>
+      <p className={cn("mt-3 text-lead", dark ? "text-white/65" : "text-muted")}>{intro}</p>
+    </div>
+  );
+}
+
+/** E: "I want…" Visitors pick what they want; we show what we'd build and where we've done it. */
+export function IdeaIWant() {
+  const [i, setI] = useState(0);
+  const n = needs[i];
+  return (
+    <section className="relative isolate overflow-hidden py-14 sm:py-16 lg:py-20">
+      {/* The whole section takes on the colour of what you pick. */}
+      {needs.map((x, j) => (
+        <div key={x.key} aria-hidden className={cn("absolute inset-0 -z-10 transition-opacity duration-700", x.soft, j === i ? "opacity-100" : "opacity-0")} />
+      ))}
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-paper to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-paper to-transparent" />
+      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+      <Head intro="Tell us what you want more of, or less of. We'll show you what we'd build." />
+      <div className="mt-10">
+      <p className="text-[1.5rem] font-semibold tracking-[-0.02em] text-ink sm:text-[1.9rem]">
+        I want <span className={cn("transition-colors", n.ink)}>{n.want}</span>
+      </p>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {needs.map((x, j) => (
+          <button
+            key={x.key}
+            type="button"
+            onClick={() => setI(j)}
+            onMouseEnter={() => setI(j)}
+            className={cn("rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors", j === i ? x.chip + " font-semibold" : "bg-white text-ink-2 hover:bg-white/70")}
+          >
+            {x.want}
+          </button>
+        ))}
+      </div>
+      <div key={n.key} className="showcase-in mt-6 grid items-center gap-8 overflow-hidden rounded-[2rem] bg-white/55 p-7 shadow-[0_30px_80px_-40px_rgb(15_23_42/0.35)] backdrop-blur-sm sm:p-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <span className="text-[0.9rem] font-semibold text-ink-2">So we&apos;d build you</span>
+          <h3 className="mt-1.5 text-[1.55rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{n.build}</h3>
+          <p className="mt-3 text-[0.98rem] font-light text-ink-2">{n.line}</p>
+          <p className="mt-5 rounded-2xl bg-white/80 p-4 text-[0.92rem] text-ink">
+            <span className={cn("font-semibold", n.ink)}>Real example: </span>
+            {n.result}
+          </p>
+          <Link href={`/services#${n.key}`} className="mt-6 inline-flex items-center gap-1.5 text-[0.92rem] font-semibold text-ink">
+            How we do it <ArrowRight className="size-4" />
+          </Link>
+        </div>
+        <Screens k={n.key} className="pb-5 lg:col-span-7" />
+      </div>
+      </div>
+      </div>
+    </section>
+  );
+}
+
+/** F: big type list. Hovering a row brings its screen up beside it. */
+export function IdeaBigList() {
+  const [i, setI] = useState<number | null>(null);
+  const cur = needs[i ?? 0];
+  return (
+    <section className="py-14 sm:py-16 lg:py-20">
+      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+      <Head intro="In plain words. Hover one to see it running for a real business." />
+    <div className="mt-10 grid gap-10 lg:grid-cols-12">
+      <ul className="lg:col-span-7">
+        {needs.map((n, j) => {
+          const on = i === j;
+          return (
+            <li key={n.key}>
+              <Link
+                href={`/services#${n.key}`}
+                onMouseEnter={() => setI(j)}
+                onFocus={() => setI(j)}
+                className={cn("group flex items-baseline gap-5 rounded-2xl px-4 py-4 transition-colors sm:px-5", on && "bg-canvas")}
+              >
+                <span className="w-6 shrink-0 font-mono text-[0.8rem] text-muted">0{j + 1}</span>
+                <span className="flex-1">
+                  <span className={cn("block text-[1.6rem] font-semibold leading-tight tracking-[-0.03em] transition-colors sm:text-[1.8rem]", on ? n.ink : "text-ink")}>
+                    {n.build}
+                  </span>
+                  <span className={cn("grid transition-[grid-template-rows] duration-500", on ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                    <span className="overflow-hidden">
+                      <span className="block pt-2 text-[0.95rem] font-light text-ink-2">{n.result}</span>
+                    </span>
+                  </span>
+                </span>
+                <ArrowRight className={cn("size-5 shrink-0 self-center transition-all", on ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0")} />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="hidden lg:col-span-5 lg:block">
+        <div className="sticky top-28">
+          <div aria-hidden className={cn("absolute -inset-16 -z-10 rounded-full opacity-80 blur-3xl transition-colors duration-700", cur.soft)} />
+          {needs.map((n, j) => (
+            <div
+              key={n.key}
+              className={cn(
+                "rounded-[1.75rem] p-6 transition-all duration-500",
+                n.soft,
+                j === (i ?? 0) ? "relative opacity-100" : "pointer-events-none absolute inset-0 translate-y-3 opacity-0",
+              )}
+            >
+              <Screens k={n.key} className="pb-5" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+      </div>
+    </section>
+  );
+}
+
+/** G: how it fits together. One business, the layers we can build, start with any of them. */
+export function IdeaStack() {
+  const [i, setI] = useState(1);
+  const order = [needs[0], needs[1], needs[2], needs[3]];
+  const n = order[i];
+  const who = ["Your customers", "Your team", "Behind the scenes", "Your other tools"];
+  return (
+    <section className="relative isolate mx-2 overflow-hidden rounded-[2rem] bg-[#0b1220] py-14 sm:mx-4 sm:rounded-[2.75rem] sm:py-16 lg:py-20">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_85%_10%,rgb(30_58_138/0.9),transparent_70%),radial-gradient(ellipse_45%_55%_at_5%_95%,rgb(20_184_166/0.22),transparent_70%),radial-gradient(ellipse_35%_45%_at_60%_100%,rgb(242_97_63/0.14),transparent_70%)]" />
+      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+      <Head dark intro="Everything a business runs on, built to work together. Start with any one." />
+    <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
+      <div className="relative lg:col-span-5">
+        <ol className="relative space-y-3">
+          <span aria-hidden className="absolute bottom-8 left-[1.85rem] top-8 w-[2px] bg-[linear-gradient(#5eead4,#fbbf24,#60a5fa,#fb923c)] opacity-60" />
+          {order.map((x, j) => {
+            const Icon = x.icon;
+            const on = j === i;
+            return (
+              <li key={x.key}>
+                <button
+                  type="button"
+                  onClick={() => setI(j)}
+                  onMouseEnter={() => setI(j)}
+                  className={cn("relative flex w-full items-center gap-4 rounded-2xl p-3 pr-5 text-left transition-all duration-300", on ? "bg-white/[0.12]" : "hover:bg-white/[0.06]")}
+                >
+                  <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", x.chip)}>
+                    <Icon className="size-5" strokeWidth={1.8} />
+                  </span>
+                  <span>
+                    <span className="block text-[0.8rem] font-medium text-white/50">{who[j]}</span>
+                    <span className="block text-[1.05rem] font-semibold tracking-[-0.01em] text-white">{x.build}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-6 text-[0.95rem] font-light text-white/65">
+          Start with one, add the rest when you&apos;re ready. Need something none of these cover?{" "}
+          <Link href="/services#bespoke-software" className="font-semibold text-white">We build that too.</Link>
+        </p>
+      </div>
+      <div key={n.key} className={cn("showcase-in rounded-[2rem] p-6 sm:p-8 lg:col-span-7", n.soft)}>
+        <p className="max-w-md text-[0.95rem] text-ink">
+          <span className={cn("font-semibold", n.ink)}>Real example: </span>
+          {n.result}
+        </p>
+        <Screens k={n.key} className="mt-5 pb-5" />
+      </div>
+    </div>
+      </div>
+    </section>
+  );
+}
