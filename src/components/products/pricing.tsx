@@ -60,7 +60,7 @@ function TierCard({ tier, index }: { tier: PricingTier; index: number }) {
       delay={index * 70}
       className={cn(
         "relative flex flex-col rounded-card p-6 sm:p-7",
-        tier.highlighted ? "bg-white shadow-lift ring-1 ring-ink/10" : "bg-white/60 ring-1 ring-line",
+        tier.highlighted ? "bg-white shadow-lift" : "bg-canvas",
       )}
     >
       {tier.highlighted && (

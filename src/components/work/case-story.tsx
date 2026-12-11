@@ -189,7 +189,7 @@ export function CaseStory({ story, accent }: { story: Story; accent: Accent }) {
               key={s.title}
               data-i={i}
               aria-label={`Step ${i + 1} of ${steps.length}`}
-              className="flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-line sm:w-[64%]"
+              className="flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] bg-white shadow-soft sm:w-[64%]"
             >
               <div className={cn("relative aspect-[4/3] overflow-hidden bg-gradient-to-br", stageTints[accent])}>
                 <div

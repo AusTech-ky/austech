@@ -6,6 +6,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { TeamGrid } from "@/components/about/team-grid";
 import { Container, Section, SectionHeader } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "About",
@@ -40,6 +41,16 @@ const principles = [
   },
 ];
 
+/** Each principle gets a colour and a slight tilt; hover straightens it. */
+const tones = [
+  { bg: "bg-white", dot: "bg-navy", rot: "lg:-rotate-[1deg]" },
+  { bg: "bg-sea-soft", dot: "bg-sea", rot: "lg:rotate-[0.75deg]" },
+  { bg: "bg-sun-soft", dot: "bg-sun", rot: "lg:-rotate-[0.5deg]" },
+  { bg: "bg-coral-soft", dot: "bg-coral", rot: "lg:rotate-[1deg]" },
+  { bg: "bg-sky-soft", dot: "bg-sky-ink", rot: "lg:-rotate-[0.75deg]" },
+  { bg: "bg-white", dot: "bg-sun", rot: "lg:rotate-[0.5deg]" },
+];
+
 export default async function AboutPage() {
   const team = await getTeam();
 
@@ -48,7 +59,7 @@ export default async function AboutPage() {
       <PageHeader
         title={
           <>
-            Technology should make business <span className="accent-serif">simpler.</span>
+            Technology should make business simpler.
           </>
         }
       />
@@ -85,14 +96,19 @@ export default async function AboutPage() {
       <Section tone="canvas">
         <Container>
           <SectionHeader title="What we hold ourselves to" />
-          <div className="mt-14 grid gap-px overflow-hidden rounded-card bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-3">
-            {principles.map((p, i) => (
-              <Reveal key={p.title} delay={(i % 3) * 70} className="bg-paper p-7 sm:p-8">
-                <span className="font-mono text-[0.75rem] text-accent">0{i + 1}</span>
-                <h3 className="mt-8 text-[1.15rem] font-semibold tracking-[-0.02em] text-ink">{p.title}</h3>
-                <p className="mt-2.5 text-[0.93rem] leading-relaxed text-muted">{p.body}</p>
-              </Reveal>
-            ))}
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {principles.map((p, i) => {
+              const t = tones[i % tones.length];
+              return (
+                <Reveal key={p.title} delay={(i % 3) * 80}>
+                  <div className={cn("tile h-full rounded-[1.5rem] p-7 sm:p-8", t.bg, t.rot)}>
+                    <span aria-hidden className={cn("block size-3 rounded-full", t.dot)} />
+                    <h3 className="mt-6 text-[1.2rem] font-semibold tracking-[-0.02em] text-ink">{p.title}</h3>
+                    <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-2/80">{p.body}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </Container>
       </Section>
@@ -101,7 +117,7 @@ export default async function AboutPage() {
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-5">
             <h2 className="text-h2 font-semibold text-ink">
-              Local to Cayman. <span className="accent-serif">Built to world standards.</span>
+              Based in Grand Cayman, and it shows in the work
             </h2>
           </Reveal>
           <Reveal delay={80} className="space-y-5 text-[1.05rem] leading-relaxed text-muted lg:col-span-6 lg:col-start-7">

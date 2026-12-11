@@ -32,10 +32,10 @@ export default async function HomePage() {
             <SectionHeader
               title={
                 <>
-                  Ready-made platforms, built <span className="accent-serif">the same way</span>
+                  Our own products, ready to go
                 </>
               }
-              intro="Some problems come up again and again. So we turned our best solutions into products you can start using quickly."
+              intro="Some problems kept coming up across the island, so we built our answers into products you can start using this month."
             />
             <Button href="/products" variant="secondary" arrow className="self-start sm:self-auto">
               All products
@@ -54,10 +54,10 @@ export default async function HomePage() {
             <SectionHeader
               title={
                 <>
-                  Software people <span className="accent-serif">rely on</span>, every day
+                  Running in Cayman right now
                 </>
               }
-              intro="Platforms we've designed and built for businesses in the Cayman Islands, running in production."
+              intro="Things we've designed and built for local businesses, in use by their staff and customers today."
             />
             <Button href="/work" variant="secondary" arrow className="self-start sm:self-auto">
               All work

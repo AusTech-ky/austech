@@ -1,22 +1,32 @@
-import { Eye, HeartHandshake, Zap } from "lucide-react";
 import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/cn";
 
+/** What changes for a client, each with a real example from our own work. */
 const outcomes = [
   {
-    icon: Zap,
-    title: "Streamlined operations",
-    body: "Less re-keying, chasing and checking. Work moves through the business on its own, and people spend time on what needs a person.",
+    title: "Less typing things in twice",
+    body: "Work moves through the business on its own, so people spend their time on the parts that need a person.",
+    example: "At Fuel Up, invoices and statements go out by themselves.",
+    tone: "bg-sun-soft",
+    mark: "bg-sun",
+    rot: "lg:-rotate-[1.5deg]", shift: "lg:translate-y-6",
   },
   {
-    icon: HeartHandshake,
-    title: "Better customer experience",
-    body: "Customers get answers, updates and self-service when they want them, without waiting for office hours or a call back.",
+    title: "Customers stop waiting on you",
+    body: "Answers, updates and self-service whenever they want them, without a phone call or office hours.",
+    example: "With Roster, staff check their rota and payslips on their phone.",
+    tone: "bg-sea-soft",
+    mark: "bg-sea",
+    rot: "lg:rotate-[1deg]", shift: "",
   },
   {
-    icon: Eye,
-    title: "Operational visibility",
-    body: "One live picture of what's happening across the business, so decisions are made on facts, not month-end surprises.",
+    title: "You can see how things are going",
+    body: "One live picture of the business, so you find out today, not at the end of the month.",
+    example: "Swift's bank statements sort themselves into the right accounts.",
+    tone: "bg-coral-soft",
+    mark: "bg-coral",
+    rot: "lg:-rotate-[0.75deg]", shift: "lg:translate-y-10",
   },
 ];
 
@@ -24,34 +34,24 @@ export function Outcomes() {
   return (
     <Section className="pb-0! sm:pb-0! lg:pb-0!">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-5">
-            <h2 className="text-h2 font-semibold text-ink">
-              We measure software by what it <span className="accent-serif">changes.</span>
-            </h2>
-            <p className="mt-5 max-w-md text-lead text-muted">
-              Not by features or frameworks. Every project starts with the outcome you want and works backwards.
-            </p>
-          </Reveal>
-          <ul className="divide-y divide-line border-y border-line lg:col-span-7">
-            {outcomes.map(({ icon: Icon, title, body }, i) => (
-              <Reveal
-                as="li"
-                key={title}
-                delay={i * 80}
-                className="grid gap-3 py-7 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-8"
-              >
-                <h3 className="flex items-center gap-3 text-[1.1rem] font-semibold tracking-[-0.02em] text-ink">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft">
-                    <Icon className="size-[18px] text-accent" strokeWidth={1.8} />
-                  </span>
-                  {title}
-                </h3>
-                <p className="text-[0.97rem] leading-relaxed text-muted">{body}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
+        <Reveal className="max-w-2xl">
+          <h2 className="text-h2 font-semibold text-ink">What changes when it&apos;s done right</h2>
+          <p className="mt-5 text-lead text-muted">
+            We start with what you want to be different, and work backwards from there.
+          </p>
+        </Reveal>
+        <ul className="mt-14 grid gap-5 lg:grid-cols-3 lg:gap-6">
+          {outcomes.map((o, i) => (
+            <Reveal as="li" key={o.title} delay={i * 90} className={cn("zoom", o.shift)}>
+              <div className={cn("tile flex h-full flex-col rounded-[1.5rem] p-7 sm:p-8", o.tone, o.rot)}>
+                <span aria-hidden className={cn("block size-3 rounded-full", o.mark)} />
+                <h3 className="mt-6 text-[1.4rem] font-semibold leading-tight tracking-[-0.025em] text-ink">{o.title}</h3>
+                <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-2/80">{o.body}</p>
+                <p className="mt-auto pt-6 text-[0.9rem] font-medium text-ink">{o.example}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
       </Container>
     </Section>
   );

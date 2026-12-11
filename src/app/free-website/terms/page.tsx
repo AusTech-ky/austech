@@ -224,7 +224,7 @@ export default function FreeWebsiteTermsPage() {
       <PageHeader
         title={
           <>
-            Free website offer: <span className="accent-serif">terms and conditions</span>
+            Free website offer: terms and conditions
           </>
         }
         lead={

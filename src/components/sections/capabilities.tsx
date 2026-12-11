@@ -223,10 +223,10 @@ export function Capabilities({ services }: { services: Service[] }) {
         <SectionHeader
           title={
             <>
-              Software shaped around <span className="accent-serif">how you work</span>
+              What we build
             </>
           }
-          intro="From a website that earns trust to the system your whole operation runs on. We design and build the software growing businesses depend on."
+          intro="Anything from a website that brings in enquiries to the system your whole team runs on. Here's a piece of real work for each."
         />
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
@@ -240,7 +240,7 @@ export function Capabilities({ services }: { services: Service[] }) {
                 className={cn(i < 2 ? "lg:col-span-3" : "lg:col-span-2", i === 4 && "sm:col-span-2 lg:col-span-2")}
               >
                 {/* The whole card links via the heading's stretched link, so the logos can be links of their own. */}
-                <div className="group relative flex h-full flex-col rounded-[22px] bg-white p-2 pb-6 ring-1 ring-line transition-shadow duration-500 ease-[var(--ease-out-soft)] hover:shadow-lift">
+                <div className="group relative flex h-full flex-col rounded-[22px] bg-white p-2 pb-6 shadow-soft transition-shadow duration-500 ease-[var(--ease-out-soft)] hover:shadow-lift">
                   <div
                     aria-hidden
                     className={cn("pop relative grid h-[290px] place-items-center overflow-hidden rounded-[16px] px-5 pb-5 pt-11", bg)}

@@ -45,6 +45,14 @@
   --color-sea: #0f766e;
   --color-sea-soft: #e6f4f2;
 
+  /* Caribbean accents, used next to the navy so the site isn't all blue */
+  --color-coral: #f2613f;
+  --color-coral-soft: #fdebe5;
+  --color-sun: #ffb547;
+  --color-sun-ink: #b36b00;
+  --color-sun-soft: #fff3dc;
+  --color-sky-soft: #e8f1fe;
+
   /* Status */
   --color-positive: #13915f;
   --color-warning: #c7820e;
@@ -155,13 +163,13 @@
   color: var(--color-sky-ink);
 }
 
-/* Small uppercase label */
+/* Small label above a group (footer columns, "The problem"). Plain sentence case on purpose:
+   tracked-out uppercase mono labels read as template design. */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
 }
 
 /* Faint dotted grid used behind hero visuals */
@@ -244,59 +252,6 @@
   animation-delay: var(--enter-delay, 0ms);
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Hero network backdrop (components/sections/hero-network.tsx)
-   ────────────────────────────────────────────────────────────── */
-.hn-spin, .hn-spin-rev {
-  transform-box: view-box;
-  transform-origin: 300px 300px;
-  animation: hn-rotate 60s linear infinite;
-}
-.hn-spin-rev { animation-duration: 40s; animation-direction: reverse; }
-.hn-flow { animation: hn-flow 4s cubic-bezier(0.45, 0, 0.55, 1) infinite both; }
-.hn-ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hn-ping 3.2s var(--ease-out-soft) infinite both;
-}
-.hn-pin { animation: hn-pin 3.6s ease-in-out infinite both; }
-.hn-core { animation: hn-core 3.6s ease-in-out infinite; }
-.hn-breathe { animation: hn-breathe 6s ease-in-out infinite; }
-.hn-type {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: hn-type 5s var(--ease-out-soft) infinite both;
-}
-
-@keyframes hn-rotate { to { transform: rotate(360deg); } }
-@keyframes hn-flow {
-  0% { stroke-dashoffset: 100; opacity: 0; }
-  10% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { stroke-dashoffset: 7; opacity: 0; }
-}
-@keyframes hn-ping {
-  0% { transform: scale(1); opacity: 0.7; }
-  70%, 100% { transform: scale(3.2); opacity: 0; }
-}
-@keyframes hn-pin {
-  0%, 100% { stroke-opacity: 0.55; }
-  50% { stroke-opacity: 1; }
-}
-@keyframes hn-core {
-  0%, 100% { fill: #1e3a8a; }
-  50% { fill: #2848a8; }
-}
-@keyframes hn-breathe {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 1; }
-}
-@keyframes hn-type {
-  0% { transform: scaleX(0); }
-  25%, 75% { transform: scaleX(1); }
-  95%, 100% { transform: scaleX(0); }
-}
-
 /* Free website page: extra reveal directions and motion (see app/free-website). */
 .reveal.slide-left:not([data-visible="true"]) { transform: translateX(-36px); }
 .reveal.slide-right:not([data-visible="true"]) { transform: translateX(36px); }
@@ -312,4 +267,40 @@
 .word-in { animation: word-in 0.55s var(--ease-out-soft) both; }
 @media (prefers-reduced-motion: reduce) {
   .word-in { animation: none; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Hero sunset (components/sections/hero-sunset.tsx)
+   ────────────────────────────────────────────────────────────── */
+.hs-rise { animation: hs-rise 1.6s var(--ease-out-soft) 0.2s both; }
+.hs-bands { animation: hs-bands 9s linear infinite; }
+.hs-swell { animation: hs-swell 6s ease-in-out infinite; }
+.hs-swell-2 { animation-duration: 8s; animation-direction: reverse; }
+.hs-birds { animation: hs-birds 14s ease-in-out infinite; }
+@keyframes hs-rise {
+  from { transform: translateY(120px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes hs-bands {
+  from { transform: translateY(0); }
+  to { transform: translateY(30px); }
+}
+@keyframes hs-swell {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(18px); }
+}
+@keyframes hs-birds {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(40px, -10px); }
+}
+
+/* Coloured tiles (process steps, principles): tilted a touch, straighten on hover. */
+.tile {
+  transition: rotate 0.5s cubic-bezier(0.34, 1.4, 0.5, 1), transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1),
+    box-shadow 0.4s var(--ease-out-soft);
+}
+.tile:hover { rotate: 0deg; transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+@media (prefers-reduced-motion: reduce) {
+  .hs-rise, .hs-bands, .hs-swell, .hs-birds { animation: none; }
+  .tile:hover { transform: none; }
 }

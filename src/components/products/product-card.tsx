@@ -23,7 +23,7 @@ export function ProductCard({ product, size = "lg" }: { product: Product; size?:
     <Link
       href={site?.href ?? `/products#${product.slug}`}
       {...(site ? externalProps : {})}
-      className="group flex h-full flex-col overflow-hidden rounded-card bg-white ring-1 ring-line transition-all duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:shadow-lift"
+      className="group flex h-full flex-col overflow-hidden rounded-card bg-white shadow-soft transition-all duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:shadow-lift"
     >
       <div className="p-6 sm:p-7">
         <div className="flex items-center justify-between gap-3">

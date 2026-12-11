@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/reveal";
 export function CtaBand({
   title = (
     <>
-      Is there a part of your business that should be <span className="accent-serif">simpler?</span>
+      Is there a part of your business that should be simpler?
     </>
   ),
   body = "Tell us what's slowing you down. We'll give you an honest view of what software could do about it, even if the answer is “not much”.",
@@ -18,20 +18,15 @@ export function CtaBand({
     <section className="pb-20 sm:pb-28">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-16 text-center sm:px-12 sm:py-24">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(96_165_250/0.28),transparent)]"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
-            />
+          {/* Sea green with a low sun, instead of another dark navy box with a glow. */}
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-sea px-6 py-16 text-center sm:px-12 sm:py-24">
+            <div aria-hidden className="pointer-events-none absolute -bottom-28 -right-20 size-56 rounded-full bg-sun sm:-bottom-32 sm:-right-6 sm:size-72" />
+            <div aria-hidden className="pointer-events-none absolute -left-10 -top-12 size-40 rounded-full bg-coral/90 sm:size-48" />
             <div className="relative mx-auto max-w-2xl">
               <h2 className="text-h2 font-semibold text-white">{title}</h2>
-              <p className="mx-auto mt-5 max-w-xl text-lead text-white/65">{body}</p>
+              <p className="mx-auto mt-5 max-w-xl text-lead text-white/80">{body}</p>
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-                <Button href="/contact" size="lg" arrow className="bg-white! text-ink! hover:bg-white/90!">
+                <Button href="/contact" size="lg" arrow className="bg-white! text-sea! hover:bg-white/90!">
                   Discuss your project
                 </Button>
                 <Button

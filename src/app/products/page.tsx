@@ -112,7 +112,7 @@ export default async function ProductsPage() {
       <PageHeader
         title={
           <>
-            Our own software, <span className="accent-serif">ready to use</span>
+            Our own software, ready to use
           </>
         }
         lead="Some problems come up for business after business. We turn our best solutions into focused products, built with the same care as our bespoke work and shaped by the people who use them."
@@ -150,7 +150,7 @@ export default async function ProductsPage() {
       <CtaBand
         title={
           <>
-            Need something a product <span className="accent-serif">can&apos;t do?</span>
+            Need something a product can&apos;t do?
           </>
         }
         body="Our products are a starting point. We can extend them, integrate them with your systems, or build something entirely your own."

@@ -114,7 +114,7 @@ export default function PrivacyPage() {
       <PageHeader
         title={
           <>
-            Privacy <span className="accent-serif">policy</span>
+            Privacy policy
           </>
         }
         lead="What we collect through this website, why, and the choices you have."

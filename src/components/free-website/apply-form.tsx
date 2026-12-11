@@ -114,7 +114,7 @@ export function ApplyForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="flex flex-col items-start rounded-[1.5rem] bg-white p-8 outline-none ring-1 ring-line sm:p-10"
+        className="flex flex-col items-start rounded-[1.5rem] bg-white p-8 shadow-soft outline-none sm:p-10"
       >
         <span className="grid size-12 place-items-center rounded-full bg-[#e7f5ee]">
           <Check className="size-5 text-positive" strokeWidth={2.5} />
@@ -136,7 +136,7 @@ export function ApplyForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
       key={JSON.stringify(state.values ?? {})}
       action={action}
       noValidate
-      className="space-y-5 rounded-[1.5rem] bg-white p-5 shadow-soft ring-1 ring-line sm:p-7"
+      className="space-y-5 rounded-[1.5rem] bg-white p-5 shadow-soft sm:p-7"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="name" label="Your name" error={e.name}>
