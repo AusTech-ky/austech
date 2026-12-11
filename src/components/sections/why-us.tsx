@@ -31,9 +31,9 @@ export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
               <div className={cn("group relative h-full min-h-[11rem] overflow-hidden rounded-[1.5rem] p-6 sm:p-7", r.tone)}>
                 <Icon
                   aria-hidden
-                  strokeWidth={1.4}
+                  strokeWidth={1.6}
                   className={cn(
-                    "absolute -bottom-5 -right-5 size-32 opacity-20 transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:-translate-y-2 group-hover:scale-110",
+                    "absolute bottom-6 right-6 size-12 opacity-50 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1",
                     r.ink,
                   )}
                 />
