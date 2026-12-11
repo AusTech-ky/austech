@@ -59,7 +59,7 @@ export default async function AboutPage() {
       <PageHeader
         title={
           <>
-            Technology should make business simpler.
+            Technology should make business <span className="accent-serif">simpler.</span>
           </>
         }
       />
@@ -117,7 +117,7 @@ export default async function AboutPage() {
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-5">
             <h2 className="text-h2 font-semibold text-ink">
-              Based in Grand Cayman, and it shows in the work
+              Based in Grand Cayman, <span className="accent-serif">and it shows in the work</span>
             </h2>
           </Reveal>
           <Reveal delay={80} className="space-y-5 text-[1.05rem] leading-relaxed text-muted lg:col-span-6 lg:col-start-7">

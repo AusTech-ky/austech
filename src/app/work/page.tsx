@@ -22,7 +22,7 @@ export default async function WorkPage() {
       <PageHeader
         title={
           <>
-            Software in production, doing real work
+            Software in production, <span className="accent-serif">doing real work</span>
           </>
         }
         lead="A selection of platforms we've designed and built. Each one started with a business problem, not a feature list."
@@ -48,7 +48,7 @@ export default async function WorkPage() {
       <CtaBand
         title={
           <>
-            Your project could be next.
+            Your project could be <span className="accent-serif">next.</span>
           </>
         }
         body="If you've got a process, product or platform idea you'd like to talk through, we'd love to hear about it."

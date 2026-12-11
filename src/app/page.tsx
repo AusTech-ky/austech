@@ -32,7 +32,7 @@ export default async function HomePage() {
             <SectionHeader
               title={
                 <>
-                  Our own products, ready to go
+                  Our own products, <span className="accent-serif">ready to go</span>
                 </>
               }
               intro="Some problems kept coming up across the island, so we built our answers into products you can start using this month."
@@ -54,7 +54,7 @@ export default async function HomePage() {
             <SectionHeader
               title={
                 <>
-                  Running in Cayman right now
+                  Running in Cayman <span className="accent-serif">right now</span>
                 </>
               }
               intro="Things we've designed and built for local businesses, in use by their staff and customers today."

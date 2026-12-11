@@ -57,7 +57,7 @@ export async function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {columns.map((col) => (
               <div key={col.title}>
-                <p className="eyebrow">{col.title}</p>
+                <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">{col.title}</p>
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((l) => (
                     <li key={l.href}>

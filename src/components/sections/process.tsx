@@ -15,7 +15,11 @@ export function Process({ steps, tone = "paper" }: { steps: { title: string; des
     <Section tone={tone}>
       <Container>
         <SectionHeader
-          title="How a project goes"
+          title={
+            <>
+              How a project <span className="accent-serif">goes</span>
+            </>
+          }
           intro="You see working software early and often, and you're part of every decision that shapes it."
         />
         <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">

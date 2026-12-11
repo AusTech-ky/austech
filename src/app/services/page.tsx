@@ -25,7 +25,7 @@ export default async function ServicesPage() {
       <PageHeader
         title={
           <>
-            Start with the problem. Build the fix.
+            Start with the problem. <span className="accent-serif">Build the fix.</span>
           </>
         }
         lead="We don't sell technology for its own sake. Each of our services exists to solve a problem growing businesses tell us about, and each is measured by what changes afterwards."

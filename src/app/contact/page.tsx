@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 import { getProduct, getProducts } from "@/lib/content";
 import { InquiryForm } from "@/components/contact/inquiry-form";
 import { Container } from "@/components/ui/layout";
-import { HeroSunset } from "@/components/sections/hero-sunset";
+import { HeroNetwork } from "@/components/sections/hero-network";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -37,13 +37,21 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
   return (
     <section className="relative isolate overflow-hidden bg-[#0b1220] pb-24 pt-32 sm:pb-32 sm:pt-40">
-      {/* The home hero's sunset, low in the corner behind the intro. */}
-      <HeroSunset className="pointer-events-none absolute -left-[25%] bottom-0 -z-10 w-[120%] opacity-25 sm:-left-[8%] sm:w-[70%] sm:opacity-40 lg:w-[44%] lg:opacity-60" />
+      {/* The home hero's dark band, simplified: glow, grid and the network drifting behind the form. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_80%_30%,rgb(30_58_138/0.55),transparent_70%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(96_165_250/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(96_165_250/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_60%_30%,black,transparent_75%)]"
+      />
+      <HeroNetwork className="enter pointer-events-none absolute -right-[70%] top-24 -z-10 h-[420px] w-auto opacity-20 sm:top-10 sm:-right-[15%] sm:h-[680px] sm:opacity-50 lg:-right-[6%] lg:top-4 lg:h-[820px] lg:opacity-70" />
 
       <Container className="grid gap-14 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <h1 className="enter text-h1 font-semibold text-white" style={{ "--enter-delay": "70ms" } as React.CSSProperties}>
-            Let&apos;s talk about <span className="accent-serif text-sun!">your project</span>
+            Let&apos;s talk about <span className="accent-serif text-sky!">your project</span>
           </h1>
           <p className="enter mt-6 max-w-md text-lead text-white/65" style={{ "--enter-delay": "140ms" } as React.CSSProperties}>
             Whether it&apos;s a clear brief or just a problem that&apos;s bugging you, tell us a little about it and

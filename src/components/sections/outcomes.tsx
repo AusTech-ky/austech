@@ -35,7 +35,7 @@ export function Outcomes() {
     <Section className="pb-0! sm:pb-0! lg:pb-0!">
       <Container>
         <Reveal className="max-w-2xl">
-          <h2 className="text-h2 font-semibold text-ink">What changes when it&apos;s done right</h2>
+          <h2 className="text-h2 font-semibold text-ink">What changes when it&apos;s <span className="accent-serif">done right</span></h2>
           <p className="mt-5 text-lead text-muted">
             We start with what you want to be different, and work backwards from there.
           </p>

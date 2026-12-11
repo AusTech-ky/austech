@@ -223,7 +223,7 @@ export function Capabilities({ services }: { services: Service[] }) {
         <SectionHeader
           title={
             <>
-              What we build
+              What we <span className="accent-serif">build</span>
             </>
           }
           intro="Anything from a website that brings in enquiries to the system your whole team runs on. Here's a piece of real work for each."

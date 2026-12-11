@@ -103,7 +103,7 @@ export default function CookiesPage() {
       <PageHeader
         title={
           <>
-            Cookies &amp; privacy
+            Cookies &amp; <span className="accent-serif">privacy</span>
           </>
         }
         lead="Short version: no tracking cookies, no ads, and your enquiry is only used to reply to you."
