@@ -4,7 +4,7 @@ import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
 
-/** Why a local business would hire us: a short line each, and a big icon to carry it. */
+/** Why a local business would hire us: a short line each. */
 export const reasons = [
   { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", tone: "bg-sky-soft", ink: "text-navy" },
   { icon: Handshake, title: "No middlemen", line: "You talk to the people building it.", tone: "bg-sea-soft", ink: "text-sea" },
@@ -28,17 +28,14 @@ export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
         <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
           {reasons.map(({ icon: Icon, ...r }, i) => (
             <Reveal as="li" key={r.title} delay={i * 80}>
-              <div className={cn("group relative h-full min-h-[11rem] overflow-hidden rounded-[1.5rem] p-6 sm:p-7", r.tone)}>
-                <Icon
-                  aria-hidden
-                  strokeWidth={1.6}
-                  className={cn(
-                    "absolute bottom-6 right-6 size-12 opacity-50 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1",
-                    r.ink,
-                  )}
-                />
-                <h3 className={cn("relative text-[1.6rem] font-semibold leading-tight tracking-[-0.03em]", r.ink)}>{r.title}</h3>
-                <p className="relative mt-2 max-w-[15rem] text-[0.98rem] font-light text-ink-2">{r.line}</p>
+              <div className={cn("h-full rounded-[1.5rem] p-6 transition-transform duration-300 hover:-translate-y-1", r.tone)}>
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white">
+                    <Icon className={cn("size-5", r.ink)} strokeWidth={1.8} />
+                  </span>
+                  <h3 className="text-[1.2rem] font-semibold tracking-[-0.02em] text-ink">{r.title}</h3>
+                </div>
+                <p className="mt-3 text-[0.95rem] font-light text-ink-2">{r.line}</p>
               </div>
             </Reveal>
           ))}
