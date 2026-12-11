@@ -25,7 +25,7 @@ export function Hero() {
   return (
     <section className="relative overflow-x-clip">
       {/* Dark brand band with the animated network behind the headline */}
-      <div className="relative isolate overflow-hidden bg-[#0b1220] pb-40 pt-28 sm:pb-52 sm:pt-36 lg:pt-40">
+      <div className="relative isolate overflow-hidden bg-[#0b1220] pb-28 pt-24 sm:pb-36 sm:pt-28 lg:pt-32">
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_70%_at_75%_40%,rgb(30_58_138/0.55),transparent_70%)]"
@@ -34,7 +34,7 @@ export function Hero() {
           aria-hidden
           className="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(96_165_250/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(96_165_250/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_75%)]"
         />
-        <HeroNetwork className="enter pointer-events-none absolute -right-[55%] top-16 -z-10 h-[55%] w-auto opacity-25 sm:-right-[12%] sm:top-10 sm:h-[88%] sm:opacity-60 lg:-right-[2%] lg:top-6 lg:h-[92%] lg:opacity-100" />
+        <HeroNetwork className="enter pointer-events-none absolute -right-[55%] top-16 -z-10 h-[55%] w-auto opacity-25 sm:-right-[12%] sm:top-8 sm:h-[80%] sm:opacity-60 lg:right-[2%] lg:top-6 lg:h-[84%] lg:opacity-100" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,rgb(96_165_250/0.6),transparent)]" />
 
         <Container>
@@ -49,7 +49,7 @@ export function Hero() {
               Software for growing businesses
             </p>
 
-            <h1 className="enter mt-7 text-display font-semibold text-white" style={d(80)}>
+            <h1 className="enter mt-6 text-[clamp(2.4rem,1.5rem+3.6vw,4.1rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white" style={d(80)}>
               <span className="sr-only">Software built around your business.</span>
               <span aria-hidden>Software built</span>
               {/* One line at every width: shrinks on narrow phones so the longest phrase (~8em) still fits */}
@@ -59,15 +59,13 @@ export function Hero() {
               />
             </h1>
 
-            <p className="enter mt-7 max-w-[38rem] text-lead text-white/65" style={d(160)}>
+            <p className="enter mt-6 max-w-[34rem] text-[1.05rem] leading-relaxed text-white/60" style={d(160)}>
               <span className="sm:hidden">
-                Bespoke software, apps and websites that streamline how you run, serve customers and see what&apos;s
-                going on.
+                Bespoke software, apps and websites for growing businesses.
               </span>
               <span className="hidden sm:inline">
-                Bespoke software, business applications and modern websites for small and mid-sized businesses. We
-                streamline how you operate, improve how you serve customers, and help you see what&apos;s really
-                going on.
+                Bespoke software, apps and websites for growing businesses: less admin, happier customers, and a clear
+                view of what&apos;s going on.
               </span>
             </p>
 
@@ -88,7 +86,7 @@ export function Hero() {
       </div>
 
       {/* Product composition, overlapping the band */}
-      <Container className="relative -mt-28 sm:-mt-36">
+      <Container className="relative -mt-16 max-w-[1080px] sm:-mt-24">
         <div className="enter relative" style={d(360)}>
           <div className="relative pr-[9%] sm:pr-[12%]">
             <Mockup view={{ product: "relay", view: "inbox", frame: "browser" }} className="rounded-b-none!" />
