@@ -1,4 +1,4 @@
-import { Handshake, LifeBuoy, MapPin, Zap } from "lucide-react";
+import { CalendarCheck, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
@@ -6,10 +6,10 @@ import { cn } from "@/lib/cn";
 
 /** Why a local business would hire us: a short line each. */
 export const reasons = [
-  { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", tone: "bg-sky-soft", ink: "text-navy" },
-  { icon: Handshake, title: "No middlemen", line: "You talk to the people building it.", tone: "bg-sea-soft", ink: "text-sea" },
-  { icon: Zap, title: "Working in weeks", line: "Not a big reveal after six months.", tone: "bg-sun-soft", ink: "text-sun-ink" },
-  { icon: LifeBuoy, title: "Here after launch", line: "We host it, fix it and keep improving it.", tone: "bg-coral-soft", ink: "text-coral" },
+  { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", tone: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]", ink: "text-navy" },
+  { icon: MessageCircle, title: "No middlemen", line: "You talk to the people building it.", tone: "bg-[linear-gradient(150deg,#f2faf9,#dcefeb)]", ink: "text-sea" },
+  { icon: CalendarCheck, title: "Working in weeks", line: "Not a big reveal after six months.", tone: "bg-[linear-gradient(150deg,#f2faf9,#dcefeb)]", ink: "text-sea" },
+  { icon: ShieldCheck, title: "Here after launch", line: "We host it, fix it and keep improving it.", tone: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]", ink: "text-navy" },
 ];
 
 export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
@@ -34,9 +34,9 @@ export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white">
                     <Icon className={cn("size-5", r.ink)} strokeWidth={1.8} />
                   </span>
-                  <h3 className="text-[1.02rem] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[1.2rem]">{r.title}</h3>
+                  <h3 className="text-title text-ink">{r.title}</h3>
                 </div>
-                <p className="mt-1.5 text-[0.85rem] font-light text-ink-2 sm:mt-3 sm:text-[0.95rem]">{r.line}</p>
+                <p className="mt-1.5 text-body text-ink-2 sm:mt-2">{r.line}</p>
               </div>
             </Reveal>
           ))}

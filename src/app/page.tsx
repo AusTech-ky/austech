@@ -43,7 +43,7 @@ export default async function HomePage() {
               }
               intro="Some problems kept coming up across the island, so we built our answers into products you can start using this month."
             />
-            <Button href="/products" variant="secondary" arrow className="self-start sm:self-auto">
+            <Button href="/products" arrow className="self-start sm:self-auto">
               All products
             </Button>
           </div>

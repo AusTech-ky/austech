@@ -2,8 +2,8 @@ import { StepsLine } from "@/components/free-website/steps-line";
 import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
 
-/** The same stepper as the free website page: coloured numbers joined by a line that draws in. */
-const tones = ["#0f766e", "#f2613f", "#e0961f", "#1e3a8a"];
+/** The same stepper as the free website page, in brand blues: numbers joined by a line that draws in. */
+const tones = ["#1e3a8a", "#2f5fd0", "#3b82f6", "#0f766e"];
 
 export function Process({ steps, tone = "paper" }: { steps: { title: string; description: string }[]; tone?: "paper" | "canvas" | "mist" }) {
   return (
@@ -15,8 +15,8 @@ export function Process({ steps, tone = "paper" }: { steps: { title: string; des
           </h2>
           <p className="mt-3 text-lead text-muted">You see it working early, and you have a say at every step.</p>
         </div>
-        <ol className="relative mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
-          <StepsLine />
+        <ol className="relative mt-10 grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
+          <StepsLine colors={tones} />
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 120} className="slide-right relative flex items-start gap-4 sm:block">
               <span
@@ -26,8 +26,8 @@ export function Process({ steps, tone = "paper" }: { steps: { title: string; des
                 {i + 1}
               </span>
               <div className="pt-1.5 sm:pt-0">
-                <h3 className="text-[1.1rem] font-semibold text-ink sm:mt-5 sm:text-[1.2rem]">{s.title}</h3>
-                <p className="mt-1 text-[0.95rem] text-muted sm:mt-1.5">{s.description}</p>
+                <h3 className="text-title text-ink sm:mt-5">{s.title}</h3>
+                <p className="mt-1 text-body text-ink-2 sm:mt-1.5">{s.description}</p>
               </div>
             </Reveal>
           ))}

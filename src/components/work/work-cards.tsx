@@ -7,13 +7,13 @@ import { cn } from "@/lib/cn";
 
 /** A soft card colour per project accent. */
 const cardColours: Record<Accent, string> = {
-  fuel: "bg-[#fbe6c8]",
-  swift: "bg-[#e1eafc]",
-  relay: "bg-[#d6f0e5]",
-  property: "bg-[#e7e3fb]",
-  people: "bg-[#fbe2d9]",
-  sea: "bg-[#d9eeea]",
-  accent: "bg-[#e3e9f7]",
+  fuel: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
+  swift: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
+  relay: "bg-[linear-gradient(150deg,#f2faf9,#dcefeb)]",
+  property: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
+  people: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
+  sea: "bg-[linear-gradient(150deg,#f2faf9,#dcefeb)]",
+  accent: "bg-[linear-gradient(150deg,#f3f7ff,#e3ecfd)]",
 };
 
 /**
@@ -35,8 +35,8 @@ export function WorkCards({ projects, upcoming }: { projects: Project[]; upcomin
               </div>
               <div className="flex flex-1 items-start justify-between gap-4 px-1 pt-5">
                 <div>
-                  <h3 className="text-[1.15rem] font-semibold leading-snug tracking-[-0.02em] text-ink">{p.name}</h3>
-                  <p className="mt-1 text-[0.88rem] text-muted">{p.clientNamed ? `${p.client} · ${p.sector}` : p.sector}</p>
+                  <h3 className="text-title text-ink">{p.name}</h3>
+                  <p className="mt-1 text-label text-muted">{p.clientNamed ? `${p.client} · ${p.sector}` : p.sector}</p>
                 </div>
                 <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-navy text-white transition-[transform,background-color] duration-300 group-hover:translate-x-0.5 group-hover:bg-sky">
                   <ArrowRight className="size-4" />
@@ -48,7 +48,7 @@ export function WorkCards({ projects, upcoming }: { projects: Project[]; upcomin
       </ul>
 
       {upcoming.length > 0 && (
-        <Reveal className="mt-8 text-[0.95rem] text-muted">
+        <Reveal className="mt-8 text-body text-muted">
           <span className="font-medium text-ink">Coming next:</span> {upcoming.map((p) => p.name).join(" and ")}
         </Reveal>
       )}

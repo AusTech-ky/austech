@@ -29,13 +29,13 @@ const needs: Need[] = [
   {
     key: "websites", want: "more customers finding me", title: "Websites", line: "Look the part online and take bookings while you sleep.", eg: "a charter company",
     phone: { screenshot: "/work/19-north/home-mobile.jpg", alt: "", frame: "phone" }, pings: ["New booking request", "Sat 13 · 4 guests"],
-    icon: Globe, soft: "bg-[linear-gradient(150deg,#f5fcfb,#c9e9e3)]", chip: "bg-sea-soft text-sea", ink: "text-sea", glowInk: "text-[#7fe3d6]",
+    icon: Globe, soft: "bg-[linear-gradient(150deg,#f5fcfb,#c9e9e3)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#7fe3d6]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(20_184_166/0.35),transparent_70%)]",
   },
   {
     key: "business-apps", want: "less admin for my team", title: "Team apps", line: "Orders, accounts and staff in one place, on any phone.", eg: "Fuel Up",
     phone: { product: "fuelup", view: "mobile", frame: "phone" }, pings: ["Statement sent", "Island Logistics"],
-    icon: LayoutDashboard, soft: "bg-[linear-gradient(150deg,#fffaf0,#f8e3b5)]", chip: "bg-sun-soft text-sun-ink", ink: "text-sun-ink", glowInk: "text-[#ffd27a]",
+    icon: LayoutDashboard, soft: "bg-[linear-gradient(150deg,#fffaf0,#f8e3b5)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#ffd27a]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(235_197_70/0.3),transparent_70%)]",
   },
   {
@@ -47,13 +47,13 @@ const needs: Need[] = [
   {
     key: "integrations", want: "my systems talking to each other", title: "Integrations", line: "Pay, books and banking in sync. No copying and pasting.", eg: "Roster",
     phone: { screenshot: "/work/roster/portal-mobile.jpg", alt: "", frame: "phone" }, pings: ["Payslips sent to staff", "October pay run"],
-    icon: Plug, soft: "bg-[linear-gradient(150deg,#fff8f5,#f7d5c8)]", chip: "bg-coral-soft text-coral", ink: "text-coral", glowInk: "text-[#ffab8f]",
+    icon: Plug, soft: "bg-[linear-gradient(150deg,#fff8f5,#f7d5c8)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#ffab8f]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(242_97_63/0.3),transparent_70%)]",
   },
   {
     key: "bespoke-software", want: "something that fits how we work", title: "Custom software", line: "When off-the-shelf stops fitting, we build what does.", eg: "a furniture store",
     phone: { screenshot: "/work/furniture-inventory/phone-product.jpg", alt: "", frame: "phone" }, pings: ["Stock moved", "Warehouse → showroom"],
-    icon: Braces, soft: "bg-[linear-gradient(150deg,#fbf8f3,#e8dcc6)]", chip: "bg-[#f1ece4] text-[#7a6440]", ink: "text-[#7a6440]", glowInk: "text-[#e6d2ad]",
+    icon: Braces, soft: "bg-[linear-gradient(150deg,#fbf8f3,#e8dcc6)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#e6d2ad]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(185_162_124/0.35),transparent_70%)]",
   },
 ];
@@ -152,20 +152,20 @@ export function WhatWeBuild() {
                     onMouseEnter={() => setI(j)}
                     className={cn("group flex items-baseline gap-5 rounded-2xl px-4 py-3.5 transition-colors sm:px-5", on && "bg-canvas")}
                   >
-                    <span className="w-6 shrink-0 font-mono text-[0.8rem] text-muted">0{j + 1}</span>
+                    <span className="w-6 shrink-0 font-mono text-label text-muted">0{j + 1}</span>
                     <span className="flex-1">
                       <button
                         type="button"
                         aria-expanded={on}
                         onClick={() => setI(j)}
-                        className={cn("block text-left text-[1.8rem] font-semibold leading-tight tracking-[-0.03em] transition-colors sm:text-[2.2rem]", on ? n.ink : "text-ink")}
+                        className={cn("block text-left font-[family-name:var(--font-display)] text-[1.7rem] font-semibold leading-tight tracking-[-0.03em] transition-colors sm:text-[2rem]", on ? n.ink : "text-ink")}
                       >
                         {n.title}
                       </button>
                       <span className={cn("grid transition-[grid-template-rows] duration-500", on ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                         <span className="overflow-hidden">
-                          <span className="block pt-1.5 text-[0.98rem] font-light text-ink-2">{n.line}</span>
-                          <Link href={`/services#${n.key}`} tabIndex={on ? 0 : -1} className="mt-2 inline-flex items-center gap-1.5 text-[0.9rem] font-semibold text-ink">
+                          <span className="block pt-1.5 text-body text-ink-2">{n.line}</span>
+                          <Link href={`/services#${n.key}`} tabIndex={on ? 0 : -1} className="mt-2 inline-flex items-center gap-1.5 text-body font-semibold text-navy">
                             How we do it <ArrowRight className="size-4" />
                           </Link>
                         </span>
