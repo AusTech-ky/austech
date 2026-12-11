@@ -35,10 +35,8 @@ export function WorkCards({ projects, upcoming }: { projects: Project[]; upcomin
               </div>
               <div className="flex flex-1 items-start justify-between gap-4 px-1 pt-5">
                 <div>
-                  <p className="text-[0.82rem] text-muted">{p.clientNamed ? p.client : p.sector}</p>
-                  <h3 className="mt-1.5 text-[1.2rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
-                    {p.headline?.title} <span className="font-light text-ink-2/70">{p.headline?.accent}</span>
-                  </h3>
+                  <h3 className="text-[1.15rem] font-semibold leading-snug tracking-[-0.02em] text-ink">{p.name}</h3>
+                  <p className="mt-1 text-[0.88rem] text-muted">{p.clientNamed ? `${p.client} · ${p.sector}` : p.sector}</p>
                 </div>
                 <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:translate-x-0.5">
                   <ArrowRight className="size-4" />
