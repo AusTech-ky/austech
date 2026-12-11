@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCw } from "lucide-react";
+import { CalendarClock, Files, PhoneCall, RotateCw } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const tones = {
-  sun: { back: "bg-sun-soft", dot: "bg-sun", ink: "text-sun-ink" },
-  sea: { back: "bg-sea-soft", dot: "bg-sea", ink: "text-sea" },
-  coral: { back: "bg-coral-soft", dot: "bg-coral", ink: "text-coral" },
+  sun: { back: "bg-sun-soft", dot: "bg-sun", ink: "text-sun-ink", glowInk: "text-[#ffd27a]", icon: Files },
+  sea: { back: "bg-sea-soft", dot: "bg-sea", ink: "text-sea", glowInk: "text-[#7fe3d6]", icon: PhoneCall },
+  coral: { back: "bg-coral-soft", dot: "bg-coral", ink: "text-coral", glowInk: "text-[#ffab8f]", icon: CalendarClock },
 };
 
 /** Front backgrounds. "glow" matches the dark product panels, in each card's colour. */
@@ -41,18 +41,19 @@ export function FlipCard({
   title,
   example,
   tone,
-  variant = "navy",
+  variant = "glow",
 }: {
   before: string;
   title: string;
   example: string;
   tone: keyof typeof tones;
-  /** Front design. Only "navy" is used on the site; the others are for comparing. */
+  /** Front design. Only "glow" is used on the site; the others are for comparing. */
   variant?: keyof typeof fronts;
 }) {
   const [flipped, setFlipped] = useState(false);
   const t = tones[tone];
   const f = fronts[variant][tone];
+  const Icon = t.icon;
   return (
     <button
       type="button"
@@ -69,14 +70,19 @@ export function FlipCard({
           <span className="font-[family-name:var(--font-display)] text-[1.35rem] font-semibold leading-snug tracking-[-0.02em]">
             &ldquo;{before}&rdquo;
           </span>
-          <span
-            className={cn(
-              "mt-auto inline-flex items-center gap-2 self-start rounded-full px-3.5 py-1.5 text-[0.85rem] font-semibold transition-transform duration-300 group-hover:scale-105",
-              f.dark ? "bg-white text-navy" : "bg-ink text-white",
-            )}
-          >
-            <RotateCw className="flip-nudge size-3.5" />
-            Flip to fix it
+          <span className="mt-auto flex items-center justify-between gap-3">
+            <span
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.85rem] font-semibold transition-transform duration-300 group-hover:scale-105",
+                f.dark ? "bg-white text-navy" : "bg-ink text-white",
+              )}
+            >
+              <RotateCw className="flip-nudge size-3.5" />
+              Flip to fix it
+            </span>
+            <span aria-hidden className={cn("grid size-10 place-items-center rounded-full", f.dark ? "bg-white/10" : "bg-white/70")}>
+              <Icon className={cn("size-[18px]", f.dark ? t.glowInk : t.ink)} strokeWidth={1.8} />
+            </span>
           </span>
         </span>
 
