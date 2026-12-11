@@ -15,6 +15,7 @@ type Need = {
   line: string;
   eg: string;
   phone: MockupView | "automation";
+  desktop: MockupView;
   pings: [string, string];
   icon: typeof Globe;
   soft: string;
@@ -27,31 +28,36 @@ type Need = {
 /** What we build, in a customer's words, each shown on a real phone screen with what just happened. */
 const needs: Need[] = [
   {
-    key: "websites", want: "more customers finding me", title: "Websites", line: "Look the part online and take bookings while you sleep.", eg: "a charter company",
+    key: "websites", want: "more customers finding me", title: "Websites", line: "Fast, mobile-friendly websites that show what you do, answer customers' questions and take bookings or enquiries day and night. We design, host and look after them for you.", eg: "a charter company",
+    desktop: { screenshot: "/work/19-north/desktop.jpg", alt: "", address: "Boat charter · Home", frame: "browser" },
     phone: { screenshot: "/work/19-north/home-mobile.jpg", alt: "", frame: "phone" }, pings: ["New booking request", "Sat 13 · 4 guests"],
     icon: Globe, soft: "bg-[linear-gradient(150deg,#f5fcfb,#c9e9e3)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#7fe3d6]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(20_184_166/0.35),transparent_70%)]",
   },
   {
-    key: "business-apps", want: "less admin for my team", title: "Team apps", line: "Orders, accounts and staff in one place, on any phone.", eg: "Fuel Up",
+    key: "business-apps", want: "less admin for my team", title: "Team apps", line: "Web apps your staff use every day to take orders, run customer accounts and keep track of work. They work on any phone, tablet or computer, and each person sees only what they need.", eg: "Fuel Up",
+    desktop: { product: "fuelup", view: "dashboard", frame: "browser" },
     phone: { product: "fuelup", view: "mobile", frame: "phone" }, pings: ["Statement sent", "Island Logistics"],
     icon: LayoutDashboard, soft: "bg-[linear-gradient(150deg,#fffaf0,#f8e3b5)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#ffd27a]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(235_197_70/0.3),transparent_70%)]",
   },
   {
-    key: "automation", want: "the boring jobs done for me", title: "Automations", line: "The repetitive jobs, done for you every day.", eg: "Swift",
+    key: "automation", want: "the boring jobs done for me", title: "Automations", line: "Software that does the repetitive jobs for you, like sending statements and reminders, sorting bank transactions and building reports. It runs on a schedule and flags anything that needs a person.", eg: "Swift",
+    desktop: { product: "swiftbooks", view: "review", frame: "browser" },
     phone: "automation", pings: ["Bank statement sorted", "48 transactions"],
     icon: Workflow, soft: "bg-[linear-gradient(150deg,#f6f9ff,#d3e0fa)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#9cc5fb]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(96_165_250/0.35),transparent_70%)]",
   },
   {
-    key: "integrations", want: "my systems talking to each other", title: "Integrations", line: "Pay, books and banking in sync. No copying and pasting.", eg: "Roster",
+    key: "integrations", want: "my systems talking to each other", title: "Integrations", line: "We connect the tools you already use, such as payroll, accounting, payments and banking, so information moves between them by itself instead of being typed in twice.", eg: "Roster",
+    desktop: { screenshot: "/work/roster/pay-run-desktop.jpg", alt: "", address: "Roster · Pay run", frame: "browser" },
     phone: { screenshot: "/work/roster/portal-mobile.jpg", alt: "", frame: "phone" }, pings: ["Payslips sent to staff", "October pay run"],
     icon: Plug, soft: "bg-[linear-gradient(150deg,#fff8f5,#f7d5c8)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#ffab8f]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(242_97_63/0.3),transparent_70%)]",
   },
   {
-    key: "bespoke-software", want: "something that fits how we work", title: "Custom software", line: "When off-the-shelf stops fitting, we build what does.", eg: "a furniture store",
+    key: "bespoke-software", want: "something that fits how we work", title: "Custom software", line: "When off-the-shelf software doesn't fit how you work, we build a system around your process, from stock and purchasing to scheduling and customer portals.", eg: "a furniture store",
+    desktop: { screenshot: "/work/furniture-inventory/desktop-po.jpg", alt: "", address: "Inventory · Purchase orders", frame: "browser" },
     phone: { screenshot: "/work/furniture-inventory/phone-product.jpg", alt: "", frame: "phone" }, pings: ["Stock moved", "Warehouse → showroom"],
     icon: Braces, soft: "bg-[linear-gradient(150deg,#fbf8f3,#e8dcc6)]", chip: "bg-sky-soft text-navy", ink: "text-navy", glowInk: "text-[#e6d2ad]",
     glow: "bg-[radial-gradient(ellipse_70%_70%_at_50%_40%,rgb(185_162_124/0.35),transparent_70%)]",
@@ -90,16 +96,19 @@ function AutomationPhone() {
   );
 }
 
-/** One phone, upright and big enough to read, with what just happened popping in beside it. */
+/** The desktop screen with the phone version over its corner, and what just happened popping in beside them. */
 function Showpiece({ n, className }: { n: Need; className?: string }) {
   return (
-    <div className={cn("relative mx-auto w-full max-w-[22rem] py-4", className)}>
-      <div className="showcase-in mx-auto w-[52%] sm:w-[62%]">
+    <div className={cn("relative mx-auto w-full max-w-[40rem] pb-10 pt-6", className)}>
+      <div className="showcase-in w-[88%]">
+        <Mockup view={n.desktop} />
+      </div>
+      <div className="showcase-in absolute bottom-0 right-0 w-[27%]" style={{ animationDelay: "150ms", animationFillMode: "both" }}>
         {n.phone === "automation" ? <AutomationPhone /> : <Mockup view={n.phone} />}
       </div>
       <div
-        className="showcase-in absolute left-0 top-[18%] flex items-center gap-2.5 rounded-2xl bg-white py-2.5 pl-2.5 pr-4 text-ink shadow-lift"
-        style={{ animationDelay: "250ms", animationFillMode: "both" }}
+        className="showcase-in absolute left-[-0.5rem] top-0 flex items-center gap-2.5 rounded-2xl bg-white py-2.5 pl-2.5 pr-4 text-ink shadow-lift max-sm:scale-90 max-sm:origin-top-left"
+        style={{ animationDelay: "300ms", animationFillMode: "both" }}
       >
         <span className={cn("grid size-8 place-items-center rounded-xl", n.chip)}>
           <n.icon className="size-4" strokeWidth={1.8} />
@@ -110,7 +119,7 @@ function Showpiece({ n, className }: { n: Need; className?: string }) {
         </span>
       </div>
       <div
-        className="showcase-in absolute bottom-[14%] right-0 rounded-full bg-white px-3.5 py-1.5 text-[0.75rem] font-semibold text-ink shadow-lift"
+        className="showcase-in absolute bottom-2 left-0 rounded-full bg-white px-3.5 py-1.5 text-[0.75rem] font-semibold text-ink shadow-lift"
         style={{ animationDelay: "450ms", animationFillMode: "both" }}
       >
         Built for {n.eg}
@@ -143,7 +152,7 @@ export function WhatWeBuild() {
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <Head intro="Pick one to see it running for a real business." />
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
-          <ul className="lg:col-span-7">
+          <ul className="lg:col-span-5">
             {needs.map((n, j) => {
               const on = i === j;
               return (
@@ -177,7 +186,7 @@ export function WhatWeBuild() {
               );
             })}
           </ul>
-          <div className="relative isolate hidden lg:col-span-5 lg:block">
+          <div className="relative isolate hidden lg:col-span-7 lg:block">
             <Showpiece key={cur.key} n={cur} />
           </div>
         </div>
