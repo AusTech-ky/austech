@@ -1,6 +1,6 @@
 import { getServices } from "@/lib/content";
 import { ServiceShowcase } from "@/components/sections/service-showcase";
-import { IdeaBigList, IdeaIWant, IdeaStack } from "@/components/sections/service-ideas";
+import { IdeaBigList, IdeaIWant, IdeaSimple, IdeaStack } from "@/components/sections/service-ideas";
 import { Container, Section, SectionHeader } from "@/components/ui/layout";
 
 // Temporary page to compare "What we build" designs. Not for merge.
@@ -13,6 +13,8 @@ export default async function Preview() {
   const services = await getServices();
   return (
     <div className="pb-32 pt-16">
+      <Label>Option H: simple, in the style of the flip cards (words only, no pictures)</Label>
+      <div id="opt-h"><IdeaSimple /></div>
       <Label>Option A: current</Label>
       <Section tone="mist">
         <Container>
