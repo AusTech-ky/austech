@@ -14,7 +14,7 @@ export const reasons = [
 
 export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
   return (
-    <Section tone={tone}>
+    <Section tone={tone} className="bg-[linear-gradient(160deg,#e6eefc,#e9f5f2_50%,#fbf1e1)]">
       <Container>
         <Reveal className="mx-auto max-w-xl text-center">
           <h2 className="text-h2 font-semibold text-ink">
@@ -40,11 +40,11 @@ export function ReasonCards({ className }: { className?: string }) {
       {reasons.map(({ icon: Icon, ...r }, i) => (
         <Reveal as="li" key={r.title} delay={i * 90} className="zoom h-full">
           <div className="group relative isolate h-full rounded-card bg-white p-4 shadow-soft transition-[translate] duration-500 ease-[var(--ease-out-soft)] after:pointer-events-none after:absolute after:inset-0 after:-z-20 after:rounded-card after:opacity-0 after:shadow-lift after:transition-opacity after:duration-500 hover:-translate-y-1.5 hover:after:opacity-100 sm:p-6">
-            {/* A soft wash of the card's colour fades in from the icon's corner */}
+            {/* A soft wash of the card's colour from the icon's corner, stronger on hover */}
             <span
               aria-hidden
-              style={{ background: `radial-gradient(120% 90% at 0% 0%, ${r.color}24, transparent 70%)` }}
-              className="absolute inset-0 -z-10 rounded-card opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              style={{ background: `radial-gradient(120% 90% at 0% 0%, ${r.color}2e, transparent 70%)` }}
+              className="absolute inset-0 -z-10 rounded-card opacity-70 transition-opacity duration-500 group-hover:opacity-100"
             />
             <span
               style={{ background: r.color }}
