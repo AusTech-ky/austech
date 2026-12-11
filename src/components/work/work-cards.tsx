@@ -41,7 +41,7 @@ export function WorkCards({ projects, upcoming }: { projects: Project[]; upcomin
                   <h3 className="text-title text-ink">{p.name}</h3>
                   <p className="mt-0.5 text-label text-muted">{p.clientNamed ? `${p.client} · ${p.sector}` : p.sector}</p>
                 </div>
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-navy text-white transition-[transform,background-color] duration-300 group-hover:translate-x-0.5 group-hover:bg-sky">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-navy text-white transition-[translate,background-color] duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-1 group-hover:bg-sky">
                   <ArrowRight className="size-4" />
                 </span>
               </div>
