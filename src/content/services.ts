@@ -105,18 +105,18 @@ export const engagementModels = [
 export const process = [
   {
     title: "Understand",
-    description: "We learn how your business runs, where the friction is, and what a better outcome looks like.",
+    description: "We learn how you work and what's slowing you down.",
   },
   {
     title: "Design",
-    description: "Clickable prototypes and a clear plan, so you can see and shape the product before it's built.",
+    description: "You click through it and shape it before we build.",
   },
   {
     title: "Build",
-    description: "Short cycles with working software you can use as it grows. No six-month disappearing act.",
+    description: "You get working pieces every few weeks, not one big reveal.",
   },
   {
     title: "Evolve",
-    description: "Launch is the beginning. We measure, support and improve the product as your business changes.",
+    description: "We look after it and keep improving it as you grow.",
   },
 ];
