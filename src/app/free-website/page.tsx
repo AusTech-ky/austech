@@ -270,7 +270,7 @@ export default async function FreeWebsitePage() {
               <TiltCard
                 href="#apply"
                 light="rgb(255 255 255 / 0.14)"
-                className="rounded-[1.5rem] bg-[linear-gradient(150deg,#1e3a8a,#0f766e)] p-6 text-white shadow-lift sm:p-8"
+                className="rounded-[1.5rem] bg-[linear-gradient(150deg,#1e3a8a,#0f766e)] p-6 text-white shadow-soft sm:p-8"
               >
                 <p className="relative text-[0.85rem] font-medium text-white/70">Your website</p>
                 <p className="relative mt-3 origin-left text-[2.6rem] font-bold leading-none tracking-[-0.04em] transition-transform duration-300 group-hover:scale-105 sm:text-[3.25rem]">FREE</p>
@@ -471,7 +471,7 @@ export default async function FreeWebsitePage() {
           <Heading>Good questions.</Heading>
           <div className="mt-8 space-y-2.5 sm:mt-10 sm:space-y-3">
             {faqs.map((f) => (
-              <details key={f.q} className="group rounded-2xl bg-white px-5 ring-1 ring-line open:shadow-soft sm:px-6">
+              <details key={f.q} className="group rounded-2xl bg-white px-5 shadow-soft sm:px-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[1rem] font-medium text-ink sm:py-5 sm:text-[1.05rem] [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <Plus className="size-5 shrink-0 text-[#f2613f] transition-transform duration-200 group-open:rotate-45" />

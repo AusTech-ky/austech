@@ -28,7 +28,7 @@ export function WorkCards({ projects }: { projects: Project[] }) {
           <Reveal as="li" key={p.slug} delay={i * 70} className="w-[85%] shrink-0 snap-start sm:w-auto">
             <Link
               href={`/work/${p.slug}`}
-              className="group relative flex h-full flex-col rounded-[26px] bg-white p-2 shadow-[0_1px_2px_rgb(15_23_42/0.05),0_12px_32px_-16px_rgb(30_58_138/0.25)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[26px] after:opacity-0 after:shadow-[0_20px_44px_-18px_rgb(30_58_138/0.35)] after:transition-opacity after:duration-300 hover:after:opacity-100"
+              className="group relative flex h-full flex-col rounded-[26px] bg-white p-2 shadow-soft after:pointer-events-none after:absolute after:inset-0 after:rounded-[26px] after:opacity-0 after:shadow-lift after:transition-opacity after:duration-300 hover:after:opacity-100"
             >
               {/* The top of the real screen, big enough to read, rising slightly on hover */}
               <div className={cn("relative h-44 overflow-hidden rounded-[20px] px-5 pt-5", cardColours[p.accent])}>

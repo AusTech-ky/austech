@@ -49,7 +49,7 @@ export function FlipCard({
     >
       <span className="flip-inner relative block size-full">
         {/* Before: the headache, in the customer's own words */}
-        <span className={cn("flip-face absolute inset-0 isolate flex flex-col overflow-hidden rounded-[1.5rem] p-7 text-white sm:p-8", t.front)}>
+        <span className={cn("flip-face absolute inset-0 isolate flex flex-col overflow-hidden rounded-[1.5rem] p-7 shadow-soft text-white sm:p-8", t.front)}>
           <span className="font-[family-name:var(--font-display)] text-[1.35rem] font-semibold leading-snug tracking-[-0.02em]">
             &ldquo;{before}&rdquo;
           </span>
@@ -67,7 +67,7 @@ export function FlipCard({
         </span>
 
         {/* After */}
-        <span className={cn("flip-face flip-back absolute inset-0 flex flex-col rounded-[1.5rem] p-7 sm:p-8", t.back)}>
+        <span className={cn("flip-face flip-back absolute inset-0 flex flex-col rounded-[1.5rem] p-7 shadow-soft sm:p-8", t.back)}>
           <span className={cn("inline-flex items-center gap-2 text-label font-semibold", t.ink)}>
             <span className={cn("size-2.5 rounded-full", t.dot)} />
             After
