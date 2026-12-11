@@ -22,7 +22,7 @@ export function Process({ steps, tone = "paper" }: { steps: { title: string; des
           }
           intro="You see working software early and often, and you're part of every decision that shapes it."
         />
-        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {steps.map((s, i) => {
             const t = tones[i % tones.length];
             return (

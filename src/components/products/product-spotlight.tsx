@@ -158,10 +158,10 @@ export function ProductSpotlights({ products, header }: { products: Product[]; h
   const lit = products.filter((p) => p.spotlight);
   if (!lit.length) return null;
   return (
-    <section className="py-20 sm:py-28 lg:py-32">
+    <section className="py-14 sm:py-16 lg:py-20">
       <Container>
         {header}
-        <div className="mt-14 space-y-6 sm:mt-16">
+        <div className="mt-10 space-y-6">
           {lit.map((p) => (
             <ProductSpotlight key={p.slug} product={p} spotlight={p.spotlight!} />
           ))}

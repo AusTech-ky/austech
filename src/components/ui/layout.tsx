@@ -18,7 +18,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("py-20 sm:py-28 lg:py-32", tone === "canvas" && "bg-canvas", tone === "mist" && "bg-mist", className)}
+      className={cn("py-14 sm:py-16 lg:py-20", tone === "canvas" && "bg-canvas", tone === "mist" && "bg-mist", className)}
     >
       {children}
     </section>

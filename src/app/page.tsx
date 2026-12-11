@@ -83,7 +83,7 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      <div className="pt-20 sm:pt-28" />
+      <div className="pt-14 sm:pt-16" />
       <CtaBand />
     </>
   );

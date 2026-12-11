@@ -24,13 +24,13 @@ const cardColours: Record<Accent, string> = {
 export function WorkCards({ projects, upcoming }: { projects: Project[]; upcoming: Project[] }) {
   return (
     <>
-      <ul className="-mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5 [&::-webkit-scrollbar]:hidden">
+      <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5 [&::-webkit-scrollbar]:hidden">
         {projects.map((p, i) => (
           <Reveal as="li" key={p.slug} delay={i * 90} className="w-[85%] shrink-0 snap-start sm:w-auto">
             <Link
               href={`/work/${p.slug}`}
               className={cn(
-                "group relative flex h-full min-h-[25rem] flex-col overflow-hidden rounded-[26px] p-7 text-ink transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1 sm:p-8",
+                "group relative flex h-full min-h-[21rem] flex-col overflow-hidden rounded-[26px] p-7 text-ink transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1 sm:p-8",
                 cardColours[p.accent],
               )}
             >

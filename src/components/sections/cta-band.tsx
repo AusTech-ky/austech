@@ -15,10 +15,10 @@ export function CtaBand({
   body?: string;
 }) {
   return (
-    <section className="pb-20 sm:pb-28">
+    <section className="pb-14 sm:pb-20">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-16 text-center sm:px-12 sm:py-24">
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-12 text-center sm:px-12 sm:py-16">
             <div
               aria-hidden
               className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(96_165_250/0.28),transparent)]"

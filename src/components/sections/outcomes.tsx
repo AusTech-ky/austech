@@ -36,7 +36,7 @@ export function Outcomes() {
             We start with what you want to be different, and work backwards from there.
           </p>
         </Reveal>
-        <ul className="mt-14 grid gap-5 lg:grid-cols-3 lg:gap-6">
+        <ul className="mt-10 grid gap-5 lg:grid-cols-3 lg:gap-6">
           {outcomes.map((o, i) => (
             <Reveal as="li" key={o.title} delay={i * 90}>
               <FlipCard {...o} />

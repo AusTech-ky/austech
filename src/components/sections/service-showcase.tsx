@@ -1,60 +1,52 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Braces, Globe, LayoutDashboard, Plug, Workflow } from "lucide-react";
-import type { Service, ServiceKey } from "@/content/types";
+import type { MockupView, Service, ServiceKey } from "@/content/types";
+import { Mockup } from "@/components/mockups";
 import { cn } from "@/lib/cn";
 
 const icons = { globe: Globe, layout: LayoutDashboard, code: Braces, workflow: Workflow, plug: Plug } as const;
 
 /**
- * A real screen from our own work for each service. The wide screen is shown
- * zoomed in on one part (so it can be read), with the phone version beside it.
+ * A real screen from our own work for each service, drawn by the same
+ * crisp frames the case studies use (no re-encoded, upscaled screenshots).
  */
-const shots: Record<
-  ServiceKey,
-  { from: string; tint: string; dot: string; screen: string; focus: string; phone?: string }
-> = {
+const shots: Record<ServiceKey, { from: string; tint: string; dot: string; main: MockupView; phone?: MockupView }> = {
   "business-apps": {
     from: "Fuel Up",
     tint: "bg-[#fbf1dc]",
     dot: "bg-fuel",
-    screen: "/work/fuel-up/operator-desktop.jpg",
-    focus: "18% 0%",
-    phone: "/work/fuel-up/customer-mobile.jpg",
+    main: { product: "fuelup", view: "admin", frame: "browser" },
+    phone: { product: "fuelup", view: "mobile", frame: "phone" },
   },
   "bespoke-software": {
     from: "Furniture store",
     tint: "bg-[#f1ece4]",
     dot: "bg-[#b9a27c]",
-    screen: "/work/furniture-inventory/ipad-product.jpg",
-    focus: "0% 0%",
-    phone: "/work/furniture-inventory/phone-product.jpg",
+    main: { screenshot: "/work/furniture-inventory/ipad-product.jpg", alt: "", frame: "tablet" },
+    phone: { screenshot: "/work/furniture-inventory/phone-product.jpg", alt: "", frame: "phone" },
   },
   websites: {
     from: "Charter website",
     tint: "bg-[#e1f0ed]",
     dot: "bg-sea",
-    screen: "/work/19-north/desktop.jpg",
-    focus: "30% 20%",
-    phone: "/work/19-north/home-mobile.jpg",
+    main: { screenshot: "/work/19-north/desktop.jpg", alt: "", frame: "browser", address: "Charter website" },
+    phone: { screenshot: "/work/19-north/home-mobile.jpg", alt: "", frame: "phone" },
   },
   automation: {
+    from: "Swift",
+    tint: "bg-[#e6edfb]",
+    dot: "bg-swift",
+    main: { product: "swiftbooks", view: "review", frame: "browser" },
+  },
+  integrations: {
     from: "Roster",
     tint: "bg-[#fbe9e3]",
     dot: "bg-people",
-    screen: "/work/roster/pay-run-desktop.jpg",
-    focus: "20% 0%",
-    phone: "/work/roster/portal-mobile.jpg",
-  },
-  integrations: {
-    from: "Fuel Up",
-    tint: "bg-[#e6edfb]",
-    dot: "bg-swift",
-    screen: "/work/fuel-up/invoices-desktop.jpg",
-    focus: "22% 0%",
+    main: { screenshot: "/work/roster/pay-run-desktop.jpg", alt: "", frame: "browser", address: "manage.ky/payroll" },
+    phone: { screenshot: "/work/roster/portal-mobile.jpg", alt: "", frame: "phone" },
   },
 };
 
@@ -63,7 +55,7 @@ export function ServiceShowcase({ services }: { services: Service[] }) {
   const current = services[active];
 
   return (
-    <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">
+    <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
       {/* The list of services. Hover or tap one to see its example. */}
       <ul className="space-y-2 lg:col-span-5">
         {services.map((s, i) => {
@@ -143,27 +135,16 @@ export function ServiceShowcase({ services }: { services: Service[] }) {
 function Picture({ serviceKey }: { serviceKey: ServiceKey }) {
   const shot = shots[serviceKey];
   return (
-    <div className={cn("showcase-in relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8", shot.tint)}>
+    <div className={cn("showcase-in relative overflow-hidden rounded-[1.75rem] p-6 pb-10 sm:p-8 sm:pb-12", shot.tint)}>
       <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[0.78rem] font-medium text-ink-2">
         <span className={cn("size-1.5 rounded-full", shot.dot)} />
         {shot.from}
       </span>
-      <div className="relative mt-5 h-[300px] sm:h-[400px]">
-        {/* Wide screen, zoomed in so it can be read */}
-        <div className={cn("absolute inset-y-0 left-0 overflow-hidden rounded-2xl bg-white shadow-lift", shot.phone ? "right-[22%]" : "right-0")}>
-          <Image
-            src={shot.screen}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 560px, 90vw"
-            className="object-cover"
-            style={{ objectPosition: shot.focus, transform: "scale(1.35)", transformOrigin: shot.focus }}
-          />
-        </div>
-        {/* Phone */}
+      <div className={cn("relative mt-5", shot.phone && "pr-[16%]")}>
+        <Mockup view={shot.main} />
         {shot.phone && (
-          <div className="absolute bottom-[-12%] right-0 w-[36%] max-w-[190px] overflow-hidden rounded-[1.6rem] border-[5px] border-ink bg-ink shadow-lift">
-            <Image src={shot.phone} alt="" width={400} height={820} sizes="190px" className="h-auto w-full rounded-[1.2rem]" />
+          <div className="absolute -bottom-6 right-0 w-[26%]">
+            <Mockup view={shot.phone} />
           </div>
         )}
       </div>
