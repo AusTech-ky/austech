@@ -30,7 +30,7 @@ export function Outcomes() {
       <Container>
         <Reveal className="max-w-2xl">
           <h2 className="text-h2 font-semibold text-ink">
-            Sound <span className="accent-serif">familiar?</span>
+            Fix what <span className="accent-serif">slows you down</span>
           </h2>
           <p className="mt-5 text-lead text-muted">
             Flip a card to see what changes once it&apos;s fixed.
