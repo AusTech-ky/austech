@@ -139,15 +139,7 @@ export function WhatWeBuild() {
   const [i, setI] = useState(0);
   const cur = needs[i];
   return (
-    <section id="services" className="relative isolate mx-2 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#eef3fc,#f8f7f3)] py-14 sm:mx-4 sm:rounded-[2.75rem] sm:py-16 lg:py-20">
-      {/* A wash of the chosen service's colour drifts in from the right, so the background moves with the section. */}
-      {needs.map((x, j) => (
-        <div
-          key={x.key}
-          aria-hidden
-          className={cn("absolute inset-0 -z-10 transition-opacity duration-700 [mask-image:radial-gradient(ellipse_70%_90%_at_85%_50%,black,transparent_75%)]", x.soft, j === i ? "opacity-100" : "opacity-0")}
-        />
-      ))}
+    <section id="services" className="py-14 sm:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <Head intro="Pick one to see it running for a real business." />
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
@@ -158,7 +150,7 @@ export function WhatWeBuild() {
                 <li key={n.key}>
                   <div
                     onMouseEnter={() => setI(j)}
-                    className={cn("group flex items-baseline gap-5 rounded-2xl px-4 py-3.5 transition-colors sm:px-5", on && "bg-white/70")}
+                    className={cn("group flex items-baseline gap-5 rounded-2xl px-4 py-3.5 transition-colors sm:px-5", on && "bg-canvas")}
                   >
                     <span className="w-6 shrink-0 font-mono text-[0.8rem] text-muted">0{j + 1}</span>
                     <span className="flex-1">
