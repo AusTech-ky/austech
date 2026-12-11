@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarClock, Files, PhoneCall, RotateCw } from "lucide-react";
+import { RotateCw } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const tones = {
-  sun: { back: "bg-sun-soft", dot: "bg-sun", ink: "text-sun-ink", icon: Files },
-  sea: { back: "bg-sea-soft", dot: "bg-sea", ink: "text-sea", icon: PhoneCall },
-  coral: { back: "bg-coral-soft", dot: "bg-coral", ink: "text-coral", icon: CalendarClock },
+  sun: { back: "bg-sun-soft", dot: "bg-sun", ink: "text-sun-ink" },
+  sea: { back: "bg-sea-soft", dot: "bg-sea", ink: "text-sea" },
+  coral: { back: "bg-coral-soft", dot: "bg-coral", ink: "text-coral" },
 };
 
 /** Front backgrounds. "glow" matches the dark product panels, in each card's colour. */
@@ -52,7 +52,6 @@ export function FlipCard({
 }) {
   const [flipped, setFlipped] = useState(false);
   const t = tones[tone];
-  const Icon = t.icon;
   const f = fronts[variant][tone];
   return (
     <button
@@ -67,10 +66,7 @@ export function FlipCard({
         {/* Before: the headache, in the customer's own words */}
         <span className={cn("flip-face absolute inset-0 isolate flex flex-col overflow-hidden rounded-[1.5rem] p-7 sm:p-8", f.bg, f.dark ? "text-white" : "text-ink")}>
           {f.glow && <span aria-hidden className={cn("absolute inset-0 -z-10", f.glow)} />}
-          <span aria-hidden className={cn("grid size-12 place-items-center rounded-2xl", f.dark ? "bg-white/10" : "bg-white")}>
-            <Icon className={cn("size-[22px]", f.dark ? "text-white" : t.ink)} strokeWidth={1.8} />
-          </span>
-          <span className="mt-6 font-[family-name:var(--font-display)] text-[1.2rem] font-semibold leading-snug tracking-[-0.02em]">
+          <span className="font-[family-name:var(--font-display)] text-[1.35rem] font-semibold leading-snug tracking-[-0.02em]">
             &ldquo;{before}&rdquo;
           </span>
           <span
