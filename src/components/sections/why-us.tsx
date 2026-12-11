@@ -2,14 +2,13 @@ import { CalendarCheck, MapPin, MessageCircle, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
-import { cn } from "@/lib/cn";
 
 /** Why a local business would hire us: a short line each. */
 export const reasons = [
-  { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", tone: "bg-[linear-gradient(150deg,#f3f7ff,#dfe9fc)]", ink: "text-navy" },
-  { icon: MessageCircle, title: "No middlemen", line: "You talk to the people building it.", tone: "bg-[linear-gradient(150deg,#f2faf9,#d6eee9)]", ink: "text-sea" },
-  { icon: CalendarCheck, title: "Working in weeks", line: "Not a big reveal after six months.", tone: "bg-[linear-gradient(150deg,#fffaf0,#fbe8bf)]", ink: "text-sun-ink" },
-  { icon: ShieldCheck, title: "Here after launch", line: "We host it, fix it and keep improving it.", tone: "bg-[linear-gradient(150deg,#fff7f4,#f9dccf)]", ink: "text-coral" },
+  { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", color: "#1e3a8a" },
+  { icon: MessageCircle, title: "No middlemen", line: "You talk to the people building it.", color: "#0f766e" },
+  { icon: CalendarCheck, title: "Working in weeks", line: "Not a big reveal after six months.", color: "#e0961f" },
+  { icon: ShieldCheck, title: "Here after launch", line: "We host it, fix it and keep improving it.", color: "#f2613f" },
 ];
 
 export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
@@ -29,10 +28,19 @@ export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-8">
           {reasons.map(({ icon: Icon, ...r }, i) => (
             <Reveal as="li" key={r.title} delay={i * 80}>
-              <div className={cn("h-full rounded-[1.5rem] p-4 transition-transform duration-300 hover:-translate-y-1 sm:p-6", r.tone)}>
+              <div className="group relative isolate h-full rounded-card bg-white p-4 shadow-soft transition-[translate] duration-500 ease-[var(--ease-out-soft)] after:pointer-events-none after:absolute after:inset-0 after:-z-20 after:rounded-card after:opacity-0 after:shadow-lift after:transition-opacity after:duration-500 hover:-translate-y-1.5 hover:after:opacity-100 sm:p-6">
+                {/* A soft wash of the card's colour from the icon's corner, a little stronger on hover */}
+                <span
+                  aria-hidden
+                  style={{ background: `radial-gradient(120% 90% at 0% 0%, ${r.color}24, transparent 70%)` }}
+                  className="absolute inset-0 -z-10 rounded-card opacity-80 transition-opacity duration-500 group-hover:opacity-100"
+                />
                 <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white">
-                    <Icon className={cn("size-5", r.ink)} strokeWidth={1.8} />
+                  <span
+                    style={{ background: r.color }}
+                    className="grid size-10 shrink-0 place-items-center rounded-xl text-white transition-transform duration-500 ease-[cubic-bezier(0.34,1.5,0.64,1)] group-hover:scale-110"
+                  >
+                    <Icon className="size-5" strokeWidth={1.8} />
                   </span>
                   <h3 className="text-title text-ink">{r.title}</h3>
                 </div>
