@@ -40,7 +40,7 @@ export function FlipCard({
       <span className="flip-inner relative block size-full">
         {/* Before: the headache, in the customer's own words, on navy */}
         <span className="flip-face absolute inset-0 flex flex-col overflow-hidden rounded-[1.5rem] bg-navy-deep p-7 text-white sm:p-8">
-          <span aria-hidden className={cn("relative grid size-12 place-items-center rounded-2xl", t.dot)}>
+          <span aria-hidden className="relative grid size-12 place-items-center rounded-2xl bg-white/10">
             <Icon className="size-[22px] text-white" strokeWidth={1.8} />
           </span>
           <span className="relative mt-6 font-[family-name:var(--font-display)] text-[1.2rem] font-semibold leading-snug tracking-[-0.02em]">
