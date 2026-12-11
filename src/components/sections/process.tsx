@@ -17,10 +17,10 @@ export function Process({ steps, tone = "paper" }: { steps: { title: string; des
         <SectionHeader
           title={
             <>
-              How a project <span className="accent-serif">goes</span>
+              From idea to <span className="accent-serif">up and running</span>
             </>
           }
-          intro="You see working software early and often, and you're part of every decision that shapes it."
+          intro="You see it working early, and you have a say at every step."
         />
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {steps.map((s, i) => {
