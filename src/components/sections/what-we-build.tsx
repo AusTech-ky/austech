@@ -6,6 +6,7 @@ import { ArrowRight, Braces, Check, Globe, LayoutDashboard, Plug, Workflow } fro
 import type { MockupView, ServiceKey } from "@/content/types";
 import { Mockup } from "@/components/mockups";
 import { PhoneFrame } from "@/components/mockups/frames";
+import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
 
 type Need = {
@@ -135,13 +136,13 @@ export function WhatWeBuild() {
   return (
     <section id="services" className="py-14 sm:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <Head intro="Websites, apps and software made around how your business works, so your team spends less time on admin and your customers get a smoother experience." />
+        <Reveal><Head intro="Websites, apps and software made around how your business works, so your team spends less time on admin and your customers get a smoother experience." /></Reveal>
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
           <ul className="lg:col-span-5">
             {needs.map((n, j) => {
               const on = i === j;
               return (
-                <li key={n.key}>
+                <Reveal as="li" key={n.key} delay={j * 80}>
                   <div
                     onMouseEnter={() => setI(j)}
                     className={cn("group flex items-baseline gap-5 rounded-2xl px-4 py-3.5 transition-colors sm:px-5", on && n.soft)}
@@ -167,13 +168,13 @@ export function WhatWeBuild() {
                     </span>
                   </div>
                   {on && <Showpiece n={n} className="mt-2 lg:hidden" />}
-                </li>
+                </Reveal>
               );
             })}
           </ul>
-          <div className="relative isolate hidden lg:col-span-7 lg:block">
+          <Reveal delay={150} className="relative isolate hidden lg:col-span-7 lg:block">
             <Showpiece key={cur.key} n={cur} />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
