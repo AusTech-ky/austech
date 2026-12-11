@@ -62,7 +62,7 @@ export default async function HomePage() {
               }
               intro="Things we've designed and built for local businesses, in use by their staff and customers today."
             />
-            <Button href="/work" variant="secondary" arrow className="self-start sm:self-auto">
+            <Button href="/work" arrow className="self-start sm:self-auto">
               All work
             </Button>
           </div>
