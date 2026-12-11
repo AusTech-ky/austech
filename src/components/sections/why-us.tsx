@@ -15,20 +15,15 @@ export const reasons = [
 export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
   return (
     <Section tone={tone}>
-      <Container className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="lg:col-span-4">
+      <Container>
+        <Reveal className="mx-auto max-w-xl text-center">
           <h2 className="text-h2 font-semibold text-ink">
             Why businesses <span className="accent-serif">hire us</span>
           </h2>
-          <p className="mt-3 max-w-sm text-lead text-muted">A local team that designs, builds and looks after your software.</p>
-          <Button href="/contact" size="lg" arrow className="mt-8 max-lg:hidden">
-            Discuss your project
-          </Button>
+          <p className="mt-3 text-lead text-muted">A local team that designs, builds and looks after your software.</p>
         </Reveal>
-        {/* A compact 2x2 on phones; roomier cards from sm up. */}
-        <ReasonCards className="lg:col-span-8" />
-        {/* On phones and tablets the button follows the reasons. */}
-        <div className="lg:hidden">
+        <ReasonCards className="mt-10 lg:grid-cols-4" />
+        <div className="mt-8 flex justify-center">
           <Button href="/contact" size="lg" arrow>
             Discuss your project
           </Button>
@@ -38,24 +33,26 @@ export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
   );
 }
 
-/** The four reason cards. Shared with the layout options on /why-preview. */
+/** The four reasons, as cards like the "Everything you need" ones on the free website page. */
 export function ReasonCards({ className }: { className?: string }) {
   return (
     <ul className={cn("grid grid-cols-2 gap-3 sm:gap-4", className)}>
       {reasons.map(({ icon: Icon, ...r }, i) => (
-        <Reveal as="li" key={r.title} delay={i * 80}>
-          <div className="group relative isolate h-full rounded-card p-4 shadow-soft transition-[translate] duration-500 ease-[var(--ease-out-soft)] after:pointer-events-none after:absolute after:inset-0 after:-z-20 after:rounded-card after:opacity-0 after:shadow-lift after:transition-opacity after:duration-500 hover:-translate-y-1.5 hover:after:opacity-100 sm:p-6">
-            {/* The same soft gradient as the selected row in "What we build" */}
-            <span aria-hidden style={{ background: `linear-gradient(150deg, ${r.soft})` }} className="absolute inset-0 -z-10 rounded-card" />
-            <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
-              <span
-                style={{ background: `linear-gradient(140deg, ${r.color}b3, ${r.color})` }}
-                className="grid size-10 shrink-0 place-items-center rounded-xl text-white transition-transform duration-500 ease-[cubic-bezier(0.34,1.5,0.64,1)] group-hover:scale-110"
-              >
-                <Icon className="size-5" strokeWidth={1.8} />
-              </span>
-              <h3 className="text-title text-ink">{r.title}</h3>
-            </div>
+        <Reveal as="li" key={r.title} delay={i * 90} className="zoom h-full">
+          <div className="group relative isolate h-full rounded-card bg-white p-4 shadow-soft transition-[translate] duration-500 ease-[var(--ease-out-soft)] after:pointer-events-none after:absolute after:inset-0 after:-z-20 after:rounded-card after:opacity-0 after:shadow-lift after:transition-opacity after:duration-500 hover:-translate-y-1.5 hover:after:opacity-100 sm:p-6">
+            {/* A soft wash of the card's colour fades in from the icon's corner */}
+            <span
+              aria-hidden
+              style={{ background: `radial-gradient(120% 90% at 0% 0%, ${r.color}24, transparent 70%)` }}
+              className="absolute inset-0 -z-10 rounded-card opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            />
+            <span
+              style={{ background: r.color }}
+              className="grid size-10 place-items-center rounded-xl text-white transition-transform duration-500 ease-[cubic-bezier(0.34,1.5,0.64,1)] group-hover:scale-110 sm:size-12 sm:rounded-2xl"
+            >
+              <Icon className="size-5 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-0.5" strokeWidth={1.8} />
+            </span>
+            <h3 className="mt-4 text-title text-ink sm:mt-6">{r.title}</h3>
             <p className="mt-1.5 text-body text-ink-2 sm:mt-2">{r.line}</p>
           </div>
         </Reveal>
