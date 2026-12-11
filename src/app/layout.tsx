@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { site } from "@/content/site";
 import { Header } from "@/components/layout/header";
@@ -7,10 +6,10 @@ import { Footer } from "@/components/layout/footer";
 import { CookieBanner } from "@/components/layout/cookie-banner";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// All fonts are stored with the site (variable fonts, latin, SIL Open Font License) so the build never fetches them.
+const geistSans = localFont({ src: "./fonts/geist-latin.woff2", variable: "--font-geist-sans", weight: "100 900", display: "swap" });
+const geistMono = localFont({ src: "./fonts/geist-mono-latin.woff2", variable: "--font-geist-mono", weight: "100 900", display: "swap" });
 /* Headings: the logo is set in Segoe UI, which can't be served on the web; Open Sans is its closest free match. */
-// Open Sans is stored with the site (variable font, latin, SIL Open Font License) so the build never fetches it.
 const openSans = localFont({
   src: "./fonts/open-sans-latin.woff2",
   variable: "--font-open-sans",
