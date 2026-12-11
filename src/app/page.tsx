@@ -1,4 +1,4 @@
-import { getCaseStudies, getFeaturedProjects, getProcess, getProducts } from "@/lib/content";
+import { getCaseStudies, getProcess, getProducts } from "@/lib/content";
 import { Hero } from "@/components/sections/hero";
 import { Outcomes } from "@/components/sections/outcomes";
 import { WhatWeBuild } from "@/components/sections/what-we-build";
@@ -11,8 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Container, Section, SectionHeader } from "@/components/ui/layout";
 
 export default async function HomePage() {
-  const [featured, caseStudies, products, steps] = await Promise.all([
-    getFeaturedProjects(),
+  const [caseStudies, products, steps] = await Promise.all([
     getCaseStudies(),
     getProducts(),
     getProcess(),
