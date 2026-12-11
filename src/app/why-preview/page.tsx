@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
-import { WhyA, WhyB, WhyC } from "@/components/sections/why-ideas";
-import { WhyUs } from "@/components/sections/why-us";
+import { WhyNumbers, WhyStrip, WhyType } from "@/components/sections/why-ideas";
+import { WhyInteractive } from "@/components/sections/why-interactive";
+import { Hero } from "@/components/sections/hero";
 
 export const metadata: Metadata = { title: "Why us: options", robots: { index: false } };
 
-function Label({ children, first }: { children: React.ReactNode; first?: boolean }) {
+function Label({ children }: { children: React.ReactNode }) {
   return (
-    <div className={first ? "mx-auto max-w-[1200px] px-5 pt-28 sm:px-8" : "mx-auto max-w-[1200px] px-5 pt-10 sm:px-8"}>
+    <div className="mx-auto max-w-[1200px] px-5 pt-12 sm:px-8">
       <span className="rounded-full bg-navy px-3 py-1 text-label font-semibold text-white">{children}</span>
     </div>
   );
 }
 
-/** Temporary page for choosing a layout for "Why businesses hire us". */
+/** Temporary page for choosing a layout for "Why businesses hire us". All use the current wording. */
 export default function WhyPreview() {
   return (
     <>
-      <Label first>Now</Label>
-      <WhyUs />
-      <Label>A: new words, one colour band, no cards</Label>
-      <WhyA />
-      <Label>B: new words, open list with big icons</Label>
-      <WhyB />
-      <Label>C: new words, dark heading panel with colour strips</Label>
-      <WhyC />
+      <Hero />
+      <WhyStrip />
+      <Label>E: big coloured type</Label>
+      <WhyType />
+      <Label>F: one sentence, hover or tap a phrase</Label>
+      <WhyInteractive />
+      <Label>G: big gradient numbers</Label>
+      <WhyNumbers />
     </>
   );
 }

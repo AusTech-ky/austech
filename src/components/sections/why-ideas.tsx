@@ -2,18 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
 import { reasons as current } from "./why-us";
-
-/** Fresh words for the options; same icons and colours as now. */
-const words = [
-  { title: "We're on the island", line: "Meet in person, any week." },
-  { title: "One team, start to finish", line: "The people you talk to are the people building it." },
-  { title: "Something to try in weeks", line: "You test real software early, not slides." },
-  { title: "We stay after launch", line: "Hosting, fixes and updates are on us." },
-];
-const reasons = current.map((r, i) => ({ ...r, ...words[i] }));
-const intro = "A small team in Grand Cayman. You deal with us from the first chat to years after launch.";
-
-/** Layout ideas for "Why businesses hire us", shown side by side on /why-preview. Same words and colours. */
+const reasons = current;
 
 function Tile({ r, size = "md" }: { r: (typeof reasons)[number]; size?: "md" | "lg" }) {
   const Icon = r.icon;
@@ -27,59 +16,34 @@ function Tile({ r, size = "md" }: { r: (typeof reasons)[number]; size?: "md" | "
   );
 }
 
-function Title() {
+function Title({ className = "" }: { className?: string }) {
   return (
-    <h2 className="text-h2 font-semibold text-ink">
-      Made here, <span className="accent-serif">looked after here</span>
+    <h2 className={`text-h2 font-semibold text-ink ${className}`}>
+      Why businesses <span className="accent-serif">hire us</span>
     </h2>
   );
 }
+const intro = "A local team that designs, builds and looks after your software.";
 
-/** A: centred heading, four open columns with no cards, on one soft multi-colour band. */
-export function WhyA() {
+/** E: big coloured type. Each reason is a large phrase in its colour, its line underneath. No boxes. */
+export function WhyType() {
   return (
     <Section>
       <Container>
-        <Reveal className="mx-auto max-w-xl text-center">
+        <Reveal className="max-w-xl">
           <Title />
           <p className="mt-3 text-lead text-muted">{intro}</p>
         </Reveal>
-        <div className="mt-10 rounded-[2rem] bg-[linear-gradient(100deg,#e3ebfb,#dcefeb_35%,#fbeccb_68%,#fbe1d6)] p-6 shadow-soft sm:p-10">
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-            {reasons.map((r, i) => (
-              <Reveal as="li" key={r.title} delay={i * 80}>
-                <Tile r={r} />
-                <h3 className="mt-4 text-title text-ink">{r.title}</h3>
-                <p className="mt-1.5 text-body text-ink-2">{r.line}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
-/** B: heading on the left; on the right, a plain list where each reason is one row with a big icon. */
-export function WhyB() {
-  return (
-    <Section>
-      <Container className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="lg:col-span-5">
-          <Title />
-          <p className="mt-3 max-w-sm text-lead text-muted">{intro}</p>
-          <Button href="/contact" size="lg" arrow className="mt-8 max-lg:hidden">
-            Discuss your project
-          </Button>
-        </Reveal>
-        <ul className="grid gap-6 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-9 lg:col-span-7">
+        <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((r, i) => (
-            <Reveal as="li" key={r.title} delay={i * 80} className="flex gap-4">
-              <Tile r={r} size="lg" />
-              <div>
-                <h3 className="text-title text-ink">{r.title}</h3>
-                <p className="mt-1 text-body text-ink-2">{r.line}</p>
-              </div>
+            <Reveal as="li" key={r.title} delay={i * 80}>
+              <h3
+                style={{ backgroundImage: `linear-gradient(120deg, ${r.color}, ${r.color}99)` }}
+                className="bg-clip-text font-[family-name:var(--font-display)] text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-transparent sm:text-[2.3rem]"
+              >
+                {r.title}
+              </h3>
+              <p className="mt-3 text-body text-ink-2">{r.line}</p>
             </Reveal>
           ))}
         </ul>
@@ -88,35 +52,62 @@ export function WhyB() {
   );
 }
 
-/** C: the heading sits on a dark navy panel; the four reasons run beside it as colour-washed strips. */
-export function WhyC() {
+/** G: big gradient numbers. A numbered list read left to right, the number carrying the colour. */
+export function WhyNumbers() {
   return (
     <Section>
+      <Container className="grid gap-10 lg:grid-cols-12">
+        <Reveal className="lg:col-span-4">
+          <Title />
+          <p className="mt-3 max-w-sm text-lead text-muted">{intro}</p>
+          <Button href="/contact" size="lg" arrow className="mt-8 max-lg:hidden">
+            Discuss your project
+          </Button>
+        </Reveal>
+        <ol className="grid grid-cols-2 gap-x-8 gap-y-8 lg:col-span-8">
+          {reasons.map((r, i) => (
+            <Reveal as="li" key={r.title} delay={i * 80} className="flex gap-4">
+              <span
+                style={{ backgroundImage: `linear-gradient(160deg, ${r.color}, ${r.color}55)` }}
+                className="bg-clip-text font-[family-name:var(--font-display)] text-[3rem] font-bold leading-none tracking-[-0.05em] text-transparent sm:text-[4rem]"
+              >
+                0{i + 1}
+              </span>
+              <span className="pt-1 sm:pt-2">
+                <h3 className="text-title text-ink">{r.title}</h3>
+                <p className="mt-1 text-body text-ink-2">{r.line}</p>
+              </span>
+            </Reveal>
+          ))}
+        </ol>
+      </Container>
+    </Section>
+  );
+}
+
+/** D: the reasons as the last strip of the dark hero, so the hero runs straight into them. Old wording. */
+export function WhyStrip() {
+  return (
+    <section className="relative isolate overflow-hidden bg-[#0b1220] pb-12 sm:pb-14">
+      <span aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_120%_at_20%_100%,rgb(30_58_138/0.45),transparent_70%)]" />
       <Container>
-        <div className="grid overflow-hidden rounded-[2rem] shadow-soft lg:grid-cols-12">
-          <Reveal className="relative isolate bg-[#0b1430] p-8 text-white sm:p-10 lg:col-span-5">
-            <span aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_70%_at_100%_0%,rgb(96_165_250/0.35),transparent_70%),radial-gradient(ellipse_70%_60%_at_0%_100%,rgb(20_184_166/0.3),transparent_70%)]" />
-            <h2 className="text-h2 font-semibold text-white">
-              Made here, <span className="accent-serif">looked after here</span>
+        <div className="grid gap-8 rounded-[1.75rem] bg-white/[0.04] p-6 sm:p-8 lg:grid-cols-[13rem_repeat(4,1fr)] lg:gap-8">
+          <Reveal>
+            <h2 className="font-[family-name:var(--font-display)] text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-white">
+              Why businesses <span className="accent-serif text-sky">hire us</span>
             </h2>
-            <p className="mt-3 max-w-sm text-lead text-white/70">{intro}</p>
-            <Button href="/contact" size="lg" arrow className="mt-8 bg-white! text-navy!">
-              Discuss your project
-            </Button>
           </Reveal>
-          <ul className="grid grid-cols-2 lg:col-span-7">
-            {reasons.map((r, i) => (
+          <ul className="contents max-lg:grid max-lg:grid-cols-2 max-lg:gap-6">
+            {current.map((r, i) => (
               <Reveal as="li" key={r.title} delay={i * 80}>
-                <div style={{ background: `linear-gradient(150deg, ${r.soft})` }} className="h-full p-4 sm:p-8">
-                  <Tile r={r} />
-                  <h3 className="mt-4 text-title text-ink">{r.title}</h3>
-                  <p className="mt-1.5 text-body text-ink-2">{r.line}</p>
-                </div>
+                <Tile r={r} />
+                <h3 className="mt-3 text-title text-white">{r.title}</h3>
+                <p className="mt-1 text-body text-white/60">{r.line}</p>
               </Reveal>
             ))}
           </ul>
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }
