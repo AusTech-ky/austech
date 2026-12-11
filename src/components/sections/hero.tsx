@@ -57,7 +57,7 @@ export function Hero() {
               />
             </h1>
 
-            <p className="enter mt-6 max-w-[34rem] text-[1rem] font-light leading-relaxed text-white/65" style={d(160)}>
+            <p className="enter mt-4 max-w-[34rem] text-[1rem] font-light leading-relaxed text-white/65" style={d(160)}>
               <span className="sm:hidden">
                 Bespoke software, apps and websites for growing businesses.
               </span>

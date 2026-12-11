@@ -20,7 +20,7 @@ export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
           <h2 className="text-h2 font-semibold text-ink">
             Why businesses <span className="accent-serif">hire us</span>
           </h2>
-          <p className="mt-5 max-w-sm text-lead text-muted">A local team that designs, builds and looks after your software.</p>
+          <p className="mt-3 max-w-sm text-lead text-muted">A local team that designs, builds and looks after your software.</p>
           <Button href="/contact" size="lg" arrow className="mt-8">
             Discuss your project
           </Button>

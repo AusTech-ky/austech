@@ -32,7 +32,7 @@ export function Outcomes() {
           <h2 className="text-h2 font-semibold text-ink">
             Fix what <span className="accent-serif">slows you down</span>
           </h2>
-          <p className="mt-5 text-lead text-muted">
+          <p className="mt-3 text-lead text-muted">
             We start with what you want to be different, and work backwards from there.
           </p>
         </Reveal>

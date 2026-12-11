@@ -50,7 +50,7 @@ export function SectionHeader({
       )}
     >
       <h2 className="text-h2 font-semibold text-ink">{title}</h2>
-      {intro && <p className="mt-5 text-lead text-muted">{intro}</p>}
+      {intro && <p className="mt-3 text-lead text-muted">{intro}</p>}
       {children}
     </div>
   );
