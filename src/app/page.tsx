@@ -1,7 +1,7 @@
-import { getCaseStudies, getFeaturedProjects, getProcess, getProducts, getServices } from "@/lib/content";
+import { getCaseStudies, getFeaturedProjects, getProcess, getProducts } from "@/lib/content";
 import { Hero } from "@/components/sections/hero";
 import { Outcomes } from "@/components/sections/outcomes";
-import { ServiceShowcase } from "@/components/sections/service-showcase";
+import { WhatWeBuild } from "@/components/sections/what-we-build";
 import { Process } from "@/components/sections/process";
 import { WhyUs } from "@/components/sections/why-us";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -11,11 +11,10 @@ import { Button } from "@/components/ui/button";
 import { Container, Section, SectionHeader } from "@/components/ui/layout";
 
 export default async function HomePage() {
-  const [featured, caseStudies, products, services, steps] = await Promise.all([
+  const [featured, caseStudies, products, steps] = await Promise.all([
     getFeaturedProjects(),
     getCaseStudies(),
     getProducts(),
-    getServices(),
     getProcess(),
   ]);
   // Products with a panel up top aren't shown again in the work list.
@@ -27,19 +26,7 @@ export default async function HomePage() {
     <>
       <Hero />
       <Outcomes />
-      <Section tone="mist" id="services">
-        <Container>
-          <SectionHeader
-            title={
-              <>
-                What we <span className="accent-serif">build</span>
-              </>
-            }
-            intro="Anything from a website that brings in enquiries to the system your whole team runs on. Pick one to see real work."
-          />
-          <ServiceShowcase services={services} />
-        </Container>
-      </Section>
+      <WhatWeBuild />
       <Process steps={steps} />
 
       {/* Products */}

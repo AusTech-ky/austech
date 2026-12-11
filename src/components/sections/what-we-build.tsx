@@ -134,91 +134,58 @@ function Head({ dark, title, intro }: { dark?: boolean; title?: React.ReactNode;
   );
 }
 
-/** E: "I want…" Visitors pick what they want; we show what we'd build. */
-export function IdeaIWant() {
-  const [i, setI] = useState(0);
-  const n = needs[i];
-  return (
-    <section className="relative isolate overflow-hidden py-14 sm:py-16 lg:py-20">
-      {needs.map((x, j) => (
-        <div key={x.key} aria-hidden className={cn("absolute inset-0 -z-10 transition-opacity duration-700", x.soft, j === i ? "opacity-100" : "opacity-0")} />
-      ))}
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-paper to-transparent" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-paper to-transparent" />
-      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <Head intro="Pick what you want. We'll show you what we'd build." />
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="text-[1.3rem] font-semibold tracking-[-0.02em] text-ink sm:text-[1.5rem]">
-              I want <span className={cn("transition-colors", n.ink)}>{n.want}</span>
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {needs.map((x, j) => (
-                <button
-                  key={x.key}
-                  type="button"
-                  onClick={() => setI(j)}
-                  onMouseEnter={() => setI(j)}
-                  className={cn("rounded-full px-3.5 py-1.5 text-[0.85rem] font-medium transition-colors", j === i ? x.chip + " font-semibold" : "bg-white text-ink-2 hover:bg-white/70")}
-                >
-                  {x.want}
-                </button>
-              ))}
-            </div>
-            <div key={n.key} className="showcase-in mt-8">
-              <h3 className="text-[1.4rem] font-semibold tracking-[-0.02em] text-ink">{n.title}</h3>
-              <p className="mt-2 max-w-md text-[1rem] font-light text-ink-2">{n.line}</p>
-              <Link href={`/services#${n.key}`} className="mt-4 inline-flex items-center gap-1.5 text-[0.92rem] font-semibold text-ink">
-                How we do it <ArrowRight className="size-4" />
-              </Link>
-            </div>
-          </div>
-          <Showpiece key={n.key} n={n} className="lg:col-span-5" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** F: big type list. Hovering a row brings its phone up beside it. */
-export function IdeaBigList() {
+/** What we build: the services in big type; hover or tap one to see it running for a real business. */
+export function WhatWeBuild() {
   const [i, setI] = useState(0);
   const cur = needs[i];
   return (
-    <section className="py-14 sm:py-16 lg:py-20">
+    <section id="services" className="relative isolate mx-2 overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,#eef3fc,#f8f7f3)] py-14 sm:mx-4 sm:rounded-[2.75rem] sm:py-16 lg:py-20">
+      {/* A wash of the chosen service's colour drifts in from the right, so the background moves with the section. */}
+      {needs.map((x, j) => (
+        <div
+          key={x.key}
+          aria-hidden
+          className={cn("absolute inset-0 -z-10 transition-opacity duration-700 [mask-image:radial-gradient(ellipse_70%_90%_at_85%_50%,black,transparent_75%)]", x.soft, j === i ? "opacity-100" : "opacity-0")}
+        />
+      ))}
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <Head intro="Hover one to see it running for a real business." />
+        <Head intro="Pick one to see it running for a real business." />
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
           <ul className="lg:col-span-7">
             {needs.map((n, j) => {
               const on = i === j;
               return (
                 <li key={n.key}>
-                  <Link
-                    href={`/services#${n.key}`}
+                  <div
                     onMouseEnter={() => setI(j)}
-                    onFocus={() => setI(j)}
-                    className={cn("group flex items-baseline gap-5 rounded-2xl px-4 py-3.5 transition-colors sm:px-5", on && "bg-canvas")}
+                    className={cn("group flex items-baseline gap-5 rounded-2xl px-4 py-3.5 transition-colors sm:px-5", on && "bg-white/70")}
                   >
                     <span className="w-6 shrink-0 font-mono text-[0.8rem] text-muted">0{j + 1}</span>
                     <span className="flex-1">
-                      <span className={cn("block text-[1.8rem] font-semibold leading-tight tracking-[-0.03em] transition-colors sm:text-[2.2rem]", on ? n.ink : "text-ink")}>
+                      <button
+                        type="button"
+                        aria-expanded={on}
+                        onClick={() => setI(j)}
+                        className={cn("block text-left text-[1.8rem] font-semibold leading-tight tracking-[-0.03em] transition-colors sm:text-[2.2rem]", on ? n.ink : "text-ink")}
+                      >
                         {n.title}
-                      </span>
+                      </button>
                       <span className={cn("grid transition-[grid-template-rows] duration-500", on ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                         <span className="overflow-hidden">
                           <span className="block pt-1.5 text-[0.98rem] font-light text-ink-2">{n.line}</span>
+                          <Link href={`/services#${n.key}`} tabIndex={on ? 0 : -1} className="mt-2 inline-flex items-center gap-1.5 text-[0.9rem] font-semibold text-ink">
+                            How we do it <ArrowRight className="size-4" />
+                          </Link>
                         </span>
                       </span>
                     </span>
-                    <ArrowRight className={cn("size-5 shrink-0 self-center transition-all", on ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0")} />
-                  </Link>
+                  </div>
+                  {on && <Showpiece n={n} className="mt-2 lg:hidden" />}
                 </li>
               );
             })}
           </ul>
           <div className="relative isolate hidden lg:col-span-5 lg:block">
-            <div aria-hidden className={cn("absolute -inset-10 -z-10 rounded-full opacity-90 blur-3xl transition-colors duration-700", cur.soft)} />
             <Showpiece key={cur.key} n={cur} />
           </div>
         </div>
@@ -227,63 +194,3 @@ export function IdeaBigList() {
   );
 }
 
-/** G: a dark scene. The parts of a business we build; pick one to see it. */
-export function IdeaStack() {
-  const [i, setI] = useState(0);
-  const order = needs.slice(0, 4);
-  const n = order[i];
-  return (
-    <section className="relative isolate mx-2 overflow-hidden rounded-[2rem] bg-[#0b1220] py-14 sm:mx-4 sm:rounded-[2.75rem] sm:py-16 lg:py-20">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_85%_10%,rgb(30_58_138/0.9),transparent_70%),radial-gradient(ellipse_45%_55%_at_5%_95%,rgb(20_184_166/0.22),transparent_70%),radial-gradient(ellipse_35%_45%_at_60%_100%,rgb(242_97_63/0.14),transparent_70%)]" />
-      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <Head dark intro="Start with one. Add the rest when you're ready." />
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <ol className="space-y-2">
-              {order.map((x, j) => {
-                const Icon = x.icon;
-                const on = j === i;
-                return (
-                  <li key={x.key}>
-                    <button
-                      type="button"
-                      onClick={() => setI(j)}
-                      onMouseEnter={() => setI(j)}
-                      className={cn("flex w-full items-start gap-4 rounded-2xl p-4 pr-5 text-left transition-colors duration-300", on ? "bg-white/[0.1]" : "hover:bg-white/[0.05]")}
-                    >
-                      <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", x.chip)}>
-                        <Icon className="size-5" strokeWidth={1.8} />
-                      </span>
-                      <span className="pt-2">
-                        <span className="block text-[1.2rem] font-semibold leading-none tracking-[-0.01em] text-white">{x.title}</span>
-                        <span className={cn("grid transition-[grid-template-rows] duration-500", on ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
-                          <span className="overflow-hidden">
-                            <span className="block pt-2 text-[0.95rem] font-light text-white/65">{x.line}</span>
-                          </span>
-                        </span>
-                      </span>
-                    </button>
-                    {on && (
-                      <div className="relative isolate mt-2 lg:hidden">
-                        <div aria-hidden className={cn("absolute inset-0 -z-10", x.glow)} />
-                        <Showpiece n={x} />
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-            <p className="mt-6 pl-4 text-[0.95rem] font-light text-white/60">
-              Something else in mind?{" "}
-              <Link href="/services#bespoke-software" className="font-semibold text-white">We build custom software too.</Link>
-            </p>
-          </div>
-          <div className="relative isolate hidden lg:col-span-6 lg:block">
-            <div aria-hidden className={cn("absolute -inset-10 -z-10 transition-opacity duration-700", n.glow)} />
-            <Showpiece key={n.key} n={n} />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
