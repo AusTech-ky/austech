@@ -10,10 +10,10 @@ const cards = [
 ];
 
 const variants = [
-  ["a", "navy", "Current: navy, icon on top"],
-  ["b", "tint", "Soft colour front, icon beside the label (matches Why us)"],
-  ["c", "white", "White card, coloured icon beside the label"],
-  ["d", "navy-inline", "Navy, icon beside the label, round flip button"],
+  ["a", "navy", "Current: solid navy"],
+  ["b", "glow", "Dark with a glow in each card's colour (like the Fuel Up and Roster panels)"],
+  ["c", "brand", "Dark with a navy-to-sky glow (like the hero)"],
+  ["d", "soft", "Light gradient in each card's colour"],
 ] as const;
 
 export default function Preview() {
