@@ -39,6 +39,8 @@ export default async function HomePage() {
           <ServiceShowcase services={services} />
         </Container>
       </Section>
+      <Process steps={steps} />
+
       {/* Products */}
       <ProductSpotlights
         products={products}
@@ -78,8 +80,6 @@ export default async function HomePage() {
           <WorkCards projects={live} upcoming={upcoming} />
         </Container>
       </Section>
-
-      <Process steps={steps} />
 
       <CtaBand
         withReasons
