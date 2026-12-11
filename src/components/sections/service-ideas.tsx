@@ -164,57 +164,197 @@ export function IdeaBigList() {
   );
 }
 
-/** G: how it fits together. One business, the layers we can build, start with any of them. */
-export function IdeaStack() {
-  const [i, setI] = useState(1);
-  const order = [needs[0], needs[1], needs[2], needs[3]];
+/** Small coded scenes for G: what each part looks like in use, drawn crisp at any size. */
+function Pop({ i, className, children }: { i: number; className?: string; children: React.ReactNode }) {
+  return (
+    <div className={cn("showcase-in", className)} style={{ animationDelay: `${i * 120}ms`, animationFillMode: "both" }}>
+      {children}
+    </div>
+  );
+}
+
+function SceneWebsite() {
+  return (
+    <div className="relative">
+      <Pop i={0} className="overflow-hidden rounded-2xl bg-white text-ink shadow-lift">
+        <div className="flex items-center justify-between bg-[linear-gradient(120deg,#0f766e,#14b8a6)] px-5 py-4 text-white">
+          <span className="text-[0.95rem] font-semibold">Sunset Charters</span>
+          <span className="rounded-full bg-white px-3 py-1 text-[0.75rem] font-semibold text-sea">Book now</span>
+        </div>
+        <div className="space-y-2.5 p-5">
+          <div className="text-[1.05rem] font-semibold">Pick your day on the water</div>
+          <div className="grid grid-cols-3 gap-2 text-[0.78rem]">
+            {["Fri 12", "Sat 13", "Sun 14"].map((d, j) => (
+              <span key={d} className={cn("rounded-xl px-3 py-2 text-center", j === 1 ? "bg-sea text-white" : "bg-canvas text-ink-2")}>{d}</span>
+            ))}
+          </div>
+        </div>
+      </Pop>
+      <Pop i={3} className="-mt-4 ml-auto w-[78%] rounded-2xl bg-white/95 p-4 text-ink shadow-lift backdrop-blur">
+        <div className="flex items-center gap-3">
+          <span className="grid size-9 place-items-center rounded-xl bg-sea-soft text-sea"><Globe className="size-4" /></span>
+          <div>
+            <div className="text-[0.85rem] font-semibold">New booking request</div>
+            <div className="text-[0.78rem] text-muted">Sat 13 · 4 guests</div>
+          </div>
+        </div>
+      </Pop>
+    </div>
+  );
+}
+
+function SceneTeam() {
+  const stats = [["Sales today", "CI$4,820"], ["Orders", "36"], ["Staff on", "7"]];
+  const rows = [["Island Logistics", "Paid", "bg-sea-soft text-sea"], ["Coral Construction", "Due Fri", "bg-sun-soft text-sun-ink"], ["Harbour Rentals", "New", "bg-sky-soft text-navy"]];
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-3 gap-3">
+        {stats.map(([k, v], j) => (
+          <Pop key={k} i={j} className="rounded-2xl bg-white p-4 text-ink shadow-lift">
+            <div className="text-[0.72rem] text-muted">{k}</div>
+            <div className="mt-1 text-[1.15rem] font-semibold tracking-[-0.02em]">{v}</div>
+          </Pop>
+        ))}
+      </div>
+      <Pop i={3} className="rounded-2xl bg-white p-2 text-ink shadow-lift">
+        {rows.map(([n, st, c]) => (
+          <div key={n} className="flex items-center justify-between rounded-xl px-3 py-2.5 text-[0.85rem] even:bg-canvas">
+            <span className="font-medium">{n}</span>
+            <span className={cn("rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold", c)}>{st}</span>
+          </div>
+        ))}
+      </Pop>
+    </div>
+  );
+}
+
+function SceneAutomation() {
+  const jobs = [
+    ["8:00", "Statements sent to 231 accounts", true],
+    ["9:00", "Overdue reminders sent", true],
+    ["12:00", "Bank feed matched to invoices", true],
+    ["17:00", "Daily sales report emailed", false],
+  ] as const;
+  return (
+    <div className="space-y-2.5">
+      {jobs.map(([t, j, done], k) => (
+        <Pop key={j} i={k} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 text-ink shadow-lift">
+          <span className="w-11 font-mono text-[0.75rem] text-muted">{t}</span>
+          <span className="flex-1 text-[0.9rem] font-medium">{j}</span>
+          {done ? (
+            <span className="grid size-6 place-items-center rounded-full bg-sea text-[0.7rem] font-bold text-white">✓</span>
+          ) : (
+            <span className="size-5 animate-spin rounded-full border-2 border-sky-soft border-t-navy" />
+          )}
+        </Pop>
+      ))}
+    </div>
+  );
+}
+
+function SceneIntegrations() {
+  const tools = [["QuickBooks", "bg-[#e7f6ea] text-[#2c7a3f]"], ["Your bank", "bg-sky-soft text-navy"], ["Payroll", "bg-coral-soft text-coral"], ["WhatsApp", "bg-[#e3f8ec] text-[#128c4a]"]];
+  return (
+    <div>
+      <Pop i={0} className="mx-auto w-fit rounded-2xl bg-white px-5 py-3 text-center text-ink shadow-lift">
+        <div className="text-[0.72rem] text-muted">Your system</div>
+        <div className="text-[1rem] font-semibold">Everything in one place</div>
+      </Pop>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        {tools.map(([n, c], j) => (
+          <Pop key={n} i={j + 1} className="flex items-center justify-between rounded-2xl bg-white px-4 py-3.5 text-ink shadow-lift">
+            <span className={cn("rounded-lg px-2.5 py-1 text-[0.8rem] font-semibold", c)}>{n}</span>
+            <span className="inline-flex items-center gap-1.5 text-[0.72rem] text-muted">
+              <span className="size-1.5 animate-pulse rounded-full bg-sea" /> In sync
+            </span>
+          </Pop>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const scenes = [SceneWebsite, SceneTeam, SceneAutomation, SceneIntegrations];
+const sceneGlow = [
+  "bg-[radial-gradient(ellipse_80%_80%_at_80%_0%,rgb(20_184_166/0.35),transparent_70%)]",
+  "bg-[radial-gradient(ellipse_80%_80%_at_80%_0%,rgb(235_197_70/0.3),transparent_70%)]",
+  "bg-[radial-gradient(ellipse_80%_80%_at_80%_0%,rgb(96_165_250/0.35),transparent_70%)]",
+  "bg-[radial-gradient(ellipse_80%_80%_at_80%_0%,rgb(242_97_63/0.3),transparent_70%)]",
+];
+
+const order = [needs[0], needs[1], needs[2], needs[3]];
+
+function Panel({ i }: { i: number }) {
   const n = order[i];
-  const who = ["Your customers", "Your team", "Behind the scenes", "Your other tools"];
+  const Scene = scenes[i];
+  return (
+          <div className="relative isolate overflow-hidden rounded-[2rem] bg-white/[0.06] p-5 sm:p-10">
+      <div aria-hidden className={cn("absolute inset-0 -z-10 transition-opacity duration-700", sceneGlow[i])} />
+      <p className="max-w-md text-[0.95rem] text-white/80">
+        <span className={cn("font-semibold", ["text-[#7fe3d6]", "text-[#ffd27a]", "text-[#9cc5fb]", "text-[#ffab8f]"][i])}>Real example: </span>
+        {n.result}
+      </p>
+      <div key={n.key} className="mt-6">
+        <Scene />
+      </div>
+    </div>
+  );
+}
+
+/** G: how it fits together. One business, the parts we can build, start with any of them. */
+export function IdeaStack() {
+  const [i, setI] = useState(0);
+  const who = ["For your customers", "For your team", "Behind the scenes", "With your other tools"];
   return (
     <section className="relative isolate mx-2 overflow-hidden rounded-[2rem] bg-[#0b1220] py-14 sm:mx-4 sm:rounded-[2.75rem] sm:py-16 lg:py-20">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_85%_10%,rgb(30_58_138/0.9),transparent_70%),radial-gradient(ellipse_45%_55%_at_5%_95%,rgb(20_184_166/0.22),transparent_70%),radial-gradient(ellipse_35%_45%_at_60%_100%,rgb(242_97_63/0.14),transparent_70%)]" />
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-      <Head dark intro="Everything a business runs on, built to work together. Start with any one." />
-    <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
-      <div className="relative lg:col-span-5">
-        <ol className="relative space-y-3">
-          <span aria-hidden className="absolute bottom-8 left-[1.85rem] top-8 w-[2px] bg-[linear-gradient(#5eead4,#fbbf24,#60a5fa,#fb923c)] opacity-60" />
-          {order.map((x, j) => {
-            const Icon = x.icon;
-            const on = j === i;
-            return (
-              <li key={x.key}>
-                <button
-                  type="button"
-                  onClick={() => setI(j)}
-                  onMouseEnter={() => setI(j)}
-                  className={cn("relative flex w-full items-center gap-4 rounded-2xl p-3 pr-5 text-left transition-all duration-300", on ? "bg-white/[0.12]" : "hover:bg-white/[0.06]")}
-                >
-                  <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", x.chip)}>
-                    <Icon className="size-5" strokeWidth={1.8} />
-                  </span>
-                  <span>
-                    <span className="block text-[0.8rem] font-medium text-white/50">{who[j]}</span>
-                    <span className="block text-[1.05rem] font-semibold tracking-[-0.01em] text-white">{x.build}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="mt-6 text-[0.95rem] font-light text-white/65">
-          Start with one, add the rest when you&apos;re ready. Need something none of these cover?{" "}
-          <Link href="/services#bespoke-software" className="font-semibold text-white">We build that too.</Link>
-        </p>
-      </div>
-      <div key={n.key} className={cn("showcase-in rounded-[2rem] p-6 sm:p-8 lg:col-span-7", n.soft)}>
-        <p className="max-w-md text-[0.95rem] text-ink">
-          <span className={cn("font-semibold", n.ink)}>Real example: </span>
-          {n.result}
-        </p>
-        <Screens k={n.key} className="mt-5 pb-5" />
-      </div>
-    </div>
+        <div className="max-w-2xl">
+          <h2 className="text-h2 font-semibold text-white">
+            Everything your business <span className="accent-serif">runs on</span>
+          </h2>
+          <p className="mt-3 text-lead text-white/65">Built to work together. Start with any one.</p>
+        </div>
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <ol className="space-y-2">
+              {order.map((x, j) => {
+                const Icon = x.icon;
+                const on = j === i;
+                return (
+                  <li key={x.key}>
+                    <button
+                      type="button"
+                      onClick={() => setI(j)}
+                      onMouseEnter={() => setI(j)}
+                      className={cn("flex w-full items-center gap-4 rounded-2xl p-3 pr-5 text-left transition-colors duration-300", on ? "bg-white/[0.12]" : "hover:bg-white/[0.06]")}
+                    >
+                      <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", x.chip)}>
+                        <Icon className="size-5" strokeWidth={1.8} />
+                      </span>
+                      <span>
+                        <span className="block text-[0.8rem] font-medium text-white/50">{who[j]}</span>
+                        <span className="block text-[1.05rem] font-semibold tracking-[-0.01em] text-white">{x.build}</span>
+                      </span>
+                    </button>
+                    {on && (
+                      <div className="mt-2 lg:hidden">
+                        <Panel i={j} />
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="mt-6 text-[0.95rem] font-light text-white/65">
+              Need something none of these cover?{" "}
+              <Link href="/services#bespoke-software" className="font-semibold text-white">We build that too.</Link>
+            </p>
+          </div>
+          <div className="hidden lg:col-span-7 lg:block">
+            <Panel i={i} />
+          </div>
+        </div>
       </div>
     </section>
   );
