@@ -334,3 +334,19 @@
 @media (prefers-reduced-motion: reduce) {
   .tile:hover { transform: none; }
 }
+
+/* Flip cards (components/sections/flip-card.tsx): hover flips on devices with a mouse, a tap toggles. */
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+.flip[data-flipped="true"] .flip-inner { transform: rotateY(180deg); }
+@media (hover: hover) {
+  .flip:hover .flip-inner { transform: rotateY(180deg); }
+  .flip[data-flipped="true"]:hover .flip-inner { transform: rotateY(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; }
+}
