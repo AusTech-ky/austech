@@ -7,7 +7,7 @@ const tones = ["#0f766e", "#f2613f", "#e0961f", "#1e3a8a"];
 
 export function Process({ steps, tone = "paper" }: { steps: { title: string; description: string }[]; tone?: "paper" | "canvas" | "mist" }) {
   return (
-    <Section tone={tone}>
+    <Section tone={tone} className="mx-2 rounded-[2rem] bg-[linear-gradient(160deg,#e8f0fe,#e7f6f2)] sm:mx-4 sm:rounded-[2.75rem]">
       <Container>
         <div className="max-w-2xl">
           <h2 className="text-h2 font-semibold text-ink">
@@ -21,7 +21,7 @@ export function Process({ steps, tone = "paper" }: { steps: { title: string; des
             <Reveal as="li" key={s.title} delay={i * 120} className="slide-right relative flex items-start gap-4 sm:block">
               <span
                 style={{ background: tones[i % tones.length] }}
-                className="relative grid size-10 shrink-0 place-items-center rounded-full font-semibold text-white ring-[6px] ring-paper sm:size-12 sm:text-[1.1rem] sm:ring-8"
+                className="relative grid size-10 shrink-0 place-items-center rounded-full font-semibold text-white ring-[6px] ring-[#e8f3f6] sm:size-12 sm:text-[1.1rem] sm:ring-8"
               >
                 {i + 1}
               </span>
