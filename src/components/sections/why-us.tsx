@@ -32,12 +32,12 @@ export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
                 {/* A soft wash of the card's colour from the icon's corner, a little stronger on hover */}
                 <span
                   aria-hidden
-                  style={{ background: `radial-gradient(120% 90% at 0% 0%, ${r.color}24, transparent 70%)` }}
-                  className="absolute inset-0 -z-10 rounded-card opacity-80 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{ background: `radial-gradient(130% 100% at 0% 0%, ${r.color}3d, transparent 65%), radial-gradient(90% 80% at 100% 100%, ${r.color}1f, transparent 70%)` }}
+                  className="absolute inset-0 -z-10 rounded-card opacity-85 transition-opacity duration-500 group-hover:opacity-100"
                 />
                 <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
                   <span
-                    style={{ background: r.color }}
+                    style={{ background: `linear-gradient(140deg, ${r.color}b3, ${r.color})` }}
                     className="grid size-10 shrink-0 place-items-center rounded-xl text-white transition-transform duration-500 ease-[cubic-bezier(0.34,1.5,0.64,1)] group-hover:scale-110"
                   >
                     <Icon className="size-5" strokeWidth={1.8} />
