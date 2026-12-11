@@ -180,7 +180,7 @@ function PicSales() {
 /** Each service's picture: whose work it is, their colours, and the piece itself. */
 const pics: Record<ServiceKey, { card: string; dark: boolean; from: string; dot: string; bg: string; shadow: string; Pic: () => React.ReactElement }> = {
   "business-apps": {
-    card: "bg-[#ffc24b]",
+    card: "bg-[#fbecc4]",
     dark: false,
     from: "Fuel Up",
     dot: "bg-[#ebc546]",
@@ -189,8 +189,8 @@ const pics: Record<ServiceKey, { card: string; dark: boolean; from: string; dot:
     Pic: PicFuelUp,
   },
   "bespoke-software": {
-    card: "bg-navy",
-    dark: true,
+    card: "bg-[#e3e9f7]",
+    dark: false,
     from: "Furniture store",
     dot: "bg-[#b9a27c]",
     bg: "bg-[linear-gradient(160deg,#fbfaf7,#ece4d6)]",
@@ -198,8 +198,8 @@ const pics: Record<ServiceKey, { card: string; dark: boolean; from: string; dot:
     Pic: PicStock,
   },
   websites: {
-    card: "bg-sea",
-    dark: true,
+    card: "bg-[#d9eeea]",
+    dark: false,
     from: "Charter website",
     dot: "bg-[#0f766e]",
     bg: "bg-[linear-gradient(160deg,#f1f9f8,#d3ebe7)]",
@@ -207,8 +207,8 @@ const pics: Record<ServiceKey, { card: string; dark: boolean; from: string; dot:
     Pic: PicCharter,
   },
   automation: {
-    card: "bg-[#2563eb]",
-    dark: true,
+    card: "bg-[#e1eafc]",
+    dark: false,
     from: "Swift",
     dot: "bg-[#2563eb]",
     bg: "bg-[linear-gradient(160deg,#f5f8ff,#dde8fd)]",
@@ -216,8 +216,8 @@ const pics: Record<ServiceKey, { card: string; dark: boolean; from: string; dot:
     Pic: PicBank,
   },
   integrations: {
-    card: "bg-coral",
-    dark: true,
+    card: "bg-[#fbe2d9]",
+    dark: false,
     from: "Roster",
     dot: "bg-[#e2580b]",
     bg: "bg-[linear-gradient(160deg,#fff7f1,#fce6d9)]",
@@ -252,7 +252,7 @@ export function Capabilities({ services }: { services: Service[] }) {
                 {/* The whole card links via the heading's stretched link, so the logos can be links of their own. */}
                 <div
                   className={cn(
-                    "group relative flex h-full flex-col overflow-hidden rounded-[26px] p-2.5 pb-6 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5",
+                    "group relative flex h-full flex-col overflow-hidden rounded-[26px] p-2.5 pb-6 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1",
                     cardBg,
                     dark ? "text-white" : "text-ink",
                   )}
@@ -260,7 +260,7 @@ export function Capabilities({ services }: { services: Service[] }) {
                   <div
                     aria-hidden
                     className={cn(
-                      "pop relative grid h-[270px] place-items-center overflow-hidden rounded-[20px] px-5 pb-5 pt-11 transition-transform duration-700 ease-[cubic-bezier(0.34,1.4,0.5,1)] group-hover:-rotate-1 group-hover:scale-[1.02]",
+                      "pop relative grid h-[270px] place-items-center overflow-hidden rounded-[20px] px-5 pb-5 pt-11",
                       bg,
                     )}
                     style={{ "--pic-shadow": shadow } as React.CSSProperties}
@@ -274,21 +274,21 @@ export function Capabilities({ services }: { services: Service[] }) {
 
                   <div className="px-4 pt-6 sm:px-5">
                     <div className="flex items-start gap-3">
-                      <h3 className="text-[1.6rem] font-semibold leading-tight tracking-[-0.025em]">
+                      <h3 className="text-[1.35rem] font-semibold leading-tight tracking-[-0.025em]">
                         <Link href={`/services#${s.key}`} className="after:absolute after:inset-0 after:rounded-[26px]">
                           {s.title}
                         </Link>
                       </h3>
                       <span
                         className={cn(
-                          "ml-auto grid size-10 shrink-0 place-items-center rounded-full transition-all duration-500 group-hover:-rotate-45",
+                          "ml-auto grid size-10 shrink-0 place-items-center rounded-full transition-all duration-300 group-hover:translate-x-0.5",
                           dark ? "bg-white/15 group-hover:bg-white group-hover:text-ink" : "bg-ink/10 group-hover:bg-ink group-hover:text-white",
                         )}
                       >
                         <ArrowRight className="size-4" />
                       </span>
                     </div>
-                    <p className={cn("mt-2 flex items-start gap-2 text-[0.98rem] leading-relaxed", dark ? "text-white/80" : "text-ink/75")}>
+                    <p className={cn("mt-2 flex items-start gap-2 text-[0.93rem] font-light leading-relaxed", dark ? "text-white/80" : "text-ink/75")}>
                       <Icon className="mt-1 size-4 shrink-0 opacity-70" strokeWidth={1.8} />
                       {s.short}
                     </p>

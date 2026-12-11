@@ -1,25 +1,27 @@
-import { getFeaturedProjects, getProcess, getProducts, getServices } from "@/lib/content";
+import { getCaseStudies, getFeaturedProjects, getProcess, getProducts, getServices } from "@/lib/content";
 import { Hero } from "@/components/sections/hero";
 import { Outcomes } from "@/components/sections/outcomes";
 import { Capabilities } from "@/components/sections/capabilities";
 import { WhyUs } from "@/components/sections/why-us";
 import { Process } from "@/components/sections/process";
 import { CtaBand } from "@/components/sections/cta-band";
-import { ProjectFeature } from "@/components/work/project-feature";
+import { WorkCards } from "@/components/work/work-cards";
 import { ProductSpotlights } from "@/components/products/product-spotlight";
 import { Button } from "@/components/ui/button";
 import { Container, Section, SectionHeader } from "@/components/ui/layout";
 
 export default async function HomePage() {
-  const [featured, products, services, steps] = await Promise.all([
+  const [featured, caseStudies, products, services, steps] = await Promise.all([
     getFeaturedProjects(),
+    getCaseStudies(),
     getProducts(),
     getServices(),
     getProcess(),
   ]);
   // Products with a panel up top aren't shown again in the work list.
   const lit = new Set(products.filter((p) => p.spotlight).map((p) => p.slug));
-  const projects = featured.filter((p) => !p.productSlug || !lit.has(p.productSlug));
+  const live = caseStudies.filter((p) => !p.productSlug || !lit.has(p.productSlug));
+  const upcoming = featured.filter((p) => p.status === "coming-soon");
 
   return (
     <>
@@ -64,11 +66,7 @@ export default async function HomePage() {
               All work
             </Button>
           </div>
-          <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
-            {projects.map((p, i) => (
-              <ProjectFeature key={p.slug} project={p} index={i} />
-            ))}
-          </div>
+          <WorkCards projects={live} upcoming={upcoming} />
         </Container>
       </Section>
 

@@ -59,8 +59,8 @@ export function WhyUs() {
                 <span className="grid size-11 place-items-center rounded-xl bg-white">
                   <Icon className={cn("size-5", r.chip)} strokeWidth={1.9} />
                 </span>
-                <h3 className="mt-5 text-[1.15rem] font-semibold tracking-[-0.02em] text-ink">{r.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2/80">{r.body}</p>
+                <h3 className="mt-5 text-[1.05rem] font-semibold tracking-[-0.02em] text-ink">{r.title}</h3>
+                <p className="mt-2 text-[0.92rem] font-light leading-relaxed text-ink-2/85">{r.body}</p>
               </div>
             </Reveal>
           ))}

@@ -44,7 +44,7 @@ export function FlipCard({
           <span aria-hidden className="relative grid size-12 place-items-center rounded-2xl bg-white/10">
             <Icon className="size-[22px] text-white" strokeWidth={1.8} />
           </span>
-          <span className="relative mt-6 font-[family-name:var(--font-display)] text-[1.4rem] font-semibold leading-snug tracking-[-0.02em]">
+          <span className="relative mt-6 font-[family-name:var(--font-display)] text-[1.2rem] font-semibold leading-snug tracking-[-0.02em]">
             &ldquo;{before}&rdquo;
           </span>
           <span className="relative mt-auto inline-flex items-center gap-2 self-start rounded-full bg-white px-3.5 py-1.5 text-[0.85rem] font-semibold text-navy transition-transform duration-300 group-hover:scale-105">
@@ -59,7 +59,7 @@ export function FlipCard({
             <span className={cn("size-2.5 rounded-full", t.dot)} />
             After
           </span>
-          <span className="mt-4 font-[family-name:var(--font-display)] text-[1.45rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
+          <span className="mt-4 font-[family-name:var(--font-display)] text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
             {title}
           </span>
           <span className="mt-auto text-[0.95rem] font-medium leading-relaxed text-ink-2">{example}</span>

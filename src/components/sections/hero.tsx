@@ -47,7 +47,7 @@ export function Hero() {
               Software for growing businesses
             </p>
 
-            <h1 className="enter mt-6 text-[clamp(2.4rem,1.5rem+3.6vw,4.1rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white" style={d(80)}>
+            <h1 className="enter mt-6 text-[clamp(2.2rem,1.4rem+3vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white" style={d(80)}>
               <span className="sr-only">Software built around your business.</span>
               <span aria-hidden>Software built</span>
               {/* One line at every width: shrinks on narrow phones so the longest phrase (~8em) still fits */}
@@ -57,7 +57,7 @@ export function Hero() {
               />
             </h1>
 
-            <p className="enter mt-6 max-w-[34rem] text-[1.05rem] leading-relaxed text-white/60" style={d(160)}>
+            <p className="enter mt-6 max-w-[34rem] text-[1rem] font-light leading-relaxed text-white/65" style={d(160)}>
               <span className="sm:hidden">
                 Bespoke software, apps and websites for growing businesses.
               </span>
