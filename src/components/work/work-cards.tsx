@@ -38,7 +38,7 @@ export function WorkCards({ projects, upcoming }: { projects: Project[]; upcomin
                   <h3 className="text-[1.15rem] font-semibold leading-snug tracking-[-0.02em] text-ink">{p.name}</h3>
                   <p className="mt-1 text-[0.88rem] text-muted">{p.clientNamed ? `${p.client} · ${p.sector}` : p.sector}</p>
                 </div>
-                <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full bg-navy text-white transition-[transform,background-color] duration-300 group-hover:translate-x-0.5 group-hover:bg-sky">
                   <ArrowRight className="size-4" />
                 </span>
               </div>
