@@ -5,10 +5,10 @@ import { Reveal } from "@/components/ui/reveal";
 
 /** Why a local business would hire us: a short line each. */
 export const reasons = [
-  { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", color: "#1e3a8a" },
-  { icon: MessageCircle, title: "No middlemen", line: "You talk to the people building it.", color: "#0f766e" },
-  { icon: CalendarCheck, title: "Working in weeks", line: "Not a big reveal after six months.", color: "#e0961f" },
-  { icon: ShieldCheck, title: "Here after launch", line: "We host it, fix it and keep improving it.", color: "#f2613f" },
+  { icon: MapPin, title: "Down the road", line: "Based in Grand Cayman. We come to you.", color: "#1e3a8a", soft: "#f6f9ff,#d3e0fa" },
+  { icon: MessageCircle, title: "No middlemen", line: "You talk to the people building it.", color: "#0f766e", soft: "#f5fcfb,#c9e9e3" },
+  { icon: CalendarCheck, title: "Working in weeks", line: "Not a big reveal after six months.", color: "#e0961f", soft: "#fffaf0,#f8e3b5" },
+  { icon: ShieldCheck, title: "Here after launch", line: "We host it, fix it and keep improving it.", color: "#f2613f", soft: "#fff8f5,#f7d5c8" },
 ];
 
 export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
@@ -28,13 +28,9 @@ export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-8">
           {reasons.map(({ icon: Icon, ...r }, i) => (
             <Reveal as="li" key={r.title} delay={i * 80}>
-              <div className="group relative isolate h-full rounded-card bg-white p-4 shadow-soft transition-[translate] duration-500 ease-[var(--ease-out-soft)] after:pointer-events-none after:absolute after:inset-0 after:-z-20 after:rounded-card after:opacity-0 after:shadow-lift after:transition-opacity after:duration-500 hover:-translate-y-1.5 hover:after:opacity-100 sm:p-6">
-                {/* A soft wash of the card's colour from the icon's corner, a little stronger on hover */}
-                <span
-                  aria-hidden
-                  style={{ background: `radial-gradient(130% 100% at 0% 0%, ${r.color}3d, transparent 65%), radial-gradient(90% 80% at 100% 100%, ${r.color}1f, transparent 70%)` }}
-                  className="absolute inset-0 -z-10 rounded-card opacity-85 transition-opacity duration-500 group-hover:opacity-100"
-                />
+              <div className="group relative isolate h-full rounded-card p-4 transition-[translate] duration-500 ease-[var(--ease-out-soft)] after:pointer-events-none after:absolute after:inset-0 after:-z-20 after:rounded-card after:opacity-0 after:shadow-lift after:transition-opacity after:duration-500 hover:-translate-y-1.5 hover:after:opacity-100 sm:p-6">
+                {/* The same soft gradient as the selected row in "What we build" */}
+                <span aria-hidden style={{ background: `linear-gradient(150deg, ${r.soft})` }} className="absolute inset-0 -z-10 rounded-card" />
                 <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3">
                   <span
                     style={{ background: `linear-gradient(140deg, ${r.color}b3, ${r.color})` }}
