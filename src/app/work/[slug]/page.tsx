@@ -33,16 +33,11 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   };
 }
 
-/** A body section's heading: a small numbered label, then one short line. */
-function Heading({ n, label, title, tone, className }: { n: string; label: string; title: string; tone: string; className?: string }) {
+/** A body section's heading: one short line. */
+function Heading({ title, className }: { title: string; className?: string }) {
   return (
     <Reveal className={cn("max-w-3xl", className)}>
-      <p className={cn("flex items-center gap-2 text-[0.8rem] font-medium", tone)}>
-        <span className="font-mono">{n}</span>
-        <span className="text-faint">/</span>
-        {label}
-      </p>
-      <h2 className="mt-3 text-h2 font-semibold text-ink">{title}</h2>
+      <h2 className="text-h2 font-semibold text-ink">{title}</h2>
     </Reveal>
   );
 }
@@ -208,7 +203,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* 01 The problem: one line, then what got in the way. */}
       <section id="problem" className="scroll-mt-32 py-16 sm:py-24">
         <Container className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <Heading n="01" label="The problem" title={challenge.intro} tone={a.text} className="lg:col-span-5" />
+          <Heading title={challenge.intro} className="lg:col-span-5" />
           <ul className="grid gap-2.5 self-end lg:col-span-7">
             {challenge.points.map((p, i) => (
               <Reveal as="li" key={p} delay={i * 60} className="flex items-center gap-4 rounded-2xl bg-canvas px-5 py-4">
@@ -225,7 +220,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* 02 What we built: one line, then the parts, a title and a few words each. */}
       <section id="built" className="scroll-mt-32 bg-canvas py-16 sm:py-24">
         <Container>
-          <Heading n="02" label="What we built" title={solution.intro} tone={a.text} />
+          <Heading title={solution.intro} />
           <div className={cn("mt-10 grid grid-cols-2 gap-3 sm:gap-4", solution.features.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
             {solution.features.map((f, i) => (
               <Reveal key={f.title} delay={(i % 4) * 60} className="rounded-card bg-white p-5 shadow-soft sm:p-6">
@@ -245,7 +240,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <>
           <section id="story" className="scroll-mt-32 pt-16 sm:pt-24">
             <Container>
-              <Heading n="03" label={story.title} title={story.intro} tone={a.text} />
+              <Heading title={story.intro} />
             </Container>
           </section>
           <section className="pb-16 sm:pb-24 lg:pb-12">
@@ -257,7 +252,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       ) : (
         <section id="closer-look" className="scroll-mt-32 py-16 sm:py-24">
           <Container>
-            <Heading n="03" label="A closer look" title="The screens" tone={a.text} />
+            <Heading title="The screens" />
             <div className="mt-12">
               <Gallery items={project.gallery} accent={project.accent} />
             </div>
@@ -271,12 +266,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <Reveal className={cn("relative isolate overflow-hidden rounded-[1.5rem] px-6 py-10 sm:rounded-[2rem] sm:px-10 sm:py-14 lg:px-16", t.bg)}>
             <div aria-hidden className={cn(panelLayers.glow, t.glow)} />
             <div aria-hidden className={cn(panelLayers.grid, t.grid)} />
-            <p className="flex items-center gap-2 text-[0.8rem] font-medium text-white/60">
-              <span className="font-mono">04</span>
-              <span className="text-white/30">/</span>
-              The result
-            </p>
-            <h2 className="mt-3 max-w-3xl text-h2 font-semibold text-white">{impact.intro}</h2>
+            <h2 className="max-w-3xl text-h2 font-semibold text-white">{impact.intro}</h2>
             <ul className="mt-10 grid gap-3 sm:grid-cols-3">
               {impact.items.map((item) => (
                 <li key={item.title} className="rounded-2xl bg-white/[0.06] p-5 ring-1 ring-inset ring-white/10 sm:p-6">
