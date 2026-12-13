@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { getCaseStudies, getNextProject, getProduct, getProject, serviceTitle } from "@/lib/content";
 import { accentClasses } from "@/lib/accent";
 import { cn } from "@/lib/cn";
@@ -33,42 +33,17 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   };
 }
 
-/** Two-column case study section: label on the left, content on the right. */
-function Chapter({
-  id,
-  n,
-  label,
-  intro,
-  tone,
-  className,
-  children,
-}: {
-  id?: string;
-  n: string;
-  label: string;
-  intro: string;
-  /** Colour of the chapter number. */
-  tone: string;
-  className?: string;
-  children?: React.ReactNode;
-}) {
+/** A body section's heading: a small numbered label, then one short line. */
+function Heading({ n, label, title, tone, className }: { n: string; label: string; title: string; tone: string; className?: string }) {
   return (
-    <section id={id} className={cn("scroll-mt-32 border-t border-line py-16 sm:py-24", className)}>
-      <Container className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-        <Reveal className="lg:col-span-4">
-          <p className={cn("font-mono text-[0.75rem]", tone)}>{n}</p>
-          <h2 className="mt-3 text-h3 font-semibold text-ink">{label}</h2>
-        </Reveal>
-        <div className="lg:col-span-8">
-          <Reveal>
-            <p className="text-[clamp(1.2rem,1.05rem+0.6vw,1.55rem)] font-medium leading-[1.45] tracking-[-0.015em] text-ink">
-              {intro}
-            </p>
-          </Reveal>
-          {children && <div className="mt-10">{children}</div>}
-        </div>
-      </Container>
-    </section>
+    <Reveal className={cn("max-w-3xl", className)}>
+      <p className={cn("flex items-center gap-2 text-[0.8rem] font-medium", tone)}>
+        <span className="font-mono">{n}</span>
+        <span className="text-faint">/</span>
+        {label}
+      </p>
+      <h2 className="mt-3 text-h2 font-semibold text-ink">{title}</h2>
+    </Reveal>
   );
 }
 
@@ -103,7 +78,7 @@ function Gallery({ items, accent }: { items: MockupView[]; accent: Parameters<ty
             <div>
               <p className="text-h3 font-semibold text-ink">{phones[0].caption}</p>
               <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-muted">
-                Every screen is designed mobile-first and works on any modern phone, with no app store download required.
+                Works on any phone, with nothing to download.
               </p>
             </div>
           </div>
@@ -117,8 +92,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) notFound();
-  const { challenge, approach, solution, impact } = project;
-  if (!challenge || !approach || !solution || !impact) notFound();
+  const { challenge, solution, impact } = project;
+  if (!challenge || !solution || !impact) notFound();
 
   const [next, product] = await Promise.all([
     getNextProject(project.slug),
@@ -137,11 +112,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   ];
 
   const chapters = [
-    { id: "challenge", label: "Challenge" },
-    { id: "approach", label: "Approach" },
-    { id: "solution", label: "Solution" },
+    { id: "problem", label: "Problem" },
+    { id: "built", label: "What we built" },
     story ? { id: "story", label: story.title } : { id: "closer-look", label: "Closer look" },
-    { id: "impact", label: "Impact" },
+    { id: "result", label: "Result" },
   ];
 
   const enter = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as React.CSSProperties;
@@ -231,50 +205,49 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <div>
       <ChapterBar chapters={chapters} activeClass={t.bg} />
 
-      <Chapter id="challenge" n="01" label="The challenge" intro={challenge.intro} tone={a.text}>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {challenge.points.map((p, i) => (
-            <Reveal as="li" key={p} delay={i * 60} className="flex gap-4 rounded-2xl bg-canvas p-5">
-              <span className="font-mono text-[0.75rem] leading-6 text-faint">0{i + 1}</span>
-              <span className="text-[0.95rem] leading-relaxed text-ink-2">{p}</span>
-            </Reveal>
-          ))}
-        </ul>
-      </Chapter>
+      {/* 01 The problem: one line, then what got in the way. */}
+      <section id="problem" className="scroll-mt-32 py-16 sm:py-24">
+        <Container className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <Heading n="01" label="The problem" title={challenge.intro} tone={a.text} className="lg:col-span-5" />
+          <ul className="grid gap-2.5 self-end lg:col-span-7">
+            {challenge.points.map((p, i) => (
+              <Reveal as="li" key={p} delay={i * 60} className="flex items-center gap-4 rounded-2xl bg-canvas px-5 py-4">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white text-faint ring-1 ring-line">
+                  <X className="size-3.5" strokeWidth={2.2} />
+                </span>
+                <span className="text-[1rem] leading-snug text-ink-2">{p}</span>
+              </Reveal>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
-      <Chapter id="approach" n="02" label="Our approach" intro={approach.intro} tone={a.text}>
-        <ol className="relative space-y-8 border-l border-line pl-8">
-          {approach.steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 60} className="relative">
-              <span className="absolute -left-[37px] top-1 grid size-[17px] place-items-center rounded-full bg-paper ring-1 ring-line-strong">
-                <span className={cn("size-[7px] rounded-full", a.dot)} />
-              </span>
-              <h3 className="text-[1.15rem] font-semibold tracking-[-0.02em] text-ink">{s.title}</h3>
-              <p className="mt-2 max-w-2xl text-[0.97rem] leading-relaxed text-muted">{s.description}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </Chapter>
-
-      <Chapter id="solution" n="03" label="The solution" intro={solution.intro} tone={a.text} className="pb-10 sm:pb-12" />
-      {/* Features span the full width under the chapter heading, four across, so the grid fills evenly. */}
-      <section className="pb-16 sm:pb-24">
+      {/* 02 What we built: one line, then the parts, a title and a few words each. */}
+      <section id="built" className="scroll-mt-32 bg-canvas py-16 sm:py-24">
         <Container>
-          <div className="grid gap-px overflow-hidden rounded-card bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4">
+          <Heading n="02" label="What we built" title={solution.intro} tone={a.text} />
+          <div className={cn("mt-10 grid grid-cols-2 gap-3 sm:gap-4", solution.features.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
             {solution.features.map((f, i) => (
-              <Reveal key={f.title} delay={(i % 4) * 60} className="bg-paper p-6">
-                <span className={cn("block h-0.5 w-6 rounded-full", a.bg)} />
-                <h3 className="mt-5 text-[1rem] font-semibold tracking-[-0.01em] text-ink">{f.title}</h3>
-                <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">{f.description}</p>
+              <Reveal key={f.title} delay={(i % 4) * 60} className="rounded-card bg-white p-5 shadow-soft sm:p-6">
+                <span className={cn("grid size-9 place-items-center rounded-xl text-white", a.bg)}>
+                  <Check className="size-4" strokeWidth={2.4} />
+                </span>
+                <h3 className="mt-5 text-[1.02rem] font-semibold leading-snug tracking-[-0.01em] text-ink">{f.title}</h3>
+                <p className="mt-1.5 text-[0.9rem] leading-snug text-muted">{f.description}</p>
               </Reveal>
             ))}
           </div>
         </Container>
       </section>
 
+      {/* 03 The screens: one piece of work followed through, or a closer look. */}
       {story ? (
         <>
-          <Chapter id="story" n="04" label={story.title} intro={story.intro} tone={a.text} className="pb-8 sm:pb-10 lg:pb-0" />
+          <section id="story" className="scroll-mt-32 pt-16 sm:pt-24">
+            <Container>
+              <Heading n="03" label={story.title} title={story.intro} tone={a.text} />
+            </Container>
+          </section>
           <section className="pb-16 sm:pb-24 lg:pb-12">
             <Container>
               <CaseStory story={story} accent={project.accent} />
@@ -282,12 +255,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </section>
         </>
       ) : (
-        <section id="closer-look" className="scroll-mt-32 border-t border-line py-16 sm:py-24">
+        <section id="closer-look" className="scroll-mt-32 py-16 sm:py-24">
           <Container>
-            <Reveal>
-              <p className={cn("font-mono text-[0.75rem]", a.text)}>04</p>
-              <h2 className="mt-3 text-h3 font-semibold text-ink">A closer look</h2>
-            </Reveal>
+            <Heading n="03" label="A closer look" title="The screens" tone={a.text} />
             <div className="mt-12">
               <Gallery items={project.gallery} accent={project.accent} />
             </div>
@@ -295,53 +265,64 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </section>
       )}
 
-      <Chapter id="impact" n="05" label="Business impact" intro={impact.intro} tone={a.text}>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {impact.items.map((item, i) => (
-            <Reveal key={item.title} delay={i * 80} className="rounded-card bg-white p-6 ring-1 ring-line">
-              {item.metric ? (
-                <p className="nums text-[2.4rem] font-semibold tracking-[-0.04em] text-ink">{item.metric}</p>
-              ) : (
-                <span className={cn("grid size-8 place-items-center rounded-full", a.soft)}>
-                  <span className={cn("size-2 rounded-full", a.dot)} />
-                </span>
-              )}
-              <h3 className="mt-6 text-[1.05rem] font-semibold tracking-[-0.01em] text-ink">{item.title}</h3>
-              <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">{item.description}</p>
-            </Reveal>
-          ))}
-        </div>
-
-        {product && (
-          <div id="product-cta" className="mt-10">
-          <Reveal className="flex flex-col gap-5 rounded-card bg-canvas p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div>
-              <p className="text-[1.05rem] font-semibold text-ink">
-                {product.website ? `${product.name} is now part of ${product.website.label}` : `${product.name} is available as a product`}
-                {product.international && (
-                  <span className="font-normal text-muted"> (including for companies outside the Cayman Islands)</span>
-                )}
-              </p>
-              <p className="mt-1 text-[0.92rem] text-muted">{product.tagline}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              {product.website ? (
-                <Button href={product.website.href} arrow>
-                  Visit {product.website.label}
-                </Button>
-              ) : (
-                <Button href={`/contact?project=${product.slug}`} arrow>
-                  Request a demo
-                </Button>
-              )}
-              <Button href={`/products#${product.slug}`} variant="secondary">
-                See {product.name}
-              </Button>
-            </div>
+      {/* 04 The result: a dark panel in the product's colours, like the header. */}
+      <section id="result" className="scroll-mt-32 pb-16 sm:pb-24">
+        <Container>
+          <Reveal className={cn("relative isolate overflow-hidden rounded-[1.5rem] px-6 py-10 sm:rounded-[2rem] sm:px-10 sm:py-14 lg:px-16", t.bg)}>
+            <div aria-hidden className={cn(panelLayers.glow, t.glow)} />
+            <div aria-hidden className={cn(panelLayers.grid, t.grid)} />
+            <p className="flex items-center gap-2 text-[0.8rem] font-medium text-white/60">
+              <span className="font-mono">04</span>
+              <span className="text-white/30">/</span>
+              The result
+            </p>
+            <h2 className="mt-3 max-w-3xl text-h2 font-semibold text-white">{impact.intro}</h2>
+            <ul className="mt-10 grid gap-3 sm:grid-cols-3">
+              {impact.items.map((item) => (
+                <li key={item.title} className="rounded-2xl bg-white/[0.06] p-5 ring-1 ring-inset ring-white/10 sm:p-6">
+                  {item.metric ? (
+                    <p className="nums text-[2.2rem] font-semibold tracking-[-0.04em] text-white">{item.metric}</p>
+                  ) : (
+                    <span className={cn("grid size-8 place-items-center rounded-full", t.badge)}>
+                      <Check className="size-4 text-white" strokeWidth={2.4} />
+                    </span>
+                  )}
+                  <h3 className="mt-5 text-[1.05rem] font-semibold tracking-[-0.01em] text-white">{item.title}</h3>
+                  <p className="mt-1.5 text-[0.9rem] leading-snug text-white/60">{item.description}</p>
+                </li>
+              ))}
+            </ul>
           </Reveal>
-          </div>
-        )}
-      </Chapter>
+
+          {product && (
+            <div id="product-cta" className="mt-6">
+              <Reveal className="flex flex-col gap-5 rounded-card bg-canvas p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                <div>
+                  <p className="text-[1.05rem] font-semibold text-ink">
+                    {product.website ? `${product.name} is now part of ${product.website.label}` : `${product.name} is available as a product`}
+                    {product.international && <span className="font-normal text-muted"> (also outside the Cayman Islands)</span>}
+                  </p>
+                  <p className="mt-1 text-[0.92rem] text-muted">{product.tagline}</p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {product.website ? (
+                    <Button href={product.website.href} arrow>
+                      Visit {product.website.label}
+                    </Button>
+                  ) : (
+                    <Button href={`/contact?project=${product.slug}`} arrow>
+                      Request a demo
+                    </Button>
+                  )}
+                  <Button href={`/products#${product.slug}`} variant="secondary">
+                    See {product.name}
+                  </Button>
+                </div>
+              </Reveal>
+            </div>
+          )}
+        </Container>
+      </section>
       </div>
 
       {/* Next project */}

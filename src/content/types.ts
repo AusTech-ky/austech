@@ -89,10 +89,6 @@ export type Project = {
     intro: string;
     points: string[];
   };
-  approach?: {
-    intro: string;
-    steps: { title: string; description: string }[];
-  };
   solution?: {
     intro: string;
     features: { title: string; description: string }[];
