@@ -134,7 +134,7 @@ export function CaseStory({ story, accent }: { story: Story; accent: Accent }) {
               </div>
             </div>
             <div className="mt-5 flex items-center gap-4" aria-hidden>
-              <span className="nums font-mono text-[0.75rem] text-muted">
+              <span className="nums text-[0.75rem] text-muted">
                 {String(active + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
               </span>
               <span className="flex flex-1 gap-1.5">
