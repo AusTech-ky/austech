@@ -14,7 +14,7 @@ export const projects: Project[] = [
     client: "Fuel retail", // PLACEHOLDER — client name if approved for publication
     tagline: "A fuel management platform that runs a station network's credit customers, from the pump to the monthly statement.",
     summary:
-      "One system for a fuel retailer and its account customers: pump attendants record fills on a tablet, cashiers approve them at the till, invoices and statements go out automatically, and customers manage their own drivers, vehicles and limits online.",
+      "One system for a fuel retailer's account customers: fills recorded at the pump, approved at the till, invoiced automatically and visible to the customer online.",
     sector: "Energy & retail",
     services: ["bespoke-software", "business-apps", "integrations"],
     platforms: ["Web app", "Tablet & mobile", "Works offline at the pump"],
@@ -37,7 +37,7 @@ export const projects: Project[] = [
     ],
     story: {
       title: "Follow one fill",
-      intro: "From the pump to the customer's phone, one fill goes through the whole system.",
+      intro: "One fill, from the pump to the customer's phone.",
       steps: [
         {
           label: "At the till",
@@ -96,37 +96,25 @@ export const projects: Project[] = [
       ],
     },
     challenge: {
-      intro:
-        "Fleet and business customers fuel on credit, which meant paper slips at the pump, manual keying at the till and invoices pieced together at month-end. Customers only found out what they owed when the statement arrived.",
+      intro: "Selling fuel on account ran on paper slips and month-end spreadsheets.",
       points: [
-        "Fills were written down at the pump and re-keyed later, so mistakes surfaced weeks after the fact",
-        "Cashiers had no quick way to check a driver, vehicle or account before approving a sale",
-        "Building invoices and statements for every account was a monthly manual job",
-        "Customers couldn't see their balance, control their drivers or pull their own invoices",
-      ],
-    },
-    approach: {
-      intro:
-        "We built around each person who touches a fill: the attendant at the pump, the cashier at the till, the operator in the office and the customer paying the bill. Each gets their own portal, all working from one shared record.",
-      steps: [
-        { title: "Start at the pump", description: "Attendants record each fill on a tablet with the driver's PIN, the plate and the pump, and it keeps working when the connection drops." },
-        { title: "Check it at the till", description: "Every fill lands on the cashier's screen for review before it's approved, with the account's limits and status to hand." },
-        { title: "Bill it automatically", description: "Approved fills flow straight into invoices, statements and the accounting system, with no re-keying." },
+        { problem: "Fills written on paper, then re-keyed", fix: "Fills logged once, at the pump" },
+        { problem: "No quick check on a driver or account at the till", fix: "Driver and limit checked in seconds" },
+        { problem: "Invoices and statements built by hand every month", fix: "Invoices go out on their own" },
+        { problem: "Customers couldn't see what they owed", fix: "Balances live in their own portal" },
       ],
     },
     solution: {
-      intro:
-        "Five portals on one ledger: operator console, pump app, cashier desk, mobile delivery and customer portal. What the customer sees and what staff see are always the same numbers.",
+      intro: "Five portals, one ledger.",
       features: [
-        { title: "Pump app that works offline", description: "Attendants capture fills by driver PIN and plate, with photos and signatures, and sync as soon as the connection is back." },
-        { title: "Cashier desk", description: "Pending fills appear by pump number for review and approval, with an announcement when a new one arrives." },
-        { title: "Customer portal", description: "Account balance, available credit, fills, invoices and statements, on any device, with no app to download." },
-        { title: "Drivers, vehicles & limits", description: "Customers add their own drivers and vehicles, set per-transaction, daily and monthly spending limits, and restrict which fuel each vehicle can take." },
-        { title: "Automatic invoices & statements", description: "Invoices are generated and emailed as fills are approved, and statements go out to every account in one bulk send." },
-        { title: "Operator console", description: "Sales, revenue by fuel grade, outstanding balances and every customer across all stations, with pricing set per station and service tier." },
-        { title: "Purchase orders & vouchers", description: "Customers can require a PO number on fills, and stations can sell and redeem gift certificates." },
-        { title: "Mobile deliveries", description: "Delivery trucks record fills on site, so customers who can't come to the station are billed the same way." },
-        { title: "QuickBooks integration", description: "Invoices sync to QuickBooks and payments sync back, so balances stay reconciled without double entry." },
+        { title: "Pump app", description: "Works offline, syncs when it's back" },
+        { title: "Cashier desk", description: "Approve fills by pump number" },
+        { title: "Customer portal", description: "Balance, fills and invoices online" },
+        { title: "Drivers & limits", description: "Customers set their own spending limits" },
+        { title: "Automatic invoices", description: "Sent as soon as a fill is approved" },
+        { title: "Operator console", description: "Sales and balances at every station" },
+        { title: "Mobile deliveries", description: "The truck records fills on site" },
+        { title: "QuickBooks", description: "Invoices out, payments back" },
       ],
     },
     gallery: [
@@ -159,12 +147,11 @@ export const projects: Project[] = [
       },
     ],
     impact: {
-      intro:
-        "Fuel Up replaced paper slips and month-end spreadsheets with one record that starts at the pump and ends in the customer's statement.",
+      intro: "One record, from the pump to the statement.",
       items: [
-        { title: "No re-keying", description: "A fill is captured once at the pump and flows through approval, invoicing and accounting untouched." },
-        { title: "Customers serve themselves", description: "Balances, invoices, statements, drivers and limits are online, so fewer calls reach the office." },
-        { title: "A live view of the credit book", description: "Operators see sales and outstanding balances across every station as they happen, not at month-end." },
+        { title: "No re-keying", description: "A fill is entered once, at the pump." },
+        { title: "Fewer calls", description: "Customers check balances and invoices themselves." },
+        { title: "A live credit book", description: "Balances at every station, as they happen." },
       ],
     },
     productSlug: "fuel-up",
@@ -177,7 +164,7 @@ export const projects: Project[] = [
     tagline:
       "Incoming stock, preorders and a warehouse portal for a Cayman home store, so customers can buy what's still on the water.",
     summary:
-      "Inventory management software for a home furnishings store in Grand Cayman. Stock that's still on its way to the island can be sold before it lands, purchase orders track every shipment from the supplier to the shelf, and the warehouse team receives deliveries and finds any item from their phones.",
+      "Inventory software for a Grand Cayman home store: sell stock while it's still on the water, track every shipment and run the warehouse from an iPad.",
     sector: "Home furnishings retail",
     services: ["bespoke-software", "integrations"],
     platforms: ["Shopify app", "Warehouse portal", "Mobile web"],
@@ -198,36 +185,25 @@ export const projects: Project[] = [
       { title: "Shopify", detail: "Stock kept in step with the store" },
     ],
     challenge: {
-      intro:
-        "Almost everything a Cayman retailer sells is shipped in. By the time an order has crossed the sea and cleared customs, a month or more can have passed, and until it lands that stock is invisible to customers. For a store selling furniture and homeware, that's a month of sales waiting on a boat.",
+      intro: "Stock spends a month at sea, and couldn't be sold until it landed.",
       points: [
-        "Stock on its way to the island couldn't be sold until it was physically in the store",
-        "Nobody could say at a glance how much of a product was on island, incoming or already promised to a customer",
-        "Purchase orders, shipments and supplier invoices lived in separate places",
-        "Finding an item in the warehouse, or checking a delivery against what was ordered, relied on memory and paper",
-      ],
-    },
-    approach: {
-      intro:
-        "We treated the long shipping time as an opportunity rather than a delay, and built from the purchase order outwards, so every other screen could trust the same numbers.",
-      steps: [
-        { title: "Make incoming stock sellable", description: "Once a purchase order is confirmed, its stock can be shown and sold in the online store with its expected arrival, so customers can preorder long before the container is unpacked." },
-        { title: "Track it from supplier to shelf", description: "Each order is split into shipments with their own dates and tracking, so the team knows what's on the water, what's in customs and what's due this week." },
-        { title: "Put the warehouse on a tablet", description: "Receiving and locating stock happen on the warehouse floor, so the portal was designed for an iPad or phone in one hand and a box in the other." },
+        { problem: "Incoming stock was invisible to customers", fix: "Preorders open before it lands" },
+        { problem: "No one count of on island, incoming and sold", fix: "Every count side by side" },
+        { problem: "Orders, shipments and invoices in separate places", fix: "Orders to receiving in one place" },
+        { problem: "Finding stock relied on memory and paper", fix: "Every item tied to its bay" },
       ],
     },
     solution: {
-      intro:
-        "A purchasing and incoming-stock app inside the store's Shopify admin, and a warehouse portal the team use on iPads and phones, both working from one record of what's ordered, on the water, on island and sold.",
+      intro: "A Shopify app for buying, and an iPad portal for the warehouse.",
       features: [
-        { title: "Sell before it lands", description: "Confirmed incoming stock can be preordered in the online store, with arrival dates customers can see." },
-        { title: "On island vs incoming", description: "Every product shows what's in Cayman, what's on its way and what's already committed to a customer." },
-        { title: "Purchase orders", description: "Orders, shipments, costs and supplier invoices kept together, from draft to fully received." },
-        { title: "Landed cost & margin", description: "Freight, duty and fees spread across the order, so the true cost and margin of each item is clear." },
-        { title: "Receiving", description: "The warehouse counts each delivery against the order on an iPad, flags damage and adds photos as they go." },
-        { title: "Warehouse locations", description: "Every item is tied to the bays it sits in, so anyone can find it without asking who put it away." },
-        { title: "Orders to pick", description: "Customer orders appear for the warehouse with what to pull and where it is." },
-        { title: "Shopify, kept in step", description: "Inventory moves back to Shopify as stock is received, so the store and the warehouse never disagree." },
+        { title: "Sell before it lands", description: "Preorders with arrival dates" },
+        { title: "On island vs incoming", description: "Every count side by side" },
+        { title: "Purchase orders", description: "From draft to fully received" },
+        { title: "Landed cost", description: "Freight and duty in every margin" },
+        { title: "Receiving", description: "Count deliveries on an iPad" },
+        { title: "Locations", description: "Every item tied to its bay" },
+        { title: "Orders to pick", description: "What to pull and where it is" },
+        { title: "Shopify sync", description: "Store and warehouse always agree" },
       ],
     },
     gallery: [
@@ -236,7 +212,7 @@ export const projects: Project[] = [
         alt: "Warehouse portal on an iPad: purchase orders with draft and confirmed orders, line and unit counts and expected arrival dates",
         frame: "tablet",
         title: "Purchase orders",
-        caption: "The portal is built for an iPad on the warehouse floor: every order from draft to confirmed, with what's in it and when it's expected to land.",
+        caption: "Every order, what's in it and when it lands.",
       },
       {
         screenshot: "/work/furniture-inventory/desktop-po.jpg",
@@ -244,7 +220,7 @@ export const projects: Project[] = [
         address: "Warehouse · Purchase order",
         frame: "browser",
         title: "Desk or phone",
-        caption: "The purchasing team switch to a desktop view with notes and supplier details alongside the order. The same order opens on a phone for a quick check away from the desk.",
+        caption: "The same order on a desk or a phone.",
         companion: {
           screenshot: "/work/furniture-inventory/phone-po.jpg",
           alt: "The same purchase order on a phone",
@@ -256,22 +232,21 @@ export const projects: Project[] = [
         alt: "Receiving a shipment on an iPad: expected and received counts per line, with location, damaged and photo options",
         frame: "tablet",
         title: "Receiving",
-        caption: "Deliveries are counted line by line against the order on an iPad, with damage, photos and a location recorded on the spot.",
+        caption: "Count it, photo it and put it away, on the iPad.",
       },
       {
         screenshot: "/work/furniture-inventory/phone-product.jpg",
         alt: "Warehouse portal on a phone showing a product's stock on island and incoming, and its warehouse location",
         frame: "phone",
-        caption: "What's on island, what's incoming and which bay it's in, from any phone on the warehouse floor.",
+        caption: "Stock and location, from any phone.",
       },
     ],
     impact: {
-      intro:
-        "The store can sell stock from the moment it's ordered, and the warehouse runs from the same numbers the store does.",
+      intro: "Sales start when the order is placed, not when the boat lands.",
       items: [
-        { title: "Sales don't wait for the boat", description: "Customers preorder incoming stock weeks before it clears customs, instead of waiting for it to reach the floor." },
-        { title: "One answer to “do we have it?”", description: "On island, incoming and committed stock are shown side by side, so staff answer customers with confidence." },
-        { title: "A warehouse anyone can find their way around", description: "Deliveries are received and put away with a location, so items are found in seconds, not searched for." },
+        { title: "Sales don't wait", description: "Customers preorder weeks ahead." },
+        { title: "One answer", description: "Staff know exactly what's available." },
+        { title: "Easy to find", description: "Every item has a location." },
       ],
     },
     seo: {
@@ -288,7 +263,7 @@ export const projects: Project[] = [
     tagline:
       "A website for a private luxury catamaran charter in Grand Cayman, with video-led design, live sandbar conditions and online booking.",
     summary:
-      "The website for a private luxury catamaran charter in Grand Cayman. Drone video of the boat leads every page, live conditions come from the Stingray City sandbar, guests book a date through an embedded Peek checkout, and the owners edit the site themselves.",
+      "A website for a private luxury catamaran in Grand Cayman: drone video up front, live sandbar conditions and booking on the page.",
     sector: "Luxury yacht charters",
     services: ["websites", "integrations"],
     platforms: ["Website", "Mobile web", "Page editor"],
@@ -311,34 +286,23 @@ export const projects: Project[] = [
       { title: "Owner-edited", detail: "Pages changed without us" },
     ],
     challenge: {
-      intro:
-        "The client runs a Leopard 50 sailing catamaran, as a private charter: one group at a time, with the day shaped around them. They needed a website that sold that feeling, not another list of boat tours, and that they could keep up to date themselves.",
+      intro: "A private charter that needed to stand apart from the tour boats.",
       points: [
-        "The offer is private and bespoke, but most charter sites read like ticketed “adventures”",
-        "The owners wanted to change pages, questions and policies without calling a developer",
-      ],
-    },
-    approach: {
-      intro:
-        "We designed the site around the boat and the water, and around the questions guests ask before they book.",
-      steps: [
-        { title: "Let the boat sell the day", description: "Drone footage of the boat runs behind the page headers, so the first thing a guest sees is the yacht on Caribbean water, not a stock photo." },
-        { title: "An editorial, quietly luxurious design", description: "Serif headlines, a deep navy and sea palette, fine hairline rules and generous space: closer to a travel magazine than a tour operator." },
-        { title: "Book where they already decide", description: "Peek's calendar and checkout are embedded in the page, so a guest picks a date without being sent to another site." },
+        { problem: "Most charter sites read like ticketed tours", fix: "Drone video puts the boat first" },
+        { problem: "The owners wanted to edit it without a developer", fix: "A page editor they run themselves" },
       ],
     },
     solution: {
-      intro:
-        "A fast, video-led website that the owners run themselves, with booking, measurement and answers built in.",
+      intro: "A video-led site the owners run themselves.",
       features: [
-        { title: "Video headers", description: "Lively drone footage of the boat at anchor and under way leads the home page and each section." },
-        { title: "Live sandbar conditions", description: "Water and air temperature, wind, weather and rain for the Stingray City sandbar, updated on the page." },
-        { title: "Peek booking, embedded", description: "Availability, booking and payment through Peek, right inside the site's own booking section." },
-        { title: "Gallery", description: "A full gallery of photos and video of the yacht and the places a day can take in." },
-        { title: "Questions & answers", description: "A Q&A section the owners add to, reword and reorder from their dashboard." },
-        { title: "Editable pages", description: "A visual page editor, so the owners change wording, photos and sections without touching code." },
-        { title: "Email alerts", description: "When someone gets in touch, the owners and the customer both get a branded email." },
-        { title: "Analytics & Tag Manager", description: "Google Analytics through Google Tag Manager, behind a consent banner, so they can see where guests come from." },
+        { title: "Video headers", description: "Drone footage of the boat on every page" },
+        { title: "Live sandbar", description: "Water, wind and weather at Stingray City" },
+        { title: "Peek booking", description: "Book and pay without leaving the site" },
+        { title: "Gallery", description: "Photos and video of the yacht" },
+        { title: "Q&A", description: "Edited by the owners" },
+        { title: "Page editor", description: "Change words and photos, no code" },
+        { title: "Email alerts", description: "A branded email for every enquiry" },
+        { title: "Analytics", description: "See where guests come from" },
       ],
     },
     gallery: [
@@ -348,7 +312,7 @@ export const projects: Project[] = [
         address: "Charter website · The yacht",
         frame: "browser",
         title: "Meet the yacht",
-        caption: "The yacht section opens on video of the boat itself, with the numbers guests ask about laid out underneath.",
+        caption: "Video of the boat, with the numbers guests ask about.",
       },
       {
         screenshot: "/work/19-north/page-editor-hd.jpg",
@@ -356,7 +320,7 @@ export const projects: Project[] = [
         address: "Charter website · Page editor",
         frame: "browser",
         title: "Page editor",
-        caption: "The owners drag in sections and change wording, photos and video themselves, previewing on desktop, tablet and phone before they publish.",
+        caption: "The owners change pages themselves and preview before publishing.",
       },
       {
         screenshot: "/work/19-north/email-crew.jpg",
@@ -364,7 +328,7 @@ export const projects: Project[] = [
         address: "Mail · Contact enquiry from Hannah Reid",
         frame: "browser",
         title: "Email alerts",
-        caption: "When someone gets in touch, the owners and the customer both get a branded email.",
+        caption: "A branded email to the owners and the guest.",
       },
       {
         screenshot: "/work/19-north/home-mobile.jpg",
@@ -374,12 +338,11 @@ export const projects: Project[] = [
       },
     ],
     impact: {
-      intro:
-        "The site sells a private day on the water the way the owners describe it, and they keep it current themselves.",
+      intro: "A site that sells the day, kept current by the owners.",
       items: [
-        { title: "A bespoke offer, presented as one", description: "Guests see the boat, the water and a day planned around them, not a list of tours and time slots." },
-        { title: "Booking without leaving the site", description: "Guests go from browsing to a confirmed date in one place." },
-        { title: "Owned by the business", description: "Pages, questions and policies are updated by the owners, and analytics show what's working." },
+        { title: "Feels bespoke", description: "The boat and the water, not a list of tours." },
+        { title: "Book in one place", description: "From browsing to booked without leaving." },
+        { title: "Theirs to run", description: "The owners update it themselves." },
       ],
     },
   },
@@ -392,7 +355,7 @@ export const projects: Project[] = [
     tagline:
       "Bank statements that categorise themselves, so Swift's books are done in minutes instead of an afternoon of typing.",
     summary:
-      "A bank processing tool for Swift Auto Rentals. Staff upload a bank statement, every transaction is categorised and matched to a supplier, a customer invoice or a vehicle, and the result goes straight into Zoho as expenses and payments.",
+      "Swift uploads a bank statement, and every line is categorised, matched and sent to Zoho, with no typing.",
     sector: "Vehicle rental & leasing",
     services: ["automation", "integrations", "bespoke-software"],
     platforms: ["Web app", "Zoho Books & Expense"],
@@ -409,34 +372,23 @@ export const projects: Project[] = [
       { title: "Zoho", detail: "Expenses and payments synced" },
     ],
     challenge: {
-      intro:
-        "Banks in the Cayman Islands don't connect to the accounting platforms most businesses rely on, so nothing flows across on its own. Every line on Swift's statements had to be keyed in by hand.",
+      intro: "Cayman banks don't connect to Zoho, so every line was typed in by hand.",
       points: [
-        "Each expense was written up one by one, from a bank memo that rarely said clearly who it was from",
-        "Working out the supplier, the right account and which vehicle a cost belonged to took hours every statement",
-        "Customer payments had to be matched to invoices by eye, then recorded again in Zoho",
-        "Licensing, insurance and repairs weren't tied to vehicles, so cost per car was guesswork",
-      ],
-    },
-    approach: {
-      intro:
-        "We sat with the people doing the books, watched a statement being worked through line by line, and built the tool around the decisions they were making by hand.",
-      steps: [
-        { title: "Start from the bank file", description: "No bank integration exists, so the tool reads the statement exports staff already download, whichever bank and layout they come in." },
-        { title: "Let AI do the first pass", description: "Every transaction is categorised against Swift's own chart of accounts, with a confidence score, so people only look at the lines that need them." },
-        { title: "Shape it around the fleet", description: "Costs are tied to a vehicle by licence plate, so licensing, insurance, fuel and repairs land on the right car automatically." },
+        { problem: "Expenses written up one by one from vague bank memos", fix: "AI sorts each line, flags the unsure" },
+        { problem: "Hours spent finding the supplier, account and vehicle", fix: "Supplier, account and plate filled in" },
+        { problem: "Payments matched to invoices by eye", fix: "Deposits matched to invoices" },
+        { problem: "No real cost per vehicle", fix: "Every cost tied to a plate" },
       ],
     },
     solution: {
-      intro:
-        "A web app where a whole statement goes from upload to finished books in one sitting, with people reviewing rather than typing.",
+      intro: "Upload a statement, check the exceptions, send it to Zoho.",
       features: [
-        { title: "Upload any statement", description: "Bank exports in CSV or Excel are read automatically, whatever the bank's column layout." },
-        { title: "AI categorisation", description: "Each line is matched to the right account and supplier, with low-confidence lines highlighted for review." },
-        { title: "Vehicle licensing & costs", description: "Licence renewals, insurance and repairs are linked to the vehicle's plate, giving a true cost per car." },
-        { title: "Deposits that match themselves", description: "Incoming payments are matched to open invoices by number, name and amount, then applied in Zoho Books." },
-        { title: "Deposit refunds handled", description: "Security deposit refunds are recognised and kept off the expense report, where they don't belong." },
-        { title: "One-click to Zoho", description: "Approved expenses go to Zoho Expense as a dated report; re-submitting updates it rather than duplicating it." },
+        { title: "Any statement", description: "CSV or Excel, from any bank" },
+        { title: "AI categories", description: "Unsure lines flagged for review" },
+        { title: "Per vehicle", description: "Costs tied to the licence plate" },
+        { title: "Matched deposits", description: "Payments applied to invoices" },
+        { title: "Deposit refunds", description: "Kept off the expense report" },
+        { title: "One click to Zoho", description: "Updates, never duplicates" },
       ],
     },
     gallery: [
@@ -445,30 +397,29 @@ export const projects: Project[] = [
         view: "review",
         frame: "browser",
         title: "Review, don't retype",
-        caption: "Every bank line arrives categorised, with its supplier, account and vehicle. Only the amber, low-confidence lines need a person.",
+        caption: "Every line arrives categorised. Only the amber ones need a person.",
       },
       {
         product: "swiftbooks",
         view: "credits",
         frame: "browser",
         title: "Payments matched to invoices",
-        caption: "Deposits are matched to open invoices and applied in Zoho Books in one go. Anything unclear is left for a quick pick.",
+        caption: "Deposits matched to invoices and applied in Zoho.",
       },
       {
         product: "swiftbooks",
         view: "report",
         frame: "browser",
         title: "Books done, with cost per vehicle",
-        caption: "The finished statement goes to Zoho Expense as a report, with totals by account, what each vehicle cost to run and which licence renewals are paid.",
+        caption: "Sent to Zoho, with the cost of each vehicle.",
       },
     ],
     impact: {
-      intro:
-        "Bookkeeping that used to mean an afternoon of typing is now a short review, and the numbers in Zoho are complete and consistent.",
+      intro: "An afternoon of typing is now a short review.",
       items: [
-        { title: "Minutes, not hours", description: "A statement is categorised in seconds; staff review the exceptions instead of writing up every line." },
-        { title: "Every cost on the right car", description: "Licensing, insurance and repairs are tracked per vehicle, so fleet decisions use real numbers." },
-        { title: "Payments recorded once", description: "Customer payments are matched and applied straight from the bank statement, with nothing typed twice." },
+        { title: "Minutes, not hours", description: "Staff only check the exceptions." },
+        { title: "Cost per car", description: "Every cost on the right vehicle." },
+        { title: "Typed once", description: "Payments recorded straight from the bank." },
       ],
     },
   },
@@ -480,7 +431,7 @@ export const projects: Project[] = [
     tagline:
       "Payroll and HR for teams paid on commission: sales reports in, commission and tips worked out, payslips out. Now Roster on manage.ky.",
     summary:
-      "A payroll and HR app for businesses that pay on salary, commission and tips. Sales reports go in and every person's commission comes out, by service, product or amount sold, with your own rules for discounts. Payslips, leave and bank payments are done in the same place. It's now Roster, part of manage.ky.",
+      "Payroll and HR for teams paid on commission: sales reports in, pay worked out, payslips out. Now Roster on manage.ky.",
     sector: "HR & payroll",
     services: ["business-apps", "automation", "integrations"],
     platforms: ["Web app", "Employee app", "Part of manage.ky"],
@@ -503,7 +454,7 @@ export const projects: Project[] = [
     ],
     story: {
       title: "Follow one pay run",
-      intro: "From the commission rules to a payslip on someone's phone.",
+      intro: "From the commission rules to a payslip.",
       steps: [
         {
           label: "The rules",
@@ -551,36 +502,25 @@ export const projects: Project[] = [
       ],
     },
     challenge: {
-      intro:
-        "Staff are paid a salary plus commission on what they sell, with tips on top. Every month the figures had to come out of the sales system's reports and through a spreadsheet before anyone could be paid.",
+      intro: "Commission was worked out by hand from sales reports every month.",
       points: [
-        "Commission was worked out by hand from long sales reports, person by person",
-        "Discounts and free services needed their own rules for what still counted",
-        "Different rates for services, products and bigger sales months were hard to apply the same way every time",
-        "Payslips, pension, health insurance and bank transfers were each a separate job",
-      ],
-    },
-    approach: {
-      intro:
-        "We sat with the people running payroll, followed a real pay run from the sales reports to the bank, and built each step into the app.",
-      steps: [
-        { title: "Start from the sales reports", description: "The reports staff already download are dropped in, and every service and product sold lands on the person who did it." },
-        { title: "Put the commission rules in once", description: "Rates for services and products, steps that rise with sales, special day rates and discount rules are set once and used every run." },
-        { title: "Show the working", description: "Every payslip shows what was sold and the rate it earned, and staff see it on their phone, so fewer questions reach the office." },
+        { problem: "Long sales reports, person by person", fix: "Drop in the reports, nothing typed" },
+        { problem: "Discounts and free services needed their own rules", fix: "You decide what counts" },
+        { problem: "Rates were hard to apply the same way every time", fix: "Rates set once, applied every time" },
+        { problem: "Payslips, pension and bank transfers were separate jobs", fix: "Payslips and bank list in one go" },
       ],
     },
     solution: {
-      intro:
-        "One app for the whole pay cycle: sales and hours in, payslips checked and approved, then mailed out and paid.",
+      intro: "One app for the whole pay cycle.",
       features: [
-        { title: "Commission from sales reports", description: "Drop in the sales reports and each person's commission is worked out, with nothing typed in." },
-        { title: "Rates your way", description: "One rate for services, another for products or particular items, and each person's own rate where it differs." },
-        { title: "Steps for bigger sales", description: "A higher rate once someone sells past an amount, on everything or only on the part above it." },
-        { title: "Day rates", description: "A different rate for work on someone's days off or on chosen days of the week." },
-        { title: "Discounts & free services", description: "Choose whether discounted work pays on the price taken or the full price, and what free services count." },
-        { title: "Tips", description: "Tips from the sales reports go onto each payslip as their own line." },
-        { title: "Payslips & bank payments", description: "Salary, hourly and commission on one payslip, emailed in one go, with a payments list for each bank." },
-        { title: "Leave & employee app", description: "Leave, lieu days and a team calendar, and an app where staff see their payslips and shifts." },
+        { title: "Commission from sales", description: "Drop in reports, nothing typed" },
+        { title: "Rates your way", description: "By service, product or person" },
+        { title: "Sales steps", description: "A higher rate past a target" },
+        { title: "Day rates", description: "Different rates on chosen days" },
+        { title: "Discounts", description: "You decide what counts" },
+        { title: "Tips", description: "Their own line on the payslip" },
+        { title: "Payslips & bank", description: "Emailed in one go, bank list ready" },
+        { title: "Leave & staff app", description: "Pay, shifts and leave on their phone" },
       ],
     },
     gallery: [
@@ -590,7 +530,7 @@ export const projects: Project[] = [
         address: "manage.ky/payroll",
         frame: "browser",
         title: "Commission, worked out",
-        caption: "Each payslip shows what was sold and the rate it earned, next to salary, tips, pension and health insurance.",
+        caption: "What was sold and the rate it earned, on the payslip.",
       },
       {
         screenshot: "/work/roster/commission-plan-desktop.jpg",
@@ -598,7 +538,7 @@ export const projects: Project[] = [
         address: "manage.ky/hr/policies",
         frame: "browser",
         title: "Commission plans",
-        caption: "Rates for services and products, steps that rise with sales, a different rate on some days, and how discounts count.",
+        caption: "Rates, steps, day rates and discounts, set once.",
       },
       {
         screenshot: "/work/roster/time-off-desktop.jpg",
@@ -606,7 +546,7 @@ export const projects: Project[] = [
         address: "manage.ky/hr/calendar",
         frame: "browser",
         title: "Time off",
-        caption: "Vacation, sick days and birthdays on one calendar, with requests approved in a click.",
+        caption: "Everyone's time off on one calendar.",
       },
       {
         screenshot: "/work/roster/overview-desktop.jpg",
@@ -614,7 +554,7 @@ export const projects: Project[] = [
         address: "manage.ky/hr",
         frame: "browser",
         title: "The week at a glance",
-        caption: "Who's out, what's waiting for approval and whose work permit is due, as soon as you sign in.",
+        caption: "Who's out and what's waiting, when you sign in.",
       },
       {
         screenshot: "/work/roster/portal-mobile.jpg",
@@ -624,12 +564,11 @@ export const projects: Project[] = [
       },
     ],
     impact: {
-      intro:
-        "Commission pay day is a review and an approval, not a spreadsheet, and staff can see how their pay was worked out.",
+      intro: "Pay day is a review and an approval, not a spreadsheet.",
       items: [
-        { title: "Commission without the sums", description: "Sales reports go in and each person's commission comes out, worked out the same way every time." },
-        { title: "Pay people can follow", description: "Every payslip shows the sales and rates behind it, and staff can see it on their phone." },
-        { title: "Pay and time off together", description: "Leave, lieu days and pay share one record of each person, so nothing is typed twice." },
+        { title: "No sums", description: "Commission worked out the same way every time." },
+        { title: "Pay they can follow", description: "Staff see the sales behind their pay." },
+        { title: "One record", description: "Leave and pay in the same place." },
       ],
     },
     seo: {
@@ -647,7 +586,7 @@ export const projects: Project[] = [
     clientNamed: true,
     tagline: "A live vehicle tracking platform for a leasing and rental fleet.",
     summary:
-      "A real-time fleet platform for Swift, a vehicle leasing and rental company. It shows where every vehicle is, how it's being used and what needs attention, on a map the whole team can work from.",
+      "A live map of Swift's whole fleet: where every vehicle is, how it's used and what needs attention.",
     sector: "Vehicle leasing & rental",
     services: ["bespoke-software", "integrations", "automation"],
     platforms: ["Web app", "Mobile web", "Telematics integration"],
@@ -657,34 +596,22 @@ export const projects: Project[] = [
     order: 4,
     hero: { product: "swift", view: "map", frame: "browser" },
     challenge: {
-      intro:
-        "Swift's fleet is its business. When vehicles are out on lease or rental, the team needs to know where they are, whether they're being used as agreed, and when they need attention. The information existed, but it was scattered and hard to act on.",
+      intro: "Finding a vehicle meant a separate portal, one car at a time.",
       points: [
-        "Locating a vehicle meant logging into a separate tracking portal, one vehicle at a time",
-        "No single view of which vehicles were moving, idle, parked or overdue for service",
-        "Unusual activity, like after-hours movement or leaving an area, was spotted late, if at all",
-        "Reporting on utilisation and mileage was manual and slow",
-      ],
-    },
-    approach: {
-      intro:
-        "We treated the map as the product's front door and built outwards from the questions the team asks every day: where is it, is it OK, and what do I need to do?",
-      steps: [
-        { title: "Integrated the telematics feed", description: "Vehicle positions, ignition state and odometer data were brought into one platform, normalised and stored for history." },
-        { title: "Designed around daily questions", description: "Every screen answers a real operational question, from “where is KY-4821?” to “which vehicles are due for service this week?”" },
-        { title: "Made alerts actionable", description: "Rules for geofences, after-hours movement and service intervals raise alerts routed to the right person." },
+        { problem: "No single view of the fleet", fix: "The whole fleet on one live map" },
+        { problem: "Unusual activity spotted late", fix: "Geofence alerts the moment it happens" },
+        { problem: "Mileage reports done by hand", fix: "Mileage reports build themselves" },
       ],
     },
     solution: {
-      intro:
-        "A fast, map-first web platform that shows the whole fleet live, with vehicle history, alerts and reporting one click away.",
+      intro: "A map-first platform for the whole fleet.",
       features: [
-        { title: "Live fleet map", description: "Every vehicle's position and status, updating in real time, with filters for moving, idle and parked." },
-        { title: "Trip history", description: "Replay any vehicle's routes, stops and mileage for any date range." },
-        { title: "Geofences & alerts", description: "Define zones and rules; get notified when a vehicle leaves an area or moves out of hours." },
-        { title: "Service scheduling", description: "Mileage-based service reminders keep maintenance ahead of breakdowns." },
-        { title: "Lease & rental context", description: "See which customer has a vehicle and the terms of the agreement next to its live status." },
-        { title: "Utilisation reports", description: "Usage and mileage reporting across the fleet, generated automatically." },
+        { title: "Live map", description: "Every vehicle, updating live" },
+        { title: "Trip history", description: "Replay any route" },
+        { title: "Geofences", description: "Alerts when a vehicle leaves an area" },
+        { title: "Service reminders", description: "Based on mileage" },
+        { title: "Lease details", description: "Who has it, on what terms" },
+        { title: "Reports", description: "Usage and mileage, automatic" },
       ],
     },
     gallery: [
@@ -693,12 +620,11 @@ export const projects: Project[] = [
       { product: "swift", view: "mobile", frame: "phone", caption: "Locate any vehicle from the yard or on the road." },
     ],
     impact: {
-      intro:
-        "Swift's team moved from reactive lookups to a live operational picture of the fleet.",
+      intro: "From one-off lookups to a live picture of the fleet.",
       items: [
-        { title: "One view of the fleet", description: "Location, status and history for every vehicle in a single place instead of a vehicle-by-vehicle lookup." },
-        { title: "Problems surfaced early", description: "Alerts flag unusual movement and upcoming service before they become costly." },
-        { title: "Reporting without the spreadsheet", description: "Utilisation and mileage data is ready when it's needed." },
+        { title: "One view", description: "Every vehicle in one place." },
+        { title: "Early warnings", description: "Alerts before problems cost money." },
+        { title: "No spreadsheets", description: "Reports ready when needed." },
       ],
     },
   },
@@ -709,7 +635,7 @@ export const projects: Project[] = [
     client: "Austech product",
     tagline: "A shared WhatsApp inbox so a whole team can serve customers from one business number.",
     summary:
-      `${productNames.relay} lets multiple team members manage one WhatsApp business number together, with shared conversations, assignments, internal notes and a full history, so customers get fast, consistent answers.`,
+      `${productNames.relay} lets a whole team answer customers from one WhatsApp business number.`,
     sector: "Customer communication",
     services: ["bespoke-software", "integrations"],
     platforms: ["Web app", "WhatsApp Business Platform"],
@@ -719,34 +645,23 @@ export const projects: Project[] = [
     order: 5,
     hero: { product: "relay", view: "inbox", frame: "browser" },
     challenge: {
-      intro:
-        "For many Caribbean businesses, WhatsApp is the customer service channel. But a WhatsApp number usually lives on one phone, in one person's pocket.",
+      intro: "A business WhatsApp number usually lives on one person's phone.",
       points: [
-        "Only one person could reply, so messages waited when they were busy or off shift",
-        "No way to hand a conversation to a colleague with the context intact",
-        "Customer history disappeared when a phone was replaced or a staff member left",
-        "Managers had no view of response times or unanswered chats",
-      ],
-    },
-    approach: {
-      intro:
-        "We built it for teams like our clients': busy front desks and small service teams who live in WhatsApp and don't want another complicated help-desk tool.",
-      steps: [
-        { title: "Kept the WhatsApp feel", description: "Conversations look and behave like the app people already know, so there's almost nothing to learn." },
-        { title: "Added only what teams need", description: "Assignment, notes, labels and quick replies. Collaboration without help-desk bureaucracy." },
-        { title: "Built on the official platform", description: "Integrated with the WhatsApp Business Platform for reliable delivery and a compliant, supported setup." },
+        { problem: "Only one person could reply", fix: "The whole team shares one inbox" },
+        { problem: "No way to hand a chat over", fix: "Assign any chat in a click" },
+        { problem: "History lost when a phone changed hands", fix: "History stays with the business" },
+        { problem: "No view of response times", fix: "Response times at a glance" },
       ],
     },
     solution: {
-      intro:
-        "A web app where the whole team works from one shared WhatsApp inbox, with clear ownership of every conversation.",
+      intro: "One shared WhatsApp inbox for the whole team.",
       features: [
-        { title: "Shared team inbox", description: "Every conversation on your business number, visible to the people who need it." },
-        { title: "Assignment & ownership", description: "Assign chats to teammates so customers always know someone's on it." },
-        { title: "Internal notes", description: "Discuss a conversation privately with colleagues, right next to the customer thread." },
-        { title: "Quick replies & labels", description: "Answer common questions consistently and organise conversations by topic or status." },
-        { title: "Customer history", description: "Full history per contact that stays with the business, not someone's phone." },
-        { title: "Team insights", description: "Response times, open conversations and workload across the team." },
+        { title: "Shared inbox", description: "Every chat on your number" },
+        { title: "Assignment", description: "Every chat has an owner" },
+        { title: "Internal notes", description: "Talk privately beside the chat" },
+        { title: "Quick replies", description: "Consistent answers, fast" },
+        { title: "Customer history", description: "Stays with the business" },
+        { title: "Team insights", description: "Response times and workload" },
       ],
     },
     gallery: [
@@ -755,12 +670,11 @@ export const projects: Project[] = [
       { product: "relay", view: "mobile", frame: "phone", caption: "Reply from anywhere, with the same shared inbox." },
     ],
     impact: {
-      intro:
-        `${productNames.relay} turns a single phone into a team channel, so customers get answers faster and the business keeps its own history.`,
+      intro: "One phone becomes a team channel.",
       items: [
-        { title: "No more single point of failure", description: "Any teammate can pick up a conversation, with full context." },
-        { title: "Clear ownership", description: "Every chat has an owner and a status, so nothing slips through." },
-        { title: "Visibility for managers", description: "See workload and response times without looking over anyone's shoulder." },
+        { title: "No single point of failure", description: "Anyone can pick up a chat." },
+        { title: "Clear ownership", description: "Nothing slips through." },
+        { title: "A view for managers", description: "Workload at a glance." },
       ],
     },
     productSlug: "relay",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Accent, CaseStory as Story, MockupView } from "@/content/types";
 import { Mockup } from "@/components/mockups";
 import { stageTints } from "@/components/sections/stage";
@@ -41,6 +42,14 @@ export function CaseStory({ story, accent }: { story: Story; accent: Accent }) {
     stepRefs.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  // Scrolls a step to the middle of the screen, so the pinned screen switches to it.
+  const toStep = (i: number) => {
+    const el = stepRefs.current[i];
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + r.top - (window.innerHeight - r.height) / 2, behavior: "smooth" });
+  };
 
   // Phones: the card in view, and the numbered chip that goes with it.
   const [card, setCard] = useState(0);
@@ -133,19 +142,44 @@ export function CaseStory({ story, accent }: { story: Story; accent: Accent }) {
                 ))}
               </div>
             </div>
-            <div className="mt-5 flex items-center gap-4" aria-hidden>
-              <span className="nums font-mono text-[0.75rem] text-muted">
-                {String(active + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
-              </span>
-              <span className="flex flex-1 gap-1.5">
+            <nav aria-label="Walkthrough steps" className="mt-5 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => toStep(active - 1)}
+                disabled={active === 0}
+                aria-label="Previous step"
+                className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-canvas text-ink-2 transition-colors duration-200 hover:bg-ink/[0.07] hover:text-ink disabled:cursor-default disabled:opacity-35 disabled:hover:bg-canvas"
+              >
+                <ChevronLeft className="size-4" strokeWidth={2.2} />
+              </button>
+              <ol className="flex flex-1 flex-wrap justify-center gap-1.5">
                 {steps.map((s, i) => (
-                  <span
-                    key={s.title}
-                    className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= active ? a.bg : "bg-line")}
-                  />
+                  <li key={s.title}>
+                    <button
+                      type="button"
+                      onClick={() => toStep(i)}
+                      aria-current={i === active ? "step" : undefined}
+                      aria-label={`Step ${i + 1} of ${steps.length}: ${s.label}`}
+                      className={cn(
+                        "cursor-pointer rounded-full px-3.5 py-1.5 text-[0.82rem] font-medium transition-colors duration-300",
+                        i === active ? cn(t.bg, "text-white") : "bg-canvas text-ink-2 hover:bg-ink/[0.07] hover:text-ink",
+                      )}
+                    >
+                      {s.label}
+                    </button>
+                  </li>
                 ))}
-              </span>
-            </div>
+              </ol>
+              <button
+                type="button"
+                onClick={() => toStep(active + 1)}
+                disabled={active === steps.length - 1}
+                aria-label="Next step"
+                className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-canvas text-ink-2 transition-colors duration-200 hover:bg-ink/[0.07] hover:text-ink disabled:cursor-default disabled:opacity-35 disabled:hover:bg-canvas"
+              >
+                <ChevronRight className="size-4" strokeWidth={2.2} />
+              </button>
+            </nav>
           </div>
         </div>
       </div>
