@@ -377,3 +377,37 @@
 @media (prefers-reduced-motion: reduce) {
   .showcase-in { animation: none; }
 }
+
+/* Cayman outline behind "Why businesses hire us" (see cayman-outline.tsx) */
+.cayman-outline {
+  opacity: 0.55;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.cayman-outline [data-island] {
+  fill-opacity: calc(var(--land, 0) * 0.08);
+}
+.cayman-home {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  transition: opacity 0.5s, transform 0.6s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+.cayman-home[data-on="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+.cayman-home-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.35;
+  animation: cayman-ping 2.4s ease-out infinite;
+}
+@keyframes cayman-ping {
+  0% { transform: scale(0.5); opacity: 0.5; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cayman-home, .cayman-home-ring { transition: none; animation: none; }
+}

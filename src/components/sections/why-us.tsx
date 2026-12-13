@@ -2,6 +2,7 @@ import { CalendarCheck, MapPin, MessageCircle, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/layout";
 import { Reveal } from "@/components/ui/reveal";
+import { CaymanOutline } from "@/components/sections/cayman-outline";
 import { cn } from "@/lib/cn";
 
 /** Why a local business would hire us: a short line each. */
@@ -14,7 +15,8 @@ export const reasons = [
 
 export function WhyUs({ tone = "paper" }: { tone?: "paper" | "mist" }) {
   return (
-    <Section tone={tone} className="bg-[linear-gradient(160deg,#e6eefc,#e9f5f2_50%,#fbf1e1)]">
+    <Section tone={tone} className="relative isolate overflow-hidden bg-[linear-gradient(160deg,#e6eefc,#e9f5f2_50%,#fbf1e1)]">
+      <CaymanOutline />
       <Container>
         <Reveal className="mx-auto max-w-xl text-center">
           <h2 className="text-h2 font-semibold text-ink">
