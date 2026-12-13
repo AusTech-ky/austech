@@ -98,10 +98,10 @@ export const projects: Project[] = [
     challenge: {
       intro: "Selling fuel on account ran on paper slips and month-end spreadsheets.",
       points: [
-        "Fills written on paper, then re-keyed",
-        "No quick check on a driver or account at the till",
-        "Invoices and statements built by hand every month",
-        "Customers couldn't see what they owed",
+        { problem: "Fills written on paper, then re-keyed", fix: "Fills logged once, at the pump" },
+        { problem: "No quick check on a driver or account at the till", fix: "Driver and limit checked in seconds" },
+        { problem: "Invoices and statements built by hand every month", fix: "Invoices go out on their own" },
+        { problem: "Customers couldn't see what they owed", fix: "Balances live in their own portal" },
       ],
     },
     solution: {
@@ -187,10 +187,10 @@ export const projects: Project[] = [
     challenge: {
       intro: "Stock spends a month at sea, and couldn't be sold until it landed.",
       points: [
-        "Incoming stock was invisible to customers",
-        "No one count of on island, incoming and sold",
-        "Orders, shipments and invoices in separate places",
-        "Finding stock relied on memory and paper",
+        { problem: "Incoming stock was invisible to customers", fix: "Preorders open before it lands" },
+        { problem: "No one count of on island, incoming and sold", fix: "Every count side by side" },
+        { problem: "Orders, shipments and invoices in separate places", fix: "Orders to receiving in one place" },
+        { problem: "Finding stock relied on memory and paper", fix: "Every item tied to its bay" },
       ],
     },
     solution: {
@@ -288,8 +288,8 @@ export const projects: Project[] = [
     challenge: {
       intro: "A private charter that needed to stand apart from the tour boats.",
       points: [
-        "Most charter sites read like ticketed tours",
-        "The owners wanted to edit it without a developer",
+        { problem: "Most charter sites read like ticketed tours", fix: "Drone video puts the boat first" },
+        { problem: "The owners wanted to edit it without a developer", fix: "A page editor they run themselves" },
       ],
     },
     solution: {
@@ -374,10 +374,10 @@ export const projects: Project[] = [
     challenge: {
       intro: "Cayman banks don't connect to Zoho, so every line was typed in by hand.",
       points: [
-        "Expenses written up one by one from vague bank memos",
-        "Hours spent finding the supplier, account and vehicle",
-        "Payments matched to invoices by eye",
-        "No real cost per vehicle",
+        { problem: "Expenses written up one by one from vague bank memos", fix: "AI sorts each line, flags the unsure" },
+        { problem: "Hours spent finding the supplier, account and vehicle", fix: "Supplier, account and plate filled in" },
+        { problem: "Payments matched to invoices by eye", fix: "Deposits matched to invoices" },
+        { problem: "No real cost per vehicle", fix: "Every cost tied to a plate" },
       ],
     },
     solution: {
@@ -504,10 +504,10 @@ export const projects: Project[] = [
     challenge: {
       intro: "Commission was worked out by hand from sales reports every month.",
       points: [
-        "Long sales reports, person by person",
-        "Discounts and free services needed their own rules",
-        "Rates were hard to apply the same way every time",
-        "Payslips, pension and bank transfers were separate jobs",
+        { problem: "Long sales reports, person by person", fix: "Drop in the reports, nothing typed" },
+        { problem: "Discounts and free services needed their own rules", fix: "You decide what counts" },
+        { problem: "Rates were hard to apply the same way every time", fix: "Rates set once, applied every time" },
+        { problem: "Payslips, pension and bank transfers were separate jobs", fix: "Payslips and bank list in one go" },
       ],
     },
     solution: {
@@ -598,9 +598,9 @@ export const projects: Project[] = [
     challenge: {
       intro: "Finding a vehicle meant a separate portal, one car at a time.",
       points: [
-        "No single view of the fleet",
-        "Unusual activity spotted late",
-        "Mileage reports done by hand",
+        { problem: "No single view of the fleet", fix: "The whole fleet on one live map" },
+        { problem: "Unusual activity spotted late", fix: "Geofence alerts the moment it happens" },
+        { problem: "Mileage reports done by hand", fix: "Mileage reports build themselves" },
       ],
     },
     solution: {
@@ -647,10 +647,10 @@ export const projects: Project[] = [
     challenge: {
       intro: "A business WhatsApp number usually lives on one person's phone.",
       points: [
-        "Only one person could reply",
-        "No way to hand a chat over",
-        "History lost when a phone changed hands",
-        "No view of response times",
+        { problem: "Only one person could reply", fix: "The whole team shares one inbox" },
+        { problem: "No way to hand a chat over", fix: "Assign any chat in a click" },
+        { problem: "History lost when a phone changed hands", fix: "History stays with the business" },
+        { problem: "No view of response times", fix: "Response times at a glance" },
       ],
     },
     solution: {

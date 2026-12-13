@@ -87,7 +87,8 @@ export type Project = {
   /** Case study chapters. Required for a case study page; coming-soon projects can omit them. */
   challenge?: {
     intro: string;
-    points: string[];
+    /** What got in the way, and the short line on how it was fixed (the back of its flip card). */
+    points: { problem: string; fix: string }[];
   };
   solution?: {
     intro: string;

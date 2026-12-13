@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { getCaseStudies, getNextProject, getProduct, getProject, serviceTitle } from "@/lib/content";
 import { accentClasses } from "@/lib/accent";
 import { cn } from "@/lib/cn";
@@ -16,6 +16,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { StickyProductBar } from "@/components/work/sticky-product-bar";
 import { ChapterBar } from "@/components/work/chapter-bar";
 import { CaseStory } from "@/components/work/case-story";
+import { ProblemCard } from "@/components/work/problem-card";
 
 export async function generateStaticParams() {
   return (await getCaseStudies()).map((p) => ({ slug: p.slug }));
@@ -200,17 +201,21 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <div>
       <ChapterBar chapters={chapters} activeClass={t.bg} />
 
-      {/* 01 The problem: one line, then what got in the way. */}
+      {/* 01 The problem: one line, then what got in the way, each flipping to how it was fixed. */}
       <section id="problem" className="scroll-mt-32 py-16 sm:py-24">
-        <Container className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <Heading title={challenge.intro} className="lg:col-span-5" />
-          <ul className="grid gap-2.5 self-end lg:col-span-7">
+        <Container>
+          <Heading title={challenge.intro} />
+          <ul
+            className={cn(
+              "mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4",
+              challenge.points.length <= 2 && "lg:max-w-[52rem]",
+              challenge.points.length === 3 && "lg:grid-cols-3",
+              challenge.points.length >= 4 && "lg:grid-cols-4",
+            )}
+          >
             {challenge.points.map((p, i) => (
-              <Reveal as="li" key={p} delay={i * 60} className="flex items-center gap-4 rounded-2xl bg-canvas px-5 py-4">
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white text-faint ring-1 ring-line">
-                  <X className="size-3.5" strokeWidth={2.2} />
-                </span>
-                <span className="text-[1rem] leading-snug text-ink-2">{p}</span>
+              <Reveal as="li" key={p.problem} delay={i * 60}>
+                <ProblemCard problem={p.problem} fix={p.fix} theme={t} accentText={a.text} accentBg={a.bg} accentHex={a.hex} />
               </Reveal>
             ))}
           </ul>
